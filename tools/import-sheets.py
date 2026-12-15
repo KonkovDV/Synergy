@@ -1,8 +1,8 @@
-"""Imports the generated pictures of 5.32 — the bionic hands, the rooms of «Две руки» and «Мастерская», the basket
-(docs/ART.md; the prompts and the model in docs/GAME_VISUALS.md §7–8, docs/AI_REPORT.md).
+"""Imports the picture sheets of 5.32 — the bionic hands, the rooms of «Две руки» and «Мастерская», the basket
+(docs/ART.md, docs/GAME_VISUALS.md §7–8).
 
 Hands: one sheet with three hands in a row — rest, fist, open palm — on a flat magenta key. One sheet, not three
-pictures: the three poses come out of the generator as one design, one scale and one light.
+pictures: on one sheet the three poses share one design, one scale and one light.
 
 The key is divided out: a smooth surface is fitted to the clearly magenta pixels, alpha is how far a pixel is from
 that surface towards the subject, the colour is unmixed, F = (C − (1 − a)·K) / a, and the magenta spill left on the
@@ -23,8 +23,8 @@ by the same pastel of the skin colour the games use (render/bionic.js skinTint):
 
 Everything goes into the catalogue with the writer of tools/import-art.py.
 
-Usage: python tools/import-generated.py [--hands SHEET.png --flip rest] [--hanging SHEET.png] [--day PNG] [--night PNG]
-                                      [--workshop-day PNG] [--workshop-night PNG] [--basket PNG] [--glider PNG]
+Usage: python tools/import-sheets.py [--hands SHEET.png --flip rest] [--hanging SHEET.png] [--day PNG] [--night PNG]
+                                   [--workshop-day PNG] [--workshop-night PNG] [--basket PNG] [--glider PNG]
 Needs Python 3.10+, Pillow, NumPy (no SciPy, no rembg: the key is a flat colour).
 """
 from __future__ import annotations
@@ -46,7 +46,7 @@ SPEC.loader.exec_module(ART)
 
 
 def unkey(rgb: np.ndarray) -> np.ndarray:
-    """RGBA without the magenta key. «Magenta-ness» k = min(R, B) − G: the key ≈ 75–190 (the generator's magenta
+    """RGBA without the magenta key. «Magenta-ness» k = min(R, B) − G: the key ≈ 75–190 (the magenta
     varies from sheet to sheet; measured on the border), the hand ≤ 0."""
     p = rgb.astype(np.float64)
     h, w, _ = p.shape
@@ -116,7 +116,7 @@ def edges(img: Image.Image) -> tuple[float, float]:
     return round(back / h, 3), round(front / h, 3)
 
 
-# Colour grade of the rooms: the generator renders them pale; the brand's light is vivid (the day a little more —
+# Colour grade of the rooms: the sheets are pale; the brand's light is vivid (the day a little more —
 # airy mint on white washes out on a phone in daylight).
 VIVID = {"day": 1.3, "night": 1.12}
 QUALITY = 92  # 5.32: full native size and a high WebP quality — the budget has room (docs/GAME_VISUALS.md §10)
@@ -223,7 +223,7 @@ def tiles(manifest: dict, sheet: str, names: list[str], size: int):
     raw = Path(sheet).read_bytes()
     img = Image.open(io.BytesIO(raw)).convert("RGB")
     p = np.asarray(img).astype(np.int32)
-    # 26.10: a generator may lay each scene on its own off-white rounded tile (≈ 249 on 255). Then the whole tile is the
+    # 26.10: a sheet may lay each scene on its own off-white rounded tile (≈ 249 on 255). Then the whole tile is the
     # picture — cropped by content, a bag or a table would end in a hard edge — with its off-white lifted to white
     tile = p.sum(axis=2) < 255 * 3 - 6
     cols = np.nonzero(tile.any(0))[0]
@@ -408,7 +408,7 @@ def grips(manifest: dict, sheet: str, names: list[str], hang: bool):
 
 def hue_to(manifest: dict, name: str, colour: str):
     """Turns the hue of a picture's coloured pixels to that of `colour`, keeping their saturation and light (26.10: the
-    generated cube came out lavender, the game's cube is cornflower #5A8DFF)."""
+    cube came out lavender, the game's cube is cornflower #5A8DFF)."""
     raw = (ART.OUT / f"{name}.webp").read_bytes()
     img = Image.open(io.BytesIO(raw)).convert("RGBA")
     hsv = np.asarray(img.convert("RGB").convert("HSV")).astype(np.int32)

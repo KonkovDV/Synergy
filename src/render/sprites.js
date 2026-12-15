@@ -9,7 +9,7 @@ export function setSprite(name, image) {
 }
 
 /**
- * What the importer measured on a picture, handed in with it (29.10: where a hand generated holding a thing holds it —
+ * What the importer measured on a picture, handed in with it (29.10: where a hand drawn holding a thing holds it —
  * render does not read the catalogue of ui/).
  */
 const META = new Map();

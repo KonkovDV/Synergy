@@ -1,9 +1,8 @@
 """Imports the team's illustrations (5.16) into the product: cut-outs, light WebP files, launcher icons, the splash.
 
-Source: the 144 PNG of the graphics package (docs/DESIGN.md §6 — one prompt, one file name; generated from prompts, see
-docs/AI_REPORT.md). The pictures are drawn on white. A picture that stands on a card gets an alpha matte: a neural
-subject mask (rembg, `isnet-general-use`) keeps white parts of the subject opaque (Мио, the egg, the white shell of
-the hand), and outside the mask the known white background is divided out (colour-to-alpha), so soft shadows,
+Source: the 144 PNG of the graphics package (docs/DESIGN.md §6 — one picture, one file name). The pictures are drawn
+on white. A picture that stands on a card gets an alpha matte: a subject mask (rembg, `isnet-general-use`) keeps white
+parts of the subject opaque (Мио, the egg, the white shell of the hand), and outside the mask the known white background is divided out (colour-to-alpha), so soft shadows,
 glows and sparkles stay as semi-transparent colour and the picture reads on the dark theme too. Scenes — the
 everyday tasks, covers, backgrounds — keep their own light background: white paper or a glass bottle on a cut-out
 would vanish.
@@ -98,7 +97,7 @@ def fill_shaded_holes(core: np.ndarray, d: np.ndarray, min_px: int = 150, min_sh
     """The mask misses white surfaces inside an outline (a speech bubble, a clipboard, a speaker, a stopwatch face).
     An enclosed region that carries shading is such a surface; a flat one (mean < 4 grey levels — the inside of the
     empty star, the handle of the lantern) is the background seen through and stays transparent."""
-    from scipy import ndimage  # here, not at the top: tools/import-generated.py reuses this file without SciPy
+    from scipy import ndimage  # here, not at the top: tools/import-sheets.py reuses this file without SciPy
     lab, k = ndimage.label(~core)
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]])))
     out = core.copy()
@@ -113,7 +112,7 @@ def fill_shaded_holes(core: np.ndarray, d: np.ndarray, min_px: int = 150, min_sh
 
 def matte(rgb: np.ndarray, mask: np.ndarray) -> Image.Image:
     """Alpha matte on a known white background: max(subject core, colour-to-alpha), then F = (C − (1 − a)·W) / a."""
-    from scipy import ndimage  # here, not at the top: tools/import-generated.py reuses this file without SciPy
+    from scipy import ndimage  # here, not at the top: tools/import-sheets.py reuses this file without SciPy
     c = rgb.astype(np.float32)
     w = white_point(c)
     # The least alpha that explains the pixel over the background, with a dead zone for the noise.
@@ -179,7 +178,7 @@ EYES = {
     "pet-firebird-waiting": ((170, 172), (232, 178)), "pet-firebird-happy": ((174, 174), (245, 188)), "pet-firebird-rest": ((148, 294), (224, 256.5)),
     "pet-firebird-wave": ((180, 173), (243, 179)), "pet-firebird-read": ((182, 206), (247, 207)), "pet-firebird-star": ((191, 232), (231, 238)),
 }
-# 26.10: the birds in their nests (pet-*-nest, tools/import-generated.py --pets): the two darkest blobs of the face
+# 26.10: the birds in their nests (pet-*-nest, tools/import-sheets.py --pets): the two darkest blobs of the face
 # (pupils, or the lines of closed happy eyes); the three sleeping birds read from 2× crops with a 20 px grid.
 EYES.update({
     "pet-chick-waiting-nest": ((215, 245), (301, 251)),
@@ -417,14 +416,14 @@ def sheet(items: list[tuple[str, Image.Image]], path: Path, tile=200):
 
 
 def write_catalogue(manifest: dict):
-    """Writes public/art/manifest.json and the generated src/ui/art-manifest.js (tools/import-generated.py uses it too)."""
+    """Writes public/art/manifest.json and the generated src/ui/art-manifest.js (tools/import-sheets.py uses it too)."""
     manifest["items"] = dict(sorted(manifest["items"].items()))
     manifest["total_bytes"] = sum(v["bytes"] for v in manifest["items"].values())
     manifest["generator"] = ("tools/import-art.py (rembg isnet-general-use + colour-to-alpha on white, Pillow WebP); "
-                             "hand-*, bg-duo-*: tools/import-generated.py (colour-to-alpha on a magenta key; the rooms whole)")
+                             "hand-*, bg-duo-*: tools/import-sheets.py (colour-to-alpha on a magenta key; the rooms whole)")
     manifest["layout"] = dict(sorted(manifest.get("layout", {}).items()))
     MANIFEST_LAYOUT.update(manifest["layout"])
-    # 29.10: where a hand generated holding a thing holds it (tools/import-generated.py --regen; render/bionic.js drawHeld)
+    # 29.10: where a hand drawn holding a thing holds it (tools/import-whole.py; render/bionic.js drawHeld)
     if manifest.get("holds"):
         manifest["holds"] = dict(sorted(manifest["holds"].items()))
     write(OUT / "manifest.json", (json.dumps(manifest, ensure_ascii=False, indent=1) + "\n").encode())
@@ -438,7 +437,7 @@ def write_catalogue(manifest: dict):
         "// What the Firebird wears, per picture: item → [centre x %, centre y %, width %, rotation°]. A missing item —\n"
         "// the pose covers its slot (the star above the head, the book on the chest) or the stage has not opened it.\n"
         f"export const PET_LAYOUT = Object.freeze({{\n{boxes},\n}});\n"
-        "// A hand generated holding a thing (hold-*): [thing x, thing y from the arm's axis and the top, picture w, h], in\n"
+        "// A hand drawn holding a thing (hold-*): [thing x, thing y from the arm's axis and the top, picture w, h], in\n"
         "// heights of the hanging hand pictures (render/bionic.js drawHeld).\n"
         f"export const HOLD_LAYOUT = Object.freeze({{\n{holds}}});\n").encode())
 

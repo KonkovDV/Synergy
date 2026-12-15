@@ -1,7 +1,6 @@
 // «Спросить Мио» (5.14): ready answers to the questions people with a prosthesis actually ask — without typing and
-// without a network or a language model (the team's sample answers through an AI chat with suggested questions; here
-// the suggestions are the whole interface: typing with one hand or a prosthesis is hard, and an offline app must not
-// guess). Sources of the questions: reviews of the Motorica Start app (false triggers when the arm moves, the
+// without a network: the suggested questions are the whole interface (typing with one hand or a prosthesis is hard,
+// and an offline app must not guess). Sources of the questions: reviews of the Motorica Start app (false triggers when the arm moves, the
 // hold-to-lock, «порог» and «чувствительность»), Motorica's articles («пока собираются документы — это даёт фору»),
 // interviews with parents («дали распечатку, дома не поняли»). Health answers have one rule: stop and ask a specialist.
 // Numbers come from the config (a test checks them), so an answer never drifts from the rules.

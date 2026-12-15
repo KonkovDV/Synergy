@@ -1,7 +1,7 @@
 import './pin-set.mjs'; // the suite of earlier releases speaks the «Синергия» set; the spec's set is read by name below
-// 29.10 — whole pictures instead of collages (docs/GAME_VISUALS.md §12, docs/REGEN.md): the jobs the team generates in
-// the generator's sheets name the pictures the code reads, the documents carry every prompt, and the code prefers a whole picture to two
-// laid together — a bird in its look, a hand holding a thing, the gesture of a card.
+// 29.10 — whole pictures instead of collages (docs/GAME_VISUALS.md §12): tools/whole-pictures.json lists the sheets and
+// the names their cells become (the names the code reads; tools/import-whole.py imports a sheet), and the code prefers
+// a whole picture to two laid together — a bird in its look, a hand holding a thing, the gesture of a card.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -14,24 +14,26 @@ import { ART } from '../src/ui/art-manifest.js';
 import { CANVAS_PICTURES } from '../src/ui/pictures.js';
 import { cardPicture } from '../src/games/base.js';
 
-const JOBS = JSON.parse(readFileSync('tools/regen-jobs.json', 'utf8'));
-const names = kind => JOBS.filter(j => j.kind === kind).flatMap(j => j.names.filter(n => n !== '-'));
+const SHEETS = JSON.parse(readFileSync('tools/whole-pictures.json', 'utf8'));
+const names = kind => SHEETS.filter(j => j.kind === kind).flatMap(j => j.names.filter(n => n !== '-'));
 
-test('regen: every job has a prompt, a reference of catalogue pictures, a grid that holds its names, a priority', () => {
-  assert.ok(JOBS.length >= 15, `${JOBS.length} jobs`);
-  assert.equal(new Set(JOBS.map(j => j.id)).size, JOBS.length, 'job ids are file names — one each');
-  for (const j of JOBS) {
+test('whole pictures: each sheet and each picture is listed once, a grid holds its names, the first queue is in the catalogue', () => {
+  assert.ok(SHEETS.length >= 15, `${SHEETS.length} sheets`);
+  assert.equal(new Set(SHEETS.map(j => j.id)).size, SHEETS.length, 'sheet ids are file names — one each');
+  for (const j of SHEETS) {
     assert.match(j.id, /^[a-z0-9-]+$/, j.id);
     assert.ok([1, 2, 3].includes(j.priority), j.id);
+    assert.ok(['gestures', 'holds', 'hang-grips', 'looks', 'flight'].includes(j.kind), `${j.id}: ${j.kind}`);
     assert.equal(j.names.length, j.grid[0] * j.grid[1], `${j.id}: one name per cell`);
-    assert.ok(j.prompt.length > 400 && /magenta \(#FF00FF\)/.test(j.prompt) && /no text/.test(j.prompt), `${j.id}: the prompt asks for the key and no text`);
-    for (const n of [...(j.ref.top ?? []), ...(j.ref.bottom ?? [])]) assert.ok(Object.hasOwn(ART, n), `${j.id}: reference ${n} is in the catalogue`);
+    assert.ok(j.title && j.why, j.id);
   }
-  const all = JOBS.flatMap(j => j.names.filter(n => n !== '-'));
-  assert.equal(new Set(all).size, all.length, 'no picture is generated twice');
+  const all = SHEETS.flatMap(j => j.names.filter(n => n !== '-'));
+  assert.equal(new Set(all).size, all.length, 'no picture is listed twice');
+  for (const n of SHEETS.filter(j => j.priority === 1).flatMap(j => j.names.filter(x => x !== '-'))) assert.ok(Object.hasOwn(ART, n), `${n} is in the catalogue`);
+  assert.match(readFileSync('docs/GAME_VISUALS.md', 'utf8'), /## 12\. Цельные картинки вместо коллажей/);
 });
 
-test('regen: the gestures of the spec\'s set and the coactivation, under the names the cards read', () => {
+test('whole pictures: the gestures of the spec\'s set and the coactivation, under the names the cards read', () => {
   const tz = GESTURE_SETS.tz.gestures.map(g => `gesture-${g.id}`);
   assert.deepEqual(names('gestures').sort(), [...tz, 'gesture-coact'].sort());
   // a card shows the gesture it asks for, a two-channel command the same picture in every set
@@ -40,7 +42,7 @@ test('regen: the gestures of the spec\'s set and the coactivation, under the nam
   for (const file of ['src/games/safe.js', 'src/games/assess.js']) assert.match(readFileSync(file, 'utf8'), /cardPicture\((card|t)\)/, file);
 });
 
-test('regen: a hand holding each thing of «Мастерская», and the three hanging grips whole', () => {
+test('whole pictures: a hand holding each thing of «Мастерская», and the three hanging grips whole', () => {
   const things = [...new Set(Object.entries(OBJECTS).map(([k, o]) => o.art ?? k))];
   assert.deepEqual(names('holds').sort(), things.map(k => `hold-${k}`).sort());
   assert.deepEqual(names('hang-grips').sort(), Object.values(BIONIC.hang.grips).sort());
@@ -48,7 +50,7 @@ test('regen: a hand holding each thing of «Мастерская», and the thre
   assert.match(readFileSync('src/ui/pictures.js', 'utf8'), /\^\(obj\|gesture\|hand\|hold\|/, 'the hold pictures load with the canvas pictures');
 });
 
-test('regen: a look of the bird is a whole picture of a stage that has its place, awake, on the bird it is matched to', () => {
+test('whole pictures: a look of the bird is a whole picture of a stage that has its place, awake, on the bird it is matched to', () => {
   const stages = PET.stages.map(s => s.id);
   for (const n of [...names('looks'), ...names('flight')]) {
     const m = /^pet-([a-z]+)-(happy|waiting)(-nest)?-([a-z]+)$/.exec(n);
@@ -67,19 +69,7 @@ test('regen: a look of the bird is a whole picture of a stage that has its place
     assert.ok(names('flight').includes(`pet-${stage}-happy-${item.id}`), `${stage} flies with ${item.id}`);
 });
 
-test('regen: docs/REGEN.md carries every job and its prompt word for word, the first priority first', () => {
-  const doc = readFileSync('docs/REGEN.md', 'utf8');
-  for (const j of JOBS) {
-    assert.ok(doc.includes(`### \`${j.id}\``), j.id);
-    assert.ok(doc.includes(j.prompt), `${j.id}: the prompt`);
-  }
-  const first = JOBS.filter(j => j.priority === 1).map(j => doc.indexOf(`### \`${j.id}\``));
-  const later = JOBS.filter(j => j.priority > 1).map(j => doc.indexOf(`### \`${j.id}\``));
-  assert.ok(Math.max(...first) < Math.min(...later));
-  assert.match(readFileSync('docs/GAME_VISUALS.md', 'utf8'), /## 12\. Цельные картинки вместо коллажей/);
-});
-
-test('regen: the code prefers the whole picture — the held thing, the narrow cross-fade, the basket in front of a delivered thing', () => {
+test('whole pictures: the code prefers the whole picture — the held thing, the narrow cross-fade, the basket in front of a delivered thing', () => {
   const grip = readFileSync('src/games/grip.js', 'utf8');
   assert.match(grip, /holding = deco && !o\.hot && \(o\.phase === 'carry' \|\| \(o\.phase === 'grasp' && hand\.inContact\)\) && heldPicture\(o, this\.skin\);/);
   assert.match(grip, /if \(!holding && !\(o\.phase === 'done' && o\.failed === 'timeout'\)\) drawObject/);
@@ -87,7 +77,7 @@ test('regen: the code prefers the whole picture — the held thing, the narrow c
   assert.match(readFileSync('src/render/bionic.js', 'utf8'), /const settle = t => \{ const u = Math\.min\(1, Math\.max\(0, \(t - 0\.4\) \/ 0\.2\)\);/);
 });
 
-test('regen: drawHeld lays the picture so the thing is where the game keeps it, the arm above it, the cut-out over a tint', async () => {
+test('whole pictures: drawHeld lays the picture so the thing is where the game keeps it, the arm above it, the cut-out over a tint', async () => {
   const { setSprite, setSpriteMeta } = await import('../src/render/sprites.js');
   const { drawHeld } = await import('../src/render/bionic.js');
   const calls = [];

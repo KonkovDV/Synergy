@@ -371,7 +371,7 @@ export class FlightGame extends Game {
     // 5.32 — the brand's sky (docs/GAME_VISUALS.md): a dawn with a sun halo by day, the northern lights in the brand
     // colours at night; static, so cached. «Меньше движения» freezes the scenery (5.11); the task (rings) still moves.
     const drift = this.reduceMotion ? 0 : this.time;
-    // 5.32, later: the sky is a generated picture by day and by night (render/bionic.js); the drawn one until it loads
+    // 5.32, later: the sky is a picture by day and by night (render/bionic.js); the drawn one until it loads
     const sky = deco ? coverScene(dark ? 'bg-flight-night' : 'bg-flight-day', w, h, 0) : null;
     cachedLayer(ctx, lookKey(sky ? 'flight-sky' : 'flight'), w, h, g => (sky ? g.drawImage(sky.img, sky.x, sky.y, sky.w, sky.h) : paintSky(g, w, h, deco, dark)));
     if (deco && !dark && !sky) {
@@ -475,7 +475,7 @@ export class FlightGame extends Game {
     const bob = this.reduceMotion ? 0 : Math.sin(this.time * 5) * 2;
     if (!COLORS.hc) glow(ctx, x + 4, y + bob, 34, BRAND.mint, COLORS.theme === 'dark' ? 0.6 : 0.4);
     if (drawSprite(ctx, 'flight-flier', x + 4, y + bob - 6, 66)) return;
-    // 5.32: until the bird has wings, a generated toy glider in the brand colours (the drawn one in contrast and until
+    // 5.32: until the bird has wings, a toy glider picture in the brand colours (the drawn one in contrast and until
     // it loads)
     if (!COLORS.hc && drawSprite(ctx, 'prop-glider', x + 2, y + bob, 60)) return;
     const flap = this.reduceMotion ? 0 : Math.sin(this.time * 10) * 6; // 5.17: the wings stand still with «Меньше движения»

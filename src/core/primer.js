@@ -1,8 +1,8 @@
-// «Азбука протеза» (5.15) — the team's sample has a study mode beside its games (task-svc learning-flashcards: topics,
-// a deck of cards to flip, a deck is studied when every card was seen, then a short quiz, results kept). Here the
+// «Азбука протеза» (5.15) — a study mode beside the games: topics, a deck of cards to flip, a deck is studied when
+// every card was seen, then a short quiz, results kept. The
 // topics are what a person learns around the prosthesis: signal and sensors, force and grip, comfort and rest, the
 // prosthesis in daily life — the pains Motorica names: «порог и чувствительность непонятны», «дали распечатку — дома не
-// поняли». Offline, multiple choice only (the sample grades free answers with an AI — no network, no guessing here),
+// поняли». Offline, multiple choice only (no network, no guessing),
 // no time limit and no score against anyone: a wrong answer shows the right one and why, a check can be taken again.
 // Teach-back — checking that the person understood, not that they were told — improved disease-specific knowledge,
 // adherence and self-efficacy in the education of adults with chronic diseases (Ha Dinh et al. 2016, JBI Database of

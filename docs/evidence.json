@@ -1,10 +1,10 @@
 {
  "version": "7.0.0",
- "generated": "2026-12-15T20:18:17.935Z",
+ "generated": "2026-12-15T21:29:49.625Z",
  "tests": {
-  "total": 614,
+  "total": 613,
   "failed": 0,
-  "at": "2026-12-15T20:18:17.935Z",
+  "at": "2026-12-15T21:29:49.624Z",
   "platform": "linux 6.18.44-fc-v1782",
   "node": "v22.23.5"
  },
@@ -15,8 +15,8 @@
   "errors": 0,
   "browser": "158.0.8127.88",
   "axe": "4.14.0",
-  "source": "9adef8d1e6d58c02",
-  "at": "2026-12-15T19:54:09.294Z",
+  "source": "04667bb4c231633d",
+  "at": "2026-12-15T21:23:58.217Z",
   "platform": "linux 6.18.44-fc-v1782",
   "node": "v22.23.5"
  },
@@ -27,9 +27,9 @@
   "combinations": 1992,
   "findings": 0,
   "errors": 0,
-  "seconds": 1420,
-  "source": "9adef8d1e6d58c02",
-  "at": "2026-12-15T20:17:49.457Z",
+  "seconds": 1403,
+  "source": "04667bb4c231633d",
+  "at": "2026-12-15T21:29:23.416Z",
   "platform": "linux 6.18.44-fc-v1782",
   "node": "v22.23.5"
  },

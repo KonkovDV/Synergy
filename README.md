@@ -22,7 +22,7 @@
 | Протезы «Моторики»: сигналы, поведение кисти, ответы специалистов | [`docs/MOTORICA.md`](docs/MOTORICA.md) |
 | Где сделано каждое требование | [таблица ниже](#сигналы-протеза-где-сделано), подробно — [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) |
 | Техническое описание | [`docs/TECH_DOCS.md`](docs/TECH_DOCS.md) |
-| Как использован ИИ | [`docs/AI_REPORT.md`](docs/AI_REPORT.md) |
+| Как проверяется игра | [`docs/QUALITY.md`](docs/QUALITY.md) |
 | Исходный код и эмуляторы | этот репозиторий; эмуляторы — [`src/input/`](src/input) и [`tools/spppr-emulator.mjs`](tools/spppr-emulator.mjs) |
 
 ## Попробовать за три минуты
@@ -198,7 +198,7 @@ npm run audit:layout
 <!-- evidence:begin -->
 | Главное | Цифра | Где проверить |
 |---|---|---|
-| Тесты | 614 тестов, 0 упали | `npm test` |
+| Тесты | 613 тестов, 0 упали | `npm test` |
 | Доступность | 0 нарушений axe: светлая тема — 39 состояний, тёмная — 10 (15.12.2026) | `npm run e2e:a11y` |
 | Раскладка | 83 состояния × 8 экранов × текст 100/130/200 % = 1992 — 0 находок (15.12.2026) | `npm run audit:layout` |
 | Контраст | каждая пара цветов ≥ 4,5:1 в трёх темах | `tests/design.test.mjs` |
@@ -260,7 +260,7 @@ flowchart LR
 | [`docs/MOTORICA.md`](docs/MOTORICA.md) | протезы «Моторики»: сигналы, поведение кисти, ответы специалистов |
 | [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) | каждое требование: решение, файл, проверка |
 | [`docs/TECH_DOCS.md`](docs/TECH_DOCS.md) | установка, запуск, использование, проверка |
-| [`docs/AI_REPORT.md`](docs/AI_REPORT.md) | где использован ИИ и как проверен результат |
+| [`docs/QUALITY.md`](docs/QUALITY.md) | что и как проверяется перед выпуском |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | путь сигнала, слои, правила кода |
 | [`docs/INTEGRATION.md`](docs/INTEGRATION.md) | форматы данных, подключение датчиков и протеза |
 | [`docs/embed/README.md`](docs/embed/README.md) | встраивание в приложение, примеры хостов |

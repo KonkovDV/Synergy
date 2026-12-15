@@ -274,7 +274,7 @@ export class RhythmGame extends Game {
     const beatPhase = (this.time / this.beat) % 1;
     const deco = !COLORS.hc, dark = COLORS.theme === 'dark';
     // 5.32 — the brand's stage (docs/GAME_VISUALS.md): spotlights, light trails on the horizon, glass lanes; cached.
-    // 5.32, later: the stage is a generated picture by day and by night (render/bionic.js); the glass lanes stay drawn
+    // 5.32, later: the stage is a picture by day and by night (render/bionic.js); the glass lanes stay drawn
     const stage = deco ? coverScene(dark ? 'bg-rhythm-night' : 'bg-rhythm-day', w, h, 1) : null;
     cachedLayer(ctx, lookKey(stage ? 'rhythm-stage' : 'rhythm'), w, h, g => paintStage(g, w, h, hitY, laneX, laneW, deco, dark, stage));
     // 5.17 — the beat glows around the two hit circles only: a whole-field pulse for the whole song is the long low

@@ -2,7 +2,7 @@
 // module for the reader (tools/check-release.mjs) and the writers (tools/set-test-count.mjs, tools/evidence.mjs):
 // 6.0, 04.11 — the whole pictures grew the APK from 3668 to 5093 КБ, the size was still typed by hand in four
 // documents, and CI went red on the check. The writer now uses the very pattern the check reads.
-export const NUMBER_DOCS = ['README.md', 'docs/AI_REPORT.md', 'docs/TECH_DOCS.md'];
+export const NUMBER_DOCS = ['README.md', 'docs/QUALITY.md', 'docs/TECH_DOCS.md'];
 
 // Documents that quote the accessibility and layout runs as current (CHANGELOG.md keeps the history of older runs).
 export const RUN_DOCS = NUMBER_DOCS.slice();

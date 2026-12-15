@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Corrects the two pictures of the wrist deviations of the spec's gesture set (6.3.2, docs/ART.md).
 
-docs/REGEN.md asks for: ADDUCTION — a right hand, palm to the viewer (thumb on the viewer's right), tilted towards the
+The sheet asked for: ADDUCTION — a right hand, palm to the viewer (thumb on the viewer's right), tilted towards the
 little finger (the viewer's left), the arrow pointing left; ABDUCTION — the same hand tilted towards the thumb, the
-arrow pointing right. The generator returned something else, and nobody compared the pictures with the prompt:
+arrow pointing right. The pictures came out otherwise, and nobody compared them with the task:
 
   gesture-adduction (6.3.1): the thumb on the LEFT (another hand), tilted to the right, the arrow to the left;
   gesture-abduction (6.3.1): the thumb on the right, tilted to the LEFT, the arrow to the right, a stray speck of the
                              removed background 77 px away from the hand.
 
 So each picture leaned against its own arrow, the «adduction» arrow pointed at the thumb while the cue under it said
-«в сторону мизинца», and the pair showed two different hands. Until the pictures are generated again, they are rebuilt
-from what the generator did give:
+«в сторону мизинца», and the pair showed two different hands. Until the pictures are drawn again, they are rebuilt
+from what they already show:
 
   adduction := the hand of the old «abduction» (thumb right, tilted to the little finger) + the old «adduction» arrow (←);
   abduction := the upright hand of gesture-rest turned about the wrist towards the thumb + the old «abduction» arrow (→).
@@ -172,7 +172,7 @@ def centre(img: np.ndarray) -> np.ndarray:
 
 
 def adduction(a_old: np.ndarray, b_old: np.ndarray) -> np.ndarray:
-    figure, _ = split(a_old)   # thumb on the right, tilted towards the little finger: what the prompt asked for
+    figure, _ = split(a_old)   # thumb on the right, tilted towards the little finger: what the sheet asked for
     figure = lower_figure(figure)
     _, arrow = split(b_old)    # points left
     return centre(over(figure, place_arrow(figure, arrow, -1)))

@@ -1,13 +1,13 @@
-// The bionic hand of the games from generated pictures (5.32, docs/GAME_VISUALS.md §7–8): three poses of one design —
+// The bionic hand of the games from pictures (5.32, docs/GAME_VISUALS.md §7–8): three poses of one design —
 // open palm, rest, fist — standing on its socket («Две руки», «Первые шаги») or hanging from an arm («Мастерская»).
 // The pose of the hand model picks the two nearest pictures. Until the pictures load, a game draws its drawn hand.
-// Also the generated room of the hands: a studio with a glossy table, by day and by night.
+// Also the room of the hands: a studio with a glossy table, by day and by night.
 import { BRAND, glow, mix, linear } from './fx.js';
 import { SKIN_COLORS } from './draw.js';
 import { sprite, drawSprite, drawTinted, spriteAspect, spriteMeta } from './sprites.js';
 
 /**
- * The pictures of each kind and what tools/import-generated.py measured on them, in fractions of the picture: the palm light
+ * The pictures of each kind and what tools/import-sheets.py measured on them, in fractions of the picture: the palm light
  * of each pose, the wrist band, the fingertip line of each pose and (hanging) the arm across the top edge.
  */
 export const BIONIC = Object.freeze({
@@ -17,7 +17,7 @@ export const BIONIC = Object.freeze({
       key: [0.513, 0.61], thumb: [0.526, 0.639], indication: [0.527, 0.644], thumbflex: [0.524, 0.651] },
     band: 0.724,
     // 26.10: the grips whose fingers disagree, from the sheets of the gesture pictures laid onto these (the same band
-    // row and socket end — tools/import-generated.py --stand-grips)
+    // row and socket end — tools/import-sheets.py --stand-grips)
     grips: { pinch: 'hand-pinch', point: 'hand-point', key: 'hand-key', thumb: 'hand-thumb', indication: 'hand-indication', thumbflex: 'hand-thumbflex' },
   },
   hang: {
@@ -31,7 +31,7 @@ export const BIONIC = Object.freeze({
     // the key between the thumb's pad and the side of the index (read from 2× crops with a 0.1 grid)
     grasp: { pinch: [0.70, 0.80], key: [0.60, 0.74] },
     // 26.10: the grips whose fingers disagree (a pinch, a key), the same hand from another sheet scaled onto these
-    // pictures (tools/import-generated.py --hang-grips); a grip closes from the open hand straight into its picture
+    // pictures (tools/import-sheets.py --hang-grips); a grip closes from the open hand straight into its picture
     grips: { pinch: 'hand-down-pinch', key: 'hand-down-key', point: 'hand-down-point' },
   },
 });
@@ -173,9 +173,9 @@ function drawArm(ctx, x, top, ht, armTo, sx) {
 }
 
 /**
- * 29.10 — the hanging hand holding a thing, generated whole (`hold-<thing>`, docs/GAME_VISUALS.md §12): its fingers
+ * 29.10 — the hanging hand holding a thing, drawn whole (`hold-<thing>`, docs/GAME_VISUALS.md §12): its fingers
  * wrap the thing, which a hand and a thing laid as two pictures did not (the thing hung under the fingertips). What
- * tools/regen.py measured (`spriteMeta`): [x, y] — the thing's centre from the arm's axis and the picture's top,
+ * tools/import-whole.py measured (`spriteMeta`): [x, y] — the thing's centre from the arm's axis and the picture's top,
  * [w, h] — the picture, in heights `ht` of the hanging pictures, whose arm it shares; the wrist band, of its height. The shell below the wrist
  * band takes the tint of the skin; the thing, cut out of the same picture (`hold-<thing>-obj`), is laid back untinted —
  * a coral hand, not a coral egg. Draws with the thing's centre at (x, y); false until the picture loads.
@@ -191,7 +191,7 @@ export function drawHeld(ctx, name, x, y, ht, { mirror = false, tint = null, arm
   return true;
 }
 
-// The generated rooms by day and by night (measured by tools/import-generated.py, fractions of the picture's height):
+// The rooms by day and by night (measured by tools/import-sheets.py, fractions of the picture's height):
 // «Две руки» — the back edge of the table top and its front light strip; «Мастерская» — the light strip of the bench.
 const ROOM = { light: ['bg-duo-day', 0.646, 0.778], dark: ['bg-duo-night', 0.624, 0.784] };
 const WORKSHOP = { light: ['bg-grip-day', 0.708], dark: ['bg-grip-night', 0.693] };
@@ -222,7 +222,7 @@ export function workshopPlace(w, h, stripY, dark) {
 }
 
 /**
- * A generated scene covering the whole field (the sky of «Полёт», the stage of «Ритм», the vault of «Сейф»): `anchor`
+ * A picture of a scene covering the whole field (the sky of «Полёт», the stage of «Ритм», the vault of «Сейф»): `anchor`
  * — which part of the picture stays in view when the field is narrower or shorter (0 — the top, 0.5 — the middle,
  * 1 — the bottom). Null until the picture loads; the game then paints its drawn scene.
  */

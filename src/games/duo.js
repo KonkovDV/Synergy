@@ -15,7 +15,7 @@ import { fmtFixed } from '../core/format.js';
 
 const WORD = { close: 'сжимает', open: 'раскрывает', rest: 'отдыхает' };
 
-// 5.32 — the bionic hands and the room are generated pictures (render/bionic.js, docs/GAME_VISUALS.md §7).
+// 5.32 — the bionic hands and the room are pictures (render/bionic.js, docs/GAME_VISUALS.md §7).
 const prompt = (left, right, from) => ({
   id: `${left}-${right}`, left, right, from,
   name: left === right ? `Обе ${WORD[left].replace('ет', 'ют')}` : `Левая ${WORD[left]}, правая ${WORD[right]}`,

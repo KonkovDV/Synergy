@@ -203,7 +203,7 @@ test('26.10 grips of the bionic hand: every grip picture is in the catalogue, is
   }
 });
 
-test('5.32 generated pictures: with every picture loaded, «Мастерская», «Две руки» and «Полёт» draw in every look', async () => {
+test('5.32 pictures: with every picture loaded, «Мастерская», «Две руки» and «Полёт» draw in every look', async () => {
   const { setSprite } = await import('../src/render/sprites.js');
   const { ART } = await import('../src/ui/art-manifest.js');
   const { drawBionic, bionicTip, bionicHolds, placeScene } = await import('../src/render/bionic.js');

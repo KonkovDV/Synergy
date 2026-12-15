@@ -268,7 +268,7 @@ export class SafeGame extends Game {
     const open = this.openedAt !== undefined ? Math.min(1, (this.time - this.openedAt) * 2) : 0;
     // 5.32 — the vault room (docs/GAME_VISUALS.md): a light from above onto the safe, light trails on the wall; cached.
     // the body and the door ring do not move: they are part of the cached room, only the dial turns in the frame
-    // 5.32, later: the vault room is a generated picture by day and by night (render/bionic.js); the safe stays drawn
+    // 5.32, later: the vault room is a picture by day and by night (render/bionic.js); the safe stays drawn
     const room = deco ? coverScene(dark ? 'bg-safe-night' : 'bg-safe-day', w, h, 0.5) : null;
     cachedLayer(ctx, lookKey(`safe${n}${room ? '-room' : ''}`), w, h, g => {
       if (room) g.drawImage(room.img, room.x, room.y, room.w, room.h); else paintVault(g, w, h, cx, cy, R, deco, dark);

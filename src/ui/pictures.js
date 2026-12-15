@@ -47,7 +47,7 @@ const NESTED = 'twigs';
 const BESIDE = /^(apples|lantern|book)$/;
 /** Whether a picture is a bird sitting in its nest (`…-nest`, or in a look `…-nest-<look>`). */
 const inNest = name => /-nest(-|$)/.test(name);
-/** 29.10: the bird in its look generated whole (`<picture>-<look>`, docs/GAME_VISUALS.md §12), when it exists. */
+/** 29.10: the bird in its look drawn whole (`<picture>-<look>`, docs/GAME_VISUALS.md §12), when it exists. */
 const dressedName = (name, look) => (name && look && Object.hasOwn(ART, `${name}-${look}`) ? `${name}-${look}` : null);
 /**
  * 29.10: a sleeping bird has taken its look off — asleep it is the picture of its mood with nothing on or beside it.
@@ -59,8 +59,8 @@ const asleep = name => /^pet-[a-z]+-rest(-|$)/.test(name);
 /**
  * The picture of the Firebird for a stage, a mood and an optional pose (young and grown birds wave, read and hold a
  * star). `items` — `{ nest, look }` (core/pet.js). With the nest of twigs worn, the bird is a picture of its own sitting
- * in the nest (`…-nest`, 26.10 — generated whole, one light, one scale). 29.10: in a look, the bird is the whole picture
- * of that look (`…-<look>`) — of the pose if there is one, else of the mood. Where it is not generated yet, the look is
+ * in the nest (`…-nest`, 26.10 — drawn whole, one light, one scale). 29.10: in a look, the bird is the whole picture
+ * of that look (`…-<look>`) — of the pose if there is one, else of the mood. Where it is not drawn yet, the look is
  * laid over (petThings), and a pose that covers its place (the star above the head, the book on the chest) gives way to
  * the mood picture, so a pose does not hide what the player chose to wear.
  */
@@ -123,7 +123,7 @@ export function petPicture(stage, mood, size, { items = {}, pose = null, cls = '
 
 /**
  * Pictures that games draw on the canvas: the Workshop objects and the hand holding each (29.10), the gesture hands of
- * «Сейф», the bionic hands, the generated rooms and the basket, the tutorial lock.
+ * «Сейф», the bionic hands, the rooms and the basket, the tutorial lock.
  */
 export const CANVAS_PICTURES = Object.freeze(Object.keys(ART).filter(n => /^(obj|gesture|hand|hold|bg-(duo|grip|flight|rhythm|safe)|prop)-/.test(n)).concat('ico-lock'));
 
@@ -164,7 +164,7 @@ export const petFlyer = stageId => (['egg', 'chick'].includes(stageId) ? null : 
 const WORN_IN_FLIGHT = item => !!item && item !== NESTED && !BESIDE.test(item);
 
 /**
- * 26.10: the Firebird of «Полёт» wears what it wears in the nest. 29.10: the happy picture of its look generated whole
+ * 26.10: the Firebird of «Полёт» wears what it wears in the nest. 29.10: the happy picture of its look drawn whole
  * (`pet-<stage>-happy-<look>`); until that exists, the thing laid at its box of art-manifest.js (as petPicture lays it),
  * drawn once into a canvas — the game draws one sprite. Until the pictures load, or if a thing fails to, the bird flies
  * as it is; the egg and the chick leave it to the glider.

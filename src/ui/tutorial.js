@@ -85,7 +85,7 @@ export function tutorialScreen(app, { from = 'home' } = {}) {
       const tipText = onScreen ? run.step.tip : 'Не получается? Проверьте, что датчики плотно прилегают к коже, или пройдите калибровку в настройках.';
       if (run.showTip && !tip.textContent) { tip.textContent = tipText; app.say(tipText); }
       // Live picture: the prosthesis follows the signal; the force band of the «level» step is drawn.
-      // 5.32: the generated studio and hand of «Две руки» (render/bionic.js); the drawn ones until the pictures load.
+      // 5.32: the studio and hand pictures of «Две руки» (render/bionic.js); the drawn ones until the pictures load.
       const mirror = (s.side === 'left') !== !!s.mirrorHint, lit = locked ? 0 : intent.intensity, pose = hand.pose();
       const room = COLORS.hc ? null : roomPlace(320, 240, 178, COLORS.theme === 'dark');
       if (room) ctx.drawImage(room.img, room.x, room.y, room.w, room.h);

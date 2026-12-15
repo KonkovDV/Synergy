@@ -341,7 +341,7 @@ export class GripGame extends Game {
     const deco = !COLORS.hc;
     // 5.32 — the bionic workshop (docs/GAME_VISUALS.md): a light wall with the brand's glow and light trails, a graphite
     // bench with a mint light strip instead of an empty floor. Static, so it is painted once into a cached layer.
-    // 5.32, later: the wall and the bench are a generated picture (render/bionic.js), its light strip under the belt.
+    // 5.32, later: the wall and the bench are a picture (render/bionic.js), its light strip under the belt.
     const room = deco ? workshopPlace(w, h, beltY + beltH + 2, COLORS.theme === 'dark') : null;
     cachedLayer(ctx, lookKey(room ? 'grip-room' : 'grip'), w, h, g => {
       if (room) { g.drawImage(room.img, room.x, room.y, room.w, room.h); paintBelt(g, w, beltY, beltH, deco); } else paintWorkshop(g, w, h, beltY, beltH, deco);
@@ -388,7 +388,7 @@ export class GripGame extends Game {
       const lift = Math.max(0, objY - oy) / (s * 0.8);
       if (deco && !(o.phase === 'done' && o.delivered)) softShadow(ctx, ox, beltY + 2, s * 0.42 * (1 - 0.3 * Math.min(1, lift)), s * 0.09, 0.28 * (1 - 0.6 * Math.min(1, lift)));
       const squeeze = o.phase !== 'arrive' && hand.inContact ? hand.force : 0;
-      // 29.10: held, the hand and the thing are one generated picture (drawHeld below); hot tea keeps its drawn tilt
+      // 29.10: held, the hand and the thing are one picture (drawHeld below); hot tea keeps its drawn tilt
       holding = deco && !o.hot && (o.phase === 'carry' || (o.phase === 'grasp' && hand.inContact)) && heldPicture(o, this.skin);
       if (!holding && !(o.phase === 'done' && o.failed === 'timeout')) drawObject(ctx, o, ox, oy, s, squeeze);
       // in the basket: its front wall is in front of the thing (it was drawn over the crate)
@@ -398,7 +398,7 @@ export class GripGame extends Game {
       if (o.phase === 'done' && o.delivered && !o.bursted && o.t >= 0.2) { o.bursted = true; this.burst(ox, by - s * 0.15, COLORS.good, 12, 140, 260, 0.6); }
     }
     // Hand from above (fingers down) with its shadow on the belt; a soft scan light points at the object to take.
-    // 5.32: the hand is a generated picture hanging from an arm (render/bionic.js); its fingertips reach the top of the
+    // 5.32: the hand is a picture hanging from an arm (render/bionic.js); its fingertips reach the top of the
     // object, so the fist closes over it. The drawn hand stands in until the pictures load.
     const hoy = handOy ?? oy; // where the hand works: at the thing, or above the basket once the thing is let go
     const fingerReach = s * 1.72, hy = hoy - fingerReach - s * 0.1, pose = hand.pose(), held = { grip: hand.grip, amount: hand.closure };
@@ -454,7 +454,7 @@ export class GripGame extends Game {
 }
 
 /**
- * The generated picture of the hand holding this thing (`hold-<thing>`, docs/GAME_VISUALS.md §12) when it has loaded,
+ * The picture of the hand holding this thing (`hold-<thing>`, docs/GAME_VISUALS.md §12) when it has loaded,
  * else null. The shell takes a skin's colour only where the thing is cut out of the picture (`…-obj`, laid back
  * untinted); a thing as pale as the shell (the egg, the cup) has no cut-out, so a coloured skin keeps the hand and the
  * thing as two pictures rather than tint the egg — the plain skin, near white, shows the whole picture as it is.
@@ -526,7 +526,7 @@ function drawBasket(ctx, bx, by, s, deco, lit) {
   const x = bx - s * 0.7, y = by - s * 0.55, ww = s * 1.4, hh = s * 0.75;
   if (deco) softShadow(ctx, bx, by + s * 0.22, s * 0.85, s * 0.12, 0.3);
   if (deco && lit > 0) glow(ctx, bx, y, s * 1.2, BRAND.mint, lit);
-  // 5.32: the generated basket (its bottom on the same line as the drawn one), the drawn crate until it loads
+  // 5.32: the basket picture (its bottom on the same line as the drawn one), the drawn crate until it loads
   const aspect = deco ? spriteAspect('prop-basket') : null;
   if (aspect && drawSprite(ctx, 'prop-basket', bx, y + hh + s * 0.04 - ww * 1.08 * aspect / 2, ww * 1.08)) {
     if (lit > 0) { ctx.save(); ctx.globalAlpha = lit; ctx.strokeStyle = BRAND.mint; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x + ww * 0.02, y + hh + s * 0.04 - ww * 1.08 * aspect + 3); ctx.lineTo(x + ww * 0.98, y + hh + s * 0.04 - ww * 1.08 * aspect + 3); ctx.stroke(); ctx.restore(); }

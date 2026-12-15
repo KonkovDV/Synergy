@@ -10,10 +10,10 @@
 2. Off centre: the pictures of the gestures are fitted to their canvas (the subject's box centred, 11 px from the edge)
    and drawn centred on a card. «Отведение» was fitted with a speck at its left edge, so its hand stood 15 % to the right
    of «Приведение».
-3. «Разгибание»: the generated picture bent the hand 40° towards the palm (a flexion) under the arrow of an extension;
-   tools/regen.py asked for «bent backwards … towards the back of the hand». The hand is turned about the back corner of
+3. «Разгибание»: the picture bent the hand 40° towards the palm (a flexion) under the arrow of an extension;
+   the sheet asked for «bent backwards … towards the back of the hand». The hand is turned about the back corner of
    the wrist to 60° of extension, the joint is filled by sweeping the wrist's top edge through the turn, the arrow is
-   set above the joint, and the picture is fitted again. Only the generated file (its sha256) is changed, so a second
+   set above the joint, and the picture is fitted again. Only the original file (by its sha256) is changed, so a second
    run finds nothing.
 Only the pixels of a repair change. Needs Pillow, numpy and opencv-python-headless.
 """
@@ -26,10 +26,10 @@ ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / "public" / "art"
 MAX_PX, FAR = 120, 0.02
 MARGIN = 11  # the gesture pictures: the subject's box 11 px from the canvas edge
-# WebP quality of each family: tools/import-art.py ROLES, tools/import-generated.py QUALITY (hand-*) and 86 (hold-*)
+# WebP quality of each family: tools/import-art.py ROLES, tools/import-sheets.py QUALITY (hand-*) and 86 (hold-*)
 QUALITY = {"pet-": 80, "mio-": 82, "game-": 82, "nav-": 86, "ico-": 84, "ach-": 84, "gift-": 84, "obj-": 84,
            "gesture-": 84, "skin-": 84, "empty-": 82, "hand-": 92, "hold-": 86}
-# «Разгибание» as generated, and the turn that makes it an extension: the back corner of the wrist (x, y), degrees
+# «Разгибание» as drawn, and the turn that makes it an extension: the back corner of the wrist (x, y), degrees
 # counter-clockwise, the arrow's shift (x, y); pixels of the 256 px picture
 EXTENSION = {"sha256": "967a0be51fc517783f3676698faf36edc97eb2247ab9307067fd97b8bc924aa0",
              "pivot": (73, 127), "turn": 100, "arrow": (-28, -30)}

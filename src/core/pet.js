@@ -109,8 +109,8 @@ export function petTap(state, n = 0) {
  * What the pet wears (5.13; 29.10 — one picture, not a collage). The nest it sits in and ONE look: a thing on the head,
  * on the chest or beside it. Things laid over the bird as separate pictures read as stickers — another light and scale,
  * a kokoshnik slid off the crest, a lantern hanging in the air (docs/GAME_VISUALS.md §12) — so the bird in its look is a
- * picture generated whole. Three slots at once would need one for every combination (5 × 5 × 3 per stage and mood);
- * one look needs one per thing. Until a whole picture is generated the thing is still laid on (ui/pictures.js).
+ * picture drawn whole. Three slots at once would need one for every combination (5 × 5 × 3 per stage and mood);
+ * one look needs one per thing. Until a whole picture is drawn the thing is still laid on (ui/pictures.js).
  */
 export const PET_SLOTS = [
   { id: 'nest', name: 'Гнездо', from: 'egg' },
