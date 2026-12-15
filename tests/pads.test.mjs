@@ -1,5 +1,5 @@
 import './pin-set.mjs'; // the suite of earlier releases speaks the «Синергия» set (tests/pin-set.mjs)
-// Q&A of the organizers (04.11.2026), answer 13: the main control is the stream; touch is for menus, settings and emulation;
+// Motorica's answers of 04.11.2026, № 13: the main control is the stream; touch is for menus, settings and emulation;
 // on the screen of an emulator buttons, sliders, even multi-touch are fine, but with real EMG multi-touch is not — one area
 // for the healthy hand, the rest by EMG. Until 6.1 the play screen kept the pads of the emulator under every external
 // source, a prosthesis included. Now they appear only for a source that reads them: the raw-EMG lab says so on connect.

@@ -29,7 +29,7 @@ export function onboardingScreen(app, { safety = false } = {}) {
       // the first frame is read at a glance; the words are the same
       h('ul', { class: 'onb-features' },
         feature('pet-egg-happy', 'Жар-птица растёт с вами', 'Тренировки согревают яйцо — из него вырастет огненная птица.'),
-        feature('ico-effort', 'Четыре игры', 'Взять с нужной силой, удержать, отпустить, сменить хват, включиться вовремя.'),
+        feature('ico-effort', 'Шесть игр', 'Взять с нужной силой, удержать, отпустить, сменить хват, включиться вовремя, работать двумя руками.'),
         feature('ico-waiting', `${SESSION.activeMin[0]}–${SESSION.activeMin[1]} минут за раз`, 'Сколько дней в неделю, лучше решить с реабилитологом или протезистом.'))],
     () => [h('div', { class: 'onb-hero' }, trails(), safetyCover(),
       h('h1', {}, 'Безопасно'),
@@ -41,7 +41,7 @@ export function onboardingScreen(app, { safety = false } = {}) {
       h('p', { class: 'lead' }, 'Несколько вопросов — и можно начинать.')),
       h('p', {}, 'Как вы управляете протезом?'),
       segmented(Object.entries(SCHEME_INFO).map(([value, i]) => ({ value, label: i.name, sub: i.short })), s.scheme, v => { s.scheme = v; }, 'Схема управления'),
-      // 6.3.2 — the experts of Motorica, 09.11 (answer 2): a beginner starts with the threshold scheme; serial hands are
+      // 6.3.2 — Motorica's specialists, 09.11, № 2: a beginner starts with the threshold scheme; serial hands are
       // two-channel threshold ones, the proportional mode is only on prototypes under trial. The threshold scheme is the
       // default (core/storage.js); the person's own hand still decides — the prosthetist knows its scheme.
       h('p', { class: 'note' }, 'Новичку эксперты «Моторики» советуют начинать с пороговой схемы: так управляются серийные протезы. Пропорциональная — только у прототипов на испытаниях. Если у вашего протеза другая схема, выберите её; сменить можно в настройках.'),
@@ -52,7 +52,7 @@ export function onboardingScreen(app, { safety = false } = {}) {
       h('p', {}, 'Кто будет заниматься?'),
       segmented([{ value: 'adult', label: 'Взрослый' }, { value: 'child', label: 'Ребёнок', sub: 'с родителем' }], s.audience, v => { s.audience = v; }, 'Кто занимается'),
       h('label', { class: 'row' }, h('span', {}, 'Как к вам обращаться (необязательно)'), h('input', { type: 'text', maxlength: 24, value: s.name, oninput: e => { s.name = e.target.value.trim(); } })),
-      // 6.3.3 — the experts of Motorica, 09.11 (answer 10): adults rather follow numbers; the person chooses.
+      // 6.3.3 — Motorica's specialists, 09.11, № 10: adults rather follow numbers; the person chooses.
       h('p', {}, 'Как отмечать прогресс?'),
       segmented([{ value: 'firebird', label: 'Жар-птица', sub: 'растёт от дней тренировок' }, { value: 'numbers', label: 'Только цифры', sub: 'без питомца' }], s.companion, v => { s.companion = v; petRow.hidden = v === 'numbers'; }, 'Как отмечать прогресс'),
       // 5.13 (the sample's naming screen): a name of one's own makes the bird one's own; the field is optional.

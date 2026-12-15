@@ -1,7 +1,7 @@
 // EmgEmulator — turns a desired activation (from touch pads, keyboard or autopilot) into a
 // realistic EMG *envelope*: muscle rise/decay, band-limited noise, ~9 Hz tremor, channel crosstalk,
 // and, for gestures, recognition latency, confidence jitter and short misclassifications.
-// Same SignalFrame contract as the organizers' emulator or a real prosthesis.
+// Same SignalFrame contract as Motorica's emulator or a real prosthesis.
 import { GESTURE_BY_ID, GESTURE_CLASS_ORDER, COMMAND } from '../core/vocabulary.js';
 import { GESTURE_CONFUSION } from '../config.js';
 import { confusionRow, pickWeighted } from '../core/confusion.js';
@@ -86,7 +86,7 @@ export class EmgEmulator {
     const gesture = sinceChange < 110 ? this.shownGesture : wanted;
     this.shownGesture = gesture;
     const confidence = Math.max(0, Math.min(1, 0.93 - 0.12 * r + 0.05 * r * this.rng.gauss()));
-    // 5.29: the frame also carries what a recognizer (СППР) sends — a probability per class of the set (meetup 21.10).
+    // 5.29: the frame also carries what a recognizer (СППР) sends — a probability per class of the set (Motorica's presentation of 21.10).
     return { gesture, confidence, probs: classProbabilities(gesture, confidence), effort: Math.max(...this.env) }; // effort = EMG amplitude, not the wish
   }
 }

@@ -51,7 +51,7 @@ export function bottomNav(app, active) {
   // 5.16: the illustrated icons of the sections (public/art/nav-*); the line icon stands in for a missing picture.
   const item = (id, glyph, label) => h('button', { class: `nav-item ${active === id ? 'active' : ''}`, 'aria-current': active === id ? 'page' : null, 'data-tour': `nav.${id}`, onclick: () => app.go(id) },
     h('span', { class: 'nav-icon', 'aria-hidden': 'true' }, picture(`nav-${glyph}`, 28, 'nav-art', () => icon(glyph))), h('span', { class: 'nav-label' }, label));
-  // 6.3.3: progress in numbers only (answer 10 of the experts, 09.11) — no section of the bird
+  // 6.3.3: progress in numbers only (Motorica's specialists, 09.11, № 10) — no section of the bird
   const pet = withPet(app.settings);
   return h('nav', { class: `bottom-nav${pet ? '' : ' three'}`, 'aria-label': 'Разделы' }, item('home', 'home', 'Главная'), pet ? item('nest', 'bird', 'Жар-птица') : null, item('progress', 'progress', 'Прогресс'), item('settings', 'settings', 'Настройки'));
 }
@@ -99,7 +99,7 @@ export function signalMeter(app) {
   const chip = h('div', { class: 'meter-chip' }, 'Покой');
   // 5.29: what a recognizer (СППР) saw — the three most probable classes of its stream, in the gesture scheme only.
   const probs = h('p', { class: 'meter-probs', hidden: true });
-  // 6.0 — the joystick of the task's СПППР: x = flexion − extension (A to the left, as the bar of A), y = pronation −
+  // 6.0 — the joystick of the СПППР stream: x = flexion − extension (A to the left, as the bar of A), y = pronation −
   // supination, z = abduction − adduction under it; and the stream in one line (rate, jitter, forgiven noise, a pause).
   const dot = h('b', { class: 'stick-dot' }), zFill = h('b');
   const stick = h('div', { class: 'meter-stick', hidden: true },
@@ -159,7 +159,7 @@ export function signalMeter(app) {
 /**
  * 6.0 — the СПППР stream in one line: packets a second, the jitter, the single wrong packets (6.3.2: «откатов» — a
  * command of one packet the next one took back; until then «прощено шумов»), refused packets; while no packet
- * comes for more than 200 ms — that the speed fades (the task's inertia), not that the person stopped. 04.11: a stream of
+ * comes for more than 200 ms — that the speed fades (the spec's inertia), not that the person stopped. 04.11: a stream of
  * fewer classes than the game's set (a «2 жеста» СПППР under the seven) says which set fits it (core/spppr.js).
  */
 export function streamLine(decoder, intent = null) {
@@ -173,7 +173,7 @@ export function streamLine(decoder, intent = null) {
 
 /**
  * 5.32 — the last 5 s of A and B with each channel's switch-on line, like the sensor graph of the prosthesis app. Where
- * both channels are on, the strip is tinted: that is the counter-signal the meetup asked to train away. The line under
+ * both channels are on, the strip is tinted: that is the counter-signal Motorica asked to train away (21.10). The line under
  * it says the same in words once a second (no live region: a screen reader reads it when asked, not 60 times a second).
  */
 export function signalTraceView(app) {
@@ -296,7 +296,7 @@ export function mioAvatar(mood = 'support', size = 48) {
  * where any closing grip counts (5.10). `spoken` — the voice version.
  */
 export function handsFreeText(scheme, seconds, action, { spoken = false } = {}) {
-  // 6.3.2: a set of the task's СПППР has one gesture that closes the hand, and it is no grip — it is named («Сгибание»)
+  // 6.3.2: a СПППР set has one gesture that closes the hand, and it is no grip — it is named («Сгибание»)
   const grasp = GRIPS_ARE_GESTURES ? 'любой хват' : closingGestureWord();
   const what = scheme === 'gesture' ? grasp : 'сжатие (A)';
   return spoken ? `Чтобы ${action === 'старт' ? 'начать' : 'продолжить'} без касания, расслабьтесь, затем удерживайте ${scheme === 'gesture' ? grasp : 'сжатие'}.`

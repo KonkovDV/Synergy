@@ -922,7 +922,7 @@ table.data th { font-size: 0.75rem }
   .frame .tut-canvas { height: clamp(90px, 30dvh, 200px) }
 }
 /* Demo profile: the banner takes its height from a full-height screen instead of pushing its bottom (the pads)
-   off the screen — the mode used to present the game to the jury. */
+   off the screen — the mode used to present the game. */
 .app:has(> .showcase-banner):has(> .play-screen, > .frame) { height: 100dvh; display: flex; flex-direction: column }
 .app:has(> .showcase-banner) > .play-screen, .app:has(> .showcase-banner) > .frame { height: auto; flex: 1; min-height: 0 }
 /* Dialog sheets scroll, their actions do not: «Старт» stays visible on any phone (it was scrolled out of sight). */
@@ -1222,7 +1222,7 @@ span.evo { position: relative; display: inline-grid; place-items: center; flex: 
 :root.rm .xp-float { animation: none }
 @media (prefers-reduced-motion: reduce) { .xp-float { animation: none !important } }
 
-/* Week to week (the organiser's IR brochure: the current period in green, the previous one in grey, an outlined chip). */
+/* Week to week (Motorica's IR brochure: the current period in green, the previous one in grey, an outlined chip). */
 .wk-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px }
 .wk-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700 }
 .delta { flex: none; border: 1.5px solid var(--line-strong); border-radius: 99px; padding: 1px 10px; font-size: 0.8125rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums }
@@ -1396,7 +1396,7 @@ h2.with-art .art, b.with-art .section-art { width: 2rem; height: 2rem }
   .safe-plot .lamp.miss, .stars-plot .lamp.miss { fill: GrayText }
 }
 
-/* 5.30 — the controls under the hand that taps them (meetup 21.10.2026: «под правую, левую, здоровую руку»;
+/* 5.30 — the controls under the hand that taps them (Motorica, 21.10.2026: «под правую, левую, здоровую руку»;
    core/hands.js). Landscape: the signal and the pads move to the left column for the left hand, the field to the right. */
 @media (orientation: landscape) and (max-height: 540px) {
   [data-hand="left"] .play-screen { grid-template-columns: minmax(280px, 42%) minmax(0, 1fr) }
@@ -1419,7 +1419,7 @@ h2.with-art .art, b.with-art .section-art { width: 2rem; height: 2rem }
 .pads-keys { display: none; grid-column: 1 / -1; margin: 2px 0 0; text-align: center; font-size: 0.75rem; color: var(--muted) }
 @media (hover: hover) and (pointer: fine) { .pads-keys { display: block } }
 
-/* 5.30 — a computer (Windows, macOS; the meetup: «можно зайти на сайт»): in a wide window the play screen spreads like a
+/* 5.30 — a computer (Windows, macOS; Motorica, 21.10: «можно зайти на сайт»): in a wide window the play screen spreads like a
    landscape phone — the field on the left, the hint, the signal and the pads on the right (on the left for the left
    hand) — instead of a 560 px phone column in the middle of the screen. The other screens stay a readable column. */
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {

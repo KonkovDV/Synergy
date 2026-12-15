@@ -2,17 +2,17 @@
 
 Use it to plug ANY emulator or sensor into the game (Settings → Источник → Внешний → ws://host:8765):
   python3 bridge/ws_bridge.py --demo            scripted two-channel pattern (no input needed)
-  python3 bridge/ws_bridge.py --demo-gestures   scripted cycle through the 7 states of the СПППР (task of 28.10)
+  python3 bridge/ws_bridge.py --demo-gestures   scripted cycle through the 7 states of the СПППР (spec of 28.10)
   some_emulator | python3 bridge/ws_bridge.py --stdin
                                                 one frame per line: "a b", "a,b" or JSON {"a":..,"b":..,"gesture":..};
-                                                a packet of the task {"timestamp_ms":..,"dist":{..}} is forwarded once,
+                                                a СПППР packet {"timestamp_ms":..,"dist":{..}} is forwarded once,
                                                 as it came (6.0: node tools/spppr-emulator.mjs | … --stdin)
   python3 bridge/ws_bridge.py --lab             4-ch raw synthetic EMG → filter → features → LDA (7 gestures);
                                                 the on-screen pads of the game choose what to synthesize: the lab
                                                 greets every client with {"type":"bridge-hello","intents":true}, and only
                                                 then the game shows its pads (6.1; with real EMG — no multi-touch)
                                                 (needs numpy/scipy/scikit-learn: pip install -r lab/requirements.txt)
-  python3 bridge/ws_bridge.py --lab --spppr     the same lab, but each decision is the packet of the task
+  python3 bridge/ws_bridge.py --lab --spppr     the same lab, but each decision is a СПППР packet
                                                 {"timestamp_ms": MCU time, "dist": {7 states}}
 Frames: {"a": 0..1, "b": 0..1, "gesture"?: id, "confidence"?: 0..1, "effort"?: 0..1} at 50 Hz.
 
@@ -63,7 +63,8 @@ def clean_intent(msg):
         return max(0.0, min(1.0, f)) if f == f else d
     gesture = msg.get('gesture') if msg.get('gesture') in GESTURES else None
     return {'type': 'intent', 'gesture': gesture, 'effort': num(msg.get('effort'), 0.6), 'a': num(msg.get('a'), 0.0), 'b': num(msg.get('b'), 0.0)}
-# 6.0 — the 7 states of the СПППР (task of 28.10.2026), in the class order of src/core/vocabulary.js (the gate checks it).
+# 6.0 — the 7 states of the СПППР (Motorica's signal spec of 28.10.2026), in the class order of src/core/vocabulary.js
+# (the order is the class index).
 GESTURES = ['rest', 'flexion', 'extension', 'pronation', 'supination', 'adduction', 'abduction']
 CLOSING, OPENING = 'flexion', 'extension'  # the flexors close the hand, the extensors open it
 
@@ -88,13 +89,13 @@ class GestureDemoSource:
 
 
 def is_task_packet(msg):
-    """6.0 — the packet of the task: {"timestamp_ms": .., "dist": {..}}. Its time is the MCU's, so it is never resent."""
+    """6.0 — the СПППР packet: {"timestamp_ms": .., "dist": {..}}. Its time is the MCU's, so it is never resent."""
     return isinstance(msg, dict) and 'timestamp_ms' in msg and isinstance(msg.get('dist'), dict)
 
 
 class StdinSource:
-    """One frame per line. A frame is resent at the bridge's rate (the game's watchdog wants a stream), a packet of
-    the task is queued and forwarded exactly once, in order: its timestamp is the MCU's, a copy would be a duplicate."""
+    """One frame per line. A frame is resent at the bridge's rate (the game's watchdog wants a stream), a СПППР
+    packet is queued and forwarded exactly once, in order: its timestamp is the MCU's, a copy would be a duplicate."""
     MAX_QUEUE = 512
 
     def __init__(self):
@@ -125,7 +126,7 @@ class StdinSource:
 
 class LabSource:
     """Raw-EMG lab: the game sends {"type":"intent","gesture":..,"effort":..} or {"a":..,"b":..}.
-    With spppr=True each decision goes out as the packet of the task (MCU time from the bridge's start).
+    With spppr=True each decision goes out as a СПППР packet (MCU time from the bridge's start).
     listens: it reads the pads of the game — the bridge tells every client so (6.1, the game shows its remote)."""
     listens = True
 
@@ -179,7 +180,7 @@ class Bridge:
             return await self.refuse(writer, '503 Service Unavailable', 'слишком много клиентов')
         accept = base64.b64encode(hashlib.sha1((key + GUID).encode()).digest()).decode()
         writer.write(f'HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: {accept}\r\n\r\n'.encode())
-        # 6.1 (Q&A of 04.11, answer 13: with real EMG no multi-touch) — the game shows its pads only to a source that reads
+        # 6.1 (Motorica's answers of 04.11, № 13: with real EMG no multi-touch) — the game shows its pads only to a source that reads
         # them. The lab says so before its first frame; a device or a recording says nothing, and the game shows no pads.
         if getattr(self.source, 'listens', False):
             writer.write(self.encode(json.dumps({'type': 'bridge-hello', 'intents': True})))
@@ -219,7 +220,7 @@ class Bridge:
     async def pump(self):
         start = time.monotonic()
         while True:
-            # 6.0: packets of the task go out as they came, in order, once each (StdinSource.packets)
+            # 6.0: СПППР packets go out as they came, in order, once each (StdinSource.packets)
             for pk in (self.source.packets() if hasattr(self.source, 'packets') else []):
                 text = json.dumps(pk)
                 if len(text.encode()) > MAX_PAYLOAD: continue
@@ -250,7 +251,7 @@ class Bridge:
                         w.write(packet)
                     except Exception:
                         self.clients.discard(w); w.close()
-            # a queue of task packets is drained every 5 ms: the jitter of the emulator is its own, not the bridge's
+            # a queue of СПППР packets is drained every 5 ms: the jitter of the emulator is its own, not the bridge's
             await asyncio.sleep(0.005 if hasattr(self.source, 'packets') else 1 / self.hz)
 
 
@@ -259,7 +260,7 @@ async def main():
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument('--demo', action='store_true'); mode.add_argument('--demo-gestures', action='store_true')
     mode.add_argument('--stdin', action='store_true'); mode.add_argument('--lab', action='store_true')
-    p.add_argument('--spppr', action='store_true', help='с --lab: решения как пакеты ТЗ {"timestamp_ms", "dist"}')
+    p.add_argument('--spppr', action='store_true', help='с --lab: решения как пакеты СПППР {"timestamp_ms", "dist"}')
     p.add_argument('--host', default='127.0.0.1', help='0.0.0.0 — доступ с телефона в той же сети')
     p.add_argument('--port', type=int, default=8765)
     p.add_argument('--allow-origin', action='append', default=[], metavar='ORIGIN',

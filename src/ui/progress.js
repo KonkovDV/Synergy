@@ -148,7 +148,7 @@ function confusionTable(conf) {
 }
 
 /**
- * This week against the week before (5.14, the bars of the organiser's IR brochure: the current period in the brand
+ * This week against the week before (5.14, the bars of Motorica's IR brochure: the current period in the brand
  * green, the previous one in grey, an outlined chip with the change). Words carry the numbers; the bars are pictures.
  */
 function weekCard(p, runs, onShare) {

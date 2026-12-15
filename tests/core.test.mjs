@@ -105,7 +105,7 @@ test('hand: latches force on rest, B releases, switch needs re-arm', () => {
 
 test('hand (5.23): the Motorica switch — at full opening, let go, then open again for holdOpenS', () => {
   const hand = new BionicHand({ holdOpenS: 0.8 });
-  assert.equal(hand.switchMode, 'open', 'the default follows the customer\'s prosthesis');
+  assert.equal(hand.switchMode, 'open', 'the default follows Motorica\'s prostheses');
   const rest = { valid: true, scheme: 'proportional', command: 'rest', intensity: 0, aOn: false, bOn: false, co: false };
   const open = { ...rest, command: 'open', intensity: 0.6, bOn: true };
   const close = { ...rest, command: 'close', intensity: 0.6, aOn: true };

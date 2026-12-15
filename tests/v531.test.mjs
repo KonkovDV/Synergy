@@ -1,6 +1,6 @@
 import './pin-set.mjs'; // 6.0: the suite of earlier releases speaks the «Синергия» set (tests/pin-set.mjs)
-// 5.31 — the meetup deck of 21.10.2026 in the game (docs/TASK.md): isolation counted the way it is measured,
-// hot tea for the expert's example of boiling water, the four states of two channels, the words of the prosthesis app.
+// 5.31 — Motorica's presentation of 21.10.2026 in the game (docs/MOTORICA.md): isolation counted the way it is measured,
+// hot tea for the boiling water of Motorica's expert, the four states of two channels, the words of the prosthesis app.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SeparationMeter } from '../src/games/base.js';
@@ -120,7 +120,7 @@ test('5.31 four states: rest, A, B, both — the words follow the grip switch an
   assert.match(co[3].action, /^смена хвата; удержание дольше 2,5\u00a0с/);
 });
 
-test('5.31 words: Mio names the four states, the prosthesis app terms and the skin care of the meetup video', async () => {
+test('5.31 words: Mio names the four states, the prosthesis app terms and the skin care of Motorica\'s video', async () => {
   const text = id => FAQ.flatMap(g => g.items).find(i => i.id === id).a().join(' ');
   assert.match(text('states'), /изоляция/);
   assert.match(text('states'), /горячий чай/);

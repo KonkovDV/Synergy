@@ -1,7 +1,7 @@
 // «Полёт» — proportional precision, separation, sustained hold.
 // Altitude = A − B (position control): A lifts, B lowers, relaxing returns to the middle line.
 // Threshold scheme: A/B climb/descend at a constant rate, rest holds altitude (velocity control).
-// The СПППР stream (07.11, answer 3 of the experts: a probability is the clarity of a gesture, not its force): velocity
+// The СПППР stream (Motorica's specialists, 07.11, № 3: a probability is the clarity of a gesture, not its force): velocity
 // control too — the grip gesture climbs, the opening one descends, at a speed that follows the clarity up to its ceiling.
 // Rings test hitting a level; «потоки» test holding it steadily; centre rings test relaxation.
 import { Game, SeparationMeter, StabilityMeter, clamp01, pct, cleanPair } from './base.js';
@@ -27,7 +27,7 @@ const LEVELS = [
 const climbRate = levelNumber => 0.32 + 0.03 * (levelNumber - 1);
 /**
  * 07.11 — the СПППР stream climbs slower than the channels: a relaxation shows up there a packet and a dwell later (≈ 0.2 s
- * at the nominal 10 Hz, answer 2 of the experts), and the shortest correction is that delay times the speed.
+ * at the nominal 10 Hz, 07.11, № 2), and the shortest correction is that delay times the speed.
  */
 export const STREAM_CLIMB = 0.75;
 /** Seconds of flight the built-in player stops ahead of the target on the СПППР stream (the delay of a relaxation). */
@@ -92,7 +92,7 @@ export function traceMetrics({ n, sse, inside, holdPeak }, { goal = TRACE.goal, 
 }
 
 /**
- * 6.1 — the side of the follow segment (Q&A of 04.11, answer 5: both channels, none dominating). Until 6.1 the ramp and
+ * 6.1 — the side of the follow segment (Motorica's answers of 04.11, № 5: both channels, none dominating). Until 6.1 the ramp and
  * the wave always sat above the middle line: proportional control of A only. The side is drawn per exercise (the game's
  * seed), the B side is the mirror around the middle — the same height, the same speed, done by the extensors.
  */
@@ -177,7 +177,7 @@ export class FlightGame extends Game {
     const L = this.level, items = [];
     let t = 2.0, streamsLeft = L.streams, sideRings = 0;
     const streamEvery = L.streams ? Math.floor(L.rings / (L.streams + 1)) : Infinity;
-    // 6.1: one draw per exercise, before the rings (Q&A of 04.11, answer 5) — which side the follow segment takes. The
+    // 6.1: one draw per exercise, before the rings (04.11, № 5) — which side the follow segment takes. The
     // follow segments are proportional position control: not in the velocity schemes (threshold, the СПППР stream).
     const follow = !this.velocity && this.levelNumber >= TRACE.fromLevel;
     const followSide = follow ? (this.rng() < 0.5 ? 1 : -1) : 1;
@@ -307,7 +307,7 @@ export class FlightGame extends Game {
     const alt = target?.kind === 'trace' ? traceTarget(this.time, target.at, target.goal)
       : target?.kind === 'sine' ? sineTarget(this.time, target.at, target) : target ? target.alt : 0.5;
     if (this.scheme === SCHEME.THRESHOLD) {
-      // 6.3.2 — «Первая команда» is the default law (answer 2 of the experts, 09.11): the first channel keeps the hand until
+      // 6.3.2 — «Первая команда» is the default law (Motorica's specialists, 09.11, № 2): the first channel keeps the hand until
       // it drops under its threshold, so a reversal lets it go ahead by the relaxation (≈ 0.14 s) and waits for it.
       const lead = (target && target.kind === 'ring' ? 0.02 : 0.015) + climbRate(this.levelNumber) * 0.14;
       if (this.alt < alt - lead) return intent?.bOn ? { a: 0, b: 0 } : { a: 0.6, b: 0 };

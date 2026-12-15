@@ -78,8 +78,8 @@ test('«Сейф»: the replay — every digit of the code, the slowest one, the
   assert.equal(safeReplaySummary({ digits: [{ name: 'Сжатие', ok: false, seconds: null }], top: null }), 'Открыто 0 из 1.');
 });
 
-test('the demo profile’s checks are whole trials of the scheme and carry their count — the error shows in the pitch too', () => {
-  // 6.3.2: the demo follows the default settings — the threshold scheme since the experts' answer 2 of 09.11
+test('the demo profile’s checks are whole trials of the scheme and carry their count — the error shows in the demo too', () => {
+  // 6.3.2: the demo follows the default settings — the threshold scheme since 09.11 (Motorica's specialists, № 2)
   const scheme = DEFAULT_SETTINGS.scheme;
   assert.equal(scheme, 'threshold');
   const trials = assessmentTrials(scheme).length;

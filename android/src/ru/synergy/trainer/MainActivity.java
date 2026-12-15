@@ -99,12 +99,12 @@ public class MainActivity extends Activity {
      * 5.30 — Motorica Start opens its games by package and activity (docs/RESEARCH.md §18); a link opens one too:
      * synergy://play?game=grip&level=2&gestures=ubi4. Extras or query: game, level, gestures. Only known shapes pass —
      * a game id, a level 1–99, a gesture set — the page checks them again (services/host.js parseLaunch).
-     * 6.1 — what the prosthesis app knows (Q&A of 04.11, answer 16): side (left, right) and the two thresholds
+     * 6.1 — what the prosthesis app knows (Motorica's answers of 04.11, № 16): side (left, right) and the two thresholds
      * closeThreshold and openThreshold, 0–255, both or none. The keys are ours: Motorica has not named theirs.
      */
     /**
-     * 6.3.3 — the pair of «2 жеста + нейтраль» (answer 4г of the experts, 09.11: any two gestures): two different keys of
-     * the task's dist, the closing one first — synergy://play?gestures=tz2&pair=pronation,supination. The same keys as
+     * 6.3.3 — the pair of «2 жеста + нейтраль» (Motorica's specialists, 09.11, № 4г: any two gestures): two different
+     * keys of the spec's dist, the closing one first — synergy://play?gestures=tz2&pair=pronation,supination. The same keys as
      * LaunchRequest.pairPattern (iPhone); the page checks the pair again (core/gesture-set.js, vocabulary.js isPair).
      */
     static final String PAIR_KEY = "flexion|extension|pronation|supination|adduction|abduction";

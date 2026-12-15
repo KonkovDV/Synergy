@@ -3,7 +3,7 @@
 //   speak(text, interrupt) · stop() · haptic(kind) · nightMode() · share(name, mime, body) · print(title, html)
 // A user script defines the object; each call is one message {method, args} to this handler. Arguments are checked
 // here again: the page is ours, but a message is still data.
-// 6.3.2 — integration by routing (Q&A of 04.11, answers 15–16; experts of 07.11, answer 16): an app that opens this one
+// 6.3.2 — integration by routing (Motorica's answers of 04.11, № 15–16; its specialists, 07.11, № 16): an app that opens this one
 // with synergy://play?…&x-success=<its link> gets the result and the settings back in that link when the person is done
 // (x-callback-url). For such a launch the bridge also listens as «synergyHost» — the channel services/host.js speaks to.
 import AVFoundation

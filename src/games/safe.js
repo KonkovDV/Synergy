@@ -1,4 +1,4 @@
-// «Сейф: код движения» — command/gesture selection, clean transitions through rest, consistency.
+// «Сейф» — command/gesture selection, clean transitions through rest, consistency.
 // Gesture scheme: the 6 active gestures (+ rest between them). Two-channel schemes: graded commands
 // and co-contraction. Repeating each pattern consistently trains separable EMG patterns
 // (Kristoffersen et al. 2020, 25 able-bodied participants: about 51 % more separated patterns after game training;
@@ -65,7 +65,7 @@ function dealFree(pool, n, rng) {
 }
 
 /**
- * 05.11 — the deal of the channel schemes (Q&A of 04.11, answer 5: use both channels, none dominating). Until 6.1 each digit
+ * 05.11 — the deal of the channel schemes (Motorica's answers of 04.11, № 5: use both channels, none dominating). Until 6.1 each digit
  * was drawn freely, and the pool holds three ways to close (normal, soft, strong) and two to open: the proportional codes of
  * levels 4–7 had no opening digit at all (seed 3). Now the code is built: co-activations by their share of the pool
  * (rounded), the rest split between closing and opening (the odd one by a coin), then ordered — the family with the most

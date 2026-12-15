@@ -1,9 +1,9 @@
-// BridgeSource — external signal source: the organizers' emulator, a desktop tool or a prosthesis gateway.
+// BridgeSource — external signal source: Motorica's emulator, a desktop tool or a prosthesis gateway.
 // Three transports, one frame contract (docs/INTEGRATION.md):
 //   1) WebSocket client  → ws://host:port, JSON messages;
 //   2) window.postMessage({ type: 'synergy-frame', ... }) when the game is embedded in an iframe/WebView;
 //   3) window.Synergy.feed(frame) for a native host (Android WebView, test scripts).
-// All parsing lives in parseExternal(): the only place to touch when the emulator format is published.
+// All parsing lives in parseExternal(): the only place to touch when a source's format changes.
 import { GESTURES, GESTURE_BY_ID, GESTURE_CLASS_ORDER, GESTURE_SETS } from '../core/vocabulary.js';
 import { SIDES, sideOf, otherSide } from '../core/hands.js';
 import { SppprDecoder, isSppprPacket } from '../core/spppr.js';
@@ -60,8 +60,8 @@ function gestureOf(value) {
 export const PROBS_MAX = 64;
 
 /**
- * 5.29 — the stream of a gesture recognizer (СППР). At the meetup of 21.10.2026 the Motorica expert described it as «a
- * stream of probabilities of each gesture the system is trained on»; the exact structure comes with the task. Accepted:
+ * 5.29 — the stream of a gesture recognizer (СППР). At Motorica's presentation of 21.10.2026 its expert described it as «a
+ * stream of probabilities of each gesture the system is trained on»; the exact structure came with the signal spec of 28.10. Accepted:
  * an array in the class order of the set (CLASS_ORDER) or an object «class name or id → probability». The most probable
  * class wins; its probability is the confidence (scores that sum to more than 1 are normalized). Returns
  * { gesture, confidence } or { label } for a class outside the set; null if the list is not a probability list.
@@ -150,7 +150,7 @@ function thresholdsOf(d) {
 }
 
 /**
- * 5.30 — two prostheses (meetup 21.10.2026: «возможность игры с двумя протезами не исключена»). Motorica Start holds
+ * 5.30 — two prostheses (Motorica's presentation of 21.10.2026: «возможность игры с двумя протезами не исключена»). Motorica Start holds
  * one device per session and its snapshot names no side (docs/RESEARCH.md §19), so the frame says which arm it is from:
  * `side: 'left' | 'right'` (or `hand`), or both at once `{ left: {…}, right: {…} }`. A frame without a side is the one
  * prosthesis of the settings, as before.
@@ -162,11 +162,11 @@ export function parseExternal(msg, map = { channelA: 0, channelB: 1 }) {
     const text = data.trim();
     if (text.startsWith('{')) { try { data = JSON.parse(text); } catch { return null; } }
   }
-  // 6.0 — the packet of the task's СПППР ({timestamp_ms, dist}): not a frame but a sample of a stream with its own clock.
+  // 6.0 — the СПППР packet of Motorica's spec ({timestamp_ms, dist}): not a frame but a sample of a stream with its own clock.
   // It goes to the decoder whole (core/spppr.js checks the contract and counts what it refuses).
   if (isSppprPacket(data)) return { spppr: data };
   // 6.1 — a source that reads the pads of the game says so on connect (bridge/ws_bridge.py --lab). Not a frame. Only such a
-  // source gets the pads under an external signal: with real EMG no multi-touch (Q&A of 04.11, answer 13).
+  // source gets the pads under an external signal: with real EMG no multi-touch (Motorica's answers of 04.11, № 13).
   if (isObj(data) && data.type === 'bridge-hello') return { hello: { intents: data.intents === true } };
   if (data && typeof data === 'object' && !Array.isArray(data)) {
     const both = data.sides && typeof data.sides === 'object' ? data.sides : data;
@@ -200,7 +200,7 @@ function parseFrame(msg, map) {
   if (!data || typeof data !== 'object') return null;
   const limits = thresholdsOf(data);
   if (limits === null) return null; // a malformed threshold message is dropped, not read as a frame
-  // 6.0, 05.11 — Q&A of the organizers (№ 6): «в игру поступают четыре значения: амплитуды двух ЭМГ-сенсоров 0…255 и два
+  // 6.0, 05.11 — Motorica's answers of 04.11, № 6: «в игру поступают четыре значения: амплитуды двух ЭМГ-сенсоров 0…255 и два
   // пороговых значения». In one message the thresholds used to win and the two levels were dropped: the game saw no
   // signal at all. Now the levels are the frame and the thresholds ride along; thresholds alone are still no frame.
   const levels = levelsOf(data, map);
@@ -358,7 +358,7 @@ export class BridgeSource {
   }
 
   /**
-   * Stamps local arrival time, so remote clocks never matter — except the packet of the task's СПППР: its time is the MCU's
+   * Stamps local arrival time, so remote clocks never matter — except the СПППР packet: its time is the MCU's
    * (`timestamp_ms`) and the decoder computes every speed from it; the arrival only places it on the phone's timeline.
    * A negative value switches to the raw-EMG envelope.
    */

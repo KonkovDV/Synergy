@@ -16,8 +16,8 @@ import { SIDE_NAME } from '../core/hands.js';
 import { TIME_SHARE, CHANNEL_BALANCE } from '../config.js';
 
 /**
- * 6.0 — the time of the period by kind (core/timeshare.js) and the share of the task's band. 09.11: `shareWithRest` — the
- * same share with the rest between exercises counted in, shown beside it (both readings of the task stay visible).
+ * 6.0 — the time of the period by kind (core/timeshare.js) and the share of the spec's 60–80 % band. 09.11: `shareWithRest` —
+ * the same share with the rest between exercises counted in, shown beside it (both readings stay visible).
  */
 export function timeShareOf(profile, keys) {
   const t = sumTime(profile.days ?? {}, keys);
@@ -58,7 +58,7 @@ export function decisionOf(checkin) {
 }
 
 /**
- * The report's period (5.14 — the coordinator calls about every three months in the first year, the customer's annual
+ * The report's period (5.14 — the coordinator calls about every three months in the first year, Motorica's annual
  * report; the sample's day/week/month periods): the last N days including today, or everything (null).
  */
 export const REPORT_PERIODS = [7, 30, 90, null];
@@ -180,7 +180,7 @@ const csvCell = v => {
   return /[;,"\n\r\t]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 };
 
-/** The gesture set of a run. A gesture exercise from before the field existed was the «Синергия» set: a blank now would be read as the task set, which is the default. */
+/** The gesture set of a run. A gesture exercise from before the field existed was the «Синергия» set: a blank now would be read as the spec's set (tz), which is the default. */
 const recordedGestureSet = r => (r.scheme === 'gesture' ? (GESTURE_SETS[r.gestureSet] ? r.gestureSet : 'synergy') : '');
 
 /** Rows → CSV text with the formula guard of every cell (one separator for every export of the app). */
@@ -241,14 +241,14 @@ ${table(['Схема управления', 'Сторона', 'Протез', '�
   [[SCHEME_INFO[s.scheme]?.name ?? s.scheme, s.side === 'left' ? 'левая' : 'правая', s.prosthesis === 'waiting' ? 'ожидает' : 'есть', runs.length, period.minutes, Math.round(p.totals.seconds / 60), playerLevel(p.xp).level, `${p.streak.current} (${p.streak.best})`]])}
 <p class="muted">Полнота периода: дней — ${period.days}; с тренировкой — ${period.trained}; день отдыха (боль, кожа) — ${period.rest}; без данных — ${period.empty}. «Дело дня в быту» отмечено в ${period.everyday} дн. — это самоотчёт человека, не измерение.</p>
 <h2>Время занятий: игра с таймингом и другие механики</h2>
-${table(['Игра с таймингом, мин', 'Другие механики, мин', 'Отдых между упражнениями, мин', 'Доля игры с таймингом', 'Доля, если считать отдых', 'Ориентир ТЗ'],
+${table(['Игра с таймингом, мин', 'Другие механики, мин', 'Отдых между упражнениями, мин', 'Доля игры с таймингом', 'Доля, если считать отдых', 'Ориентир'],
   [[time.timedMin, time.otherMin, time.restMin, time.share === null ? 'мало данных' : `${time.share} %`, time.shareWithRest === null ? 'мало данных' : `${time.shareWithRest} %`, `${Math.round(TIME_SHARE.target[0] * 100)}–${Math.round(TIME_SHARE.target[1] * 100)} %`]])}
 <p class="muted">«Игра с таймингом» — упражнение идёт и сигнал жив: каждую секунду нужно включиться, переключиться или удержать. «Другие механики» — заставки и итоги, отсчёт, главная, гнездо Жар-птицы, «Азбука», цели. Отдых между упражнениями — пауза для мышц: в основную долю он не входит, в соседнем столбце — доля, если считать и его. Ниже ориентира — занятие больше уходит на меню; выше — меньше пауз, стоит следить за усталостью.</p>
 ${balance.total ? `<h2>Баланс каналов A и B</h2>
 ${table(['Игра', 'Упражнений', 'Сжатие (A), раз', 'Раскрытие (B), раз', 'Коактивация, раз', 'Доля A по командам', 'Доля A по времени', 'Перекос'],
   [...balance.rows, balance.total].map(b => [b.game === null ? 'Все игры' : gameTitle(b.game), b.runs, b.close, b.open, b.switch,
     b.share === null ? '—' : `${b.share} %`, b.timeShare === null ? '—' : `${b.timeShare} %`, BALANCE_VERDICT[b.verdict] ?? 'мало данных']))}
-<p class="muted">Сколько раз начиналась команда каждого канала: сжатие — канал A (сгибатели), раскрытие — канал B (разгибатели). Ответ организаторов 04.11: оба канала используются, частота сбалансирована, ни один не доминирует. Перекос — один канал начинал команды в ${CHANNEL_BALANCE.dominance} раза чаще другого (оценка — от ${CHANNEL_BALANCE.minUses} команд). В «Мастерской» смена хвата протеза «Моторики» — раскрыть кисть и раскрыть снова, отпускание — тоже раскрытие, поэтому там чаще работает B: так устроен протез. Игровая метрика, не оценка мышц.</p>` : ''}
+<p class="muted">Сколько раз начиналась команда каждого канала: сжатие — канал A (сгибатели), раскрытие — канал B (разгибатели). «Моторика», 04.11: оба канала используются, частота сбалансирована, ни один не доминирует. Перекос — один канал начинал команды в ${CHANNEL_BALANCE.dominance} раза чаще другого (оценка — от ${CHANNEL_BALANCE.minUses} команд). В «Мастерской» смена хвата протеза «Моторики» — раскрыть кисть и раскрыть снова, отпускание — тоже раскрытие, поэтому там чаще работает B: так устроен протез. Игровая метрика, не оценка мышц.</p>` : ''}
 ${streamRuns.length ? `<h2>Поток СПППР (последние упражнения в режиме жестов)</h2>
 ${table(['Дата', 'Игра', 'Словарь потока', 'Пакетов/с', 'Джиттер, мс', 'Пауз > 200 мс', 'Откаты (ошибка в 1 пакет)', 'Отклонено пакетов', 'Уверенность движения, %', 'Сгибатели + разгибатели вместе, %'],
   streamRuns.map(r => [ruDate(r.at), gameTitle(r.game), dictionaryName(r.stream.classes) ?? '—', r.stream.rateHz ?? '—', r.stream.jitterMs ?? '—', r.stream.gaps ?? 0, r.stream.forgiven ?? 0, r.stream.rejected ?? 0, r.stream.meanConfidence ?? '—', r.stream.coactivation ?? '—']))}

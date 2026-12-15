@@ -1,18 +1,18 @@
-// The СПППР emulator as a program (task of 28.10.2026): writes the packets of the task, one JSON object a line, in real
+// The СПППР emulator as a program (Motorica's signal spec of 28.10.2026): writes СПППР packets, one JSON object a line, in real
 // time — with the MCU's own timer, jitter, lost packets, dropouts and wrong classes. The same generator as the game's
 // (src/input/spppr-emulator.js). Feed it to the game through the bridge:
 //   node tools/spppr-emulator.mjs | python3 bridge/ws_bridge.py --stdin      → Настройки → Источник → Внешний
 // or save a recording:  node tools/spppr-emulator.mjs --fast --seconds 30 > stream.ndjson
 // Options: --realism 0..1 (0.5)  --seed N  --seconds S (endless)  --fast (no real-time pacing)
-//          --rate 10|50 (packets a second; 10 — the nominal rate of the organizers' stream, answers of 04.11 № 24 and
+//          --rate 10|50 (packets a second; 10 — the nominal rate of Motorica's stream, answers of 04.11 № 24 and
 //          07.11 № 2 — the default)
-//          --classes 7|3 (the device's dictionary: the task's seven states, or «2 gestures + neutral» — Q&A of 04.11, № 22;
-//          the packet keeps the seven keys either way, the classes a device does not know at 0 — 07.11, answer 1)
+//          --classes 7|3 (the device's dictionary: the spec's seven states, or «2 gestures + neutral» — answers of 04.11, № 22;
+//          the packet keeps the seven keys either way, the classes a device does not know at 0 — 07.11, № 1)
 //          --decimals 1|2|3 (09.11: a device that rounds every probability and leaves the sum as it falls; without the
 //          flag — 0.001 with the sum kept exact)
 //          --script cycle|flexion,extension,… (cycle: every state of the dictionary 2 s, neutral between)  --effort 0..1 (0.7)
 //          --loss 0..1  --malformed 0..1 (broken packets to see the hard contract refuse them)  --reboot-every S
-//          --pair pronation,supination (6.3.3: the two gestures of «2 жеста + нейтраль» — any two, answer 4г of the experts,
+//          --pair pronation,supination (6.3.3: the two gestures of «2 жеста + нейтраль» — any two, Motorica's specialists,
 //          09.11; the closing one first; implies --classes 3)
 //          --stats (counters to stderr at the end)
 process.env.SYNERGY_GESTURE_SET ??= 'tz';
@@ -35,7 +35,7 @@ if (opt('malformed') !== undefined) profile.malformed = Number(opt('malformed'))
 if (opt('reboot-every') !== undefined) profile.rebootEvery = Number(opt('reboot-every'));
 const sizes = SPPPR_DICTIONARIES.map(d => d.length);
 if (pairWanted !== null && GESTURE_PAIR.join(',') !== pairWanted.split(/[\s,;+]+/).filter(Boolean).join(',')) {
-  console.error(`--pair: ${pairWanted} — два разных жеста словаря ТЗ через запятую, первый закрывает кисть: ${PAIR_GESTURES.map(g => g.id).join(', ')}`);
+  console.error(`--pair: ${pairWanted} — два разных жеста словаря СПППР через запятую, первый закрывает кисть: ${PAIR_GESTURES.map(g => g.id).join(', ')}`);
   process.exit(2);
 }
 const classes = Number(opt('classes', pairWanted !== null ? SPPPR_DICTIONARIES[0].length : SPPPR_WIRE.length));
@@ -89,12 +89,12 @@ function finish() {
 }
 
 function readHelp() {
-  return `СПППР-эмулятор (ТЗ 28.10.2026): пакеты {"timestamp_ms", "dist"} по одному в строке.
+  return `СПППР-эмулятор (спецификация «Моторики» 28.10.2026): пакеты {"timestamp_ms", "dist"} по одному в строке.
   node tools/spppr-emulator.mjs | python3 bridge/ws_bridge.py --stdin
   --realism 0..1  --seed N  --seconds S  --fast  --script cycle|flexion,extension  --effort 0..1
   --rate 10|50 (пакетов в секунду; 10 — номинал потока, по умолчанию)
   --classes 7|3 (словарь: семь состояний или «2 жеста + нейтраль»; ключей в пакете всегда семь, незнакомые классы — 0)
   --decimals 1|2|3 (устройство округляет вероятности и не подгоняет сумму; без флага — 0,001, сумма ровно 1)
-  --pair pronation,supination (пара «2 жестов + нейтраль»: любые два жеста словаря ТЗ, первый закрывает кисть; с ним --classes 3)
+  --pair pronation,supination (пара «2 жестов + нейтраль»: любые два жеста словаря СПППР, первый закрывает кисть; с ним --classes 3)
   --loss 0..1  --malformed 0..1  --reboot-every S  --stats`;
 }

@@ -1,6 +1,6 @@
-import './pin-tz.mjs'; // 6.0: the published set (tests/pin-tz.mjs)
-// Stream 2 of the task of 28.10.2026 — the СПППР: the packet contract, the MCU clock, softmax → joystick, jitter, loss,
-// classification noise, the emulator and the one-line driver. Each test names the rule of the task it checks.
+import './pin-tz.mjs'; // 6.0: the spec's set (tests/pin-tz.mjs)
+// Stream 2 of Motorica's signal spec of 28.10.2026 — the СПППР: the packet contract, the MCU clock, softmax → joystick, jitter, loss,
+// classification noise, the emulator and the one-line driver. Each test names the rule of the spec it checks.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ const TZ_EXAMPLE = '{\n "timestamp_ms": 1720000000123,\n "dist": {\n "neutral": 
 const dist = (over = {}) => { const p = { neutral: 1, flexion: 0, extension: 0, pronation: 0, supination: 0, adduction: 0, abduction: 0, ...over }; p.neutral = Math.max(0, 1 - Object.entries(p).filter(([k]) => k !== 'neutral').reduce((s, [, v]) => s + v, 0)); return p; };
 const packet = (ts, over) => JSON.stringify({ timestamp_ms: ts, dist: dist(over) });
 
-test('ТЗ словарь: the default set is the task\'s seven states, numbered 0–6 in its order; neutral is the game\'s rest', () => {
+test('словарь: the default set is the spec\'s seven states, numbered 0–6 in its order; neutral is the game\'s rest', () => {
   assert.equal(GESTURE_SET.id, 'tz');
   assert.deepEqual(SPPPR_WIRE, ['neutral', 'flexion', 'extension', 'pronation', 'supination', 'adduction', 'abduction']);
   assert.deepEqual(GESTURE_CLASS_ORDER, ['rest', 'flexion', 'extension', 'pronation', 'supination', 'adduction', 'abduction']);
@@ -28,7 +28,7 @@ test('ТЗ словарь: the default set is the task\'s seven states, numbered
   for (const id of ['pronation', 'supination', 'adduction', 'abduction']) assert.equal(cmd[id], COMMAND.WRIST, `${id} moves the wrist, the hand stands`);
 });
 
-test('ТЗ контракт: the example packet of the task is read as is — seven classes in order, MCU time kept', () => {
+test('контракт: the example packet of the spec is read as is — seven classes in order, MCU time kept', () => {
   const pk = parseSppprPacket(TZ_EXAMPLE);
   assert.equal(pk.ok, true);
   assert.equal(pk.ts, 1720000000123);
@@ -36,7 +36,7 @@ test('ТЗ контракт: the example packet of the task is read as is — se
   assert.deepEqual(JSON.parse(JSON.stringify(sppprPacket(5, [1, 0, 0, 0, 0, 0, 0]))), { timestamp_ms: 5, dist: { neutral: 1, flexion: 0, extension: 0, pronation: 0, supination: 0, adduction: 0, abduction: 0 } });
 });
 
-test('ТЗ контракт жёсткий: a broken packet is refused with its reason and counted, never «fixed» and never thrown', () => {
+test('контракт жёсткий: a broken packet is refused with its reason and counted, never «fixed» and never thrown', () => {
   const cases = [
     ['x'.repeat(2000), 'size'], ['{"timestamp_ms": 1, "dist": {', 'json'], ['[1,2]', 'shape'],
     [JSON.stringify({ timestamp_ms: '1720000000123', dist: dist() }), 'timestamp'], [JSON.stringify({ timestamp_ms: -5, dist: dist() }), 'timestamp'],
@@ -58,15 +58,15 @@ test('ТЗ контракт жёсткий: a broken packet is refused with its 
   assert.equal(ok.ok, true); assert.ok(Math.abs(ok.p.reduce((s, v) => s + v, 0) - 1) < 1e-12);
 });
 
-// Q&A of the organizers (04.11.2026), answer 22: a СПППР has «2 gestures + neutral» or «6 gestures + neutral». Which two
-// is not said; the task trains the antagonists and builds the joystick on flexion − extension.
+// Motorica's answers of 04.11.2026, № 22: a СПППР has «2 gestures + neutral» or «6 gestures + neutral». Which two
+// is not said; the spec trains the antagonists and builds the joystick on flexion − extension.
 const PAIR = { neutral: 0.2, flexion: 0.7, extension: 0.1 };
 test('ответ № 22 (04.11): «2 жеста + нейтраль» — exactly neutral, flexion and extension is the second dictionary; the contract stays hard', () => {
-  assert.deepEqual(SPPPR_DICTIONARIES, [['neutral', 'flexion', 'extension'], SPPPR_WIRE], 'the smaller dictionary first; both in the task\'s class order');
+  assert.deepEqual(SPPPR_DICTIONARIES, [['neutral', 'flexion', 'extension'], SPPPR_WIRE], 'the smaller dictionary first; both in the spec\'s class order');
   const pair = parseSppprPacket(JSON.stringify({ timestamp_ms: 7, dist: PAIR }));
   assert.equal(pair.ok, true);
   assert.equal(pair.classes, 3);
-  assert.deepEqual(pair.p.map(v => Math.round(v * 1000) / 1000), [0.2, 0.7, 0.1, 0, 0, 0, 0], 'the classes the СПППР does not know are 0, in the task\'s order');
+  assert.deepEqual(pair.p.map(v => Math.round(v * 1000) / 1000), [0.2, 0.7, 0.1, 0, 0, 0, 0], 'the classes the СПППР does not know are 0, in the spec\'s order');
   assert.equal(parseSppprPacket(TZ_EXAMPLE).classes, 7);
   // Strict in each dictionary: a key set that is neither is refused, the first key it lacks is named.
   const refused = [
@@ -82,7 +82,7 @@ test('ответ № 22 (04.11): «2 жеста + нейтраль» — exactly
     const r = parseSppprPacket(JSON.stringify({ timestamp_ms: 7, dist: d }));
     assert.deepEqual([r.ok, r.error, r.detail], [false, error, detail], JSON.stringify(d));
   }
-  // The emulator and the documents write either dictionary in the task's order.
+  // The emulator and the documents write either dictionary in the spec's order.
   assert.deepEqual(JSON.parse(JSON.stringify(sppprPacket(9, [0.2, 0.7, 0.1, 0, 0, 0, 0], 3))), { timestamp_ms: 9, dist: PAIR });
   assert.deepEqual(Object.keys(sppprPacket(9, [1, 0, 0, 0, 0, 0, 0]).dist), SPPPR_WIRE);
 });
@@ -114,7 +114,7 @@ test('07.11, answer 1: the structure of the stream does not change — a two-ges
   }
   const parsed = lines.map(l => ({ ...parseSppprPacket(l.text), gesture: l.gesture, keys: Object.keys(JSON.parse(l.text).dist).join() }));
   assert.ok(parsed.length > 100, `${parsed.length} packets in 12 s at the nominal 10 Hz`);
-  assert.ok(parsed.every(p => p.ok && p.keys === SPPPR_WIRE.join()), 'every line has the seven keys of the task, in order');
+  assert.ok(parsed.every(p => p.ok && p.keys === SPPPR_WIRE.join()), 'every line has the seven keys of the spec, in order');
   assert.ok(parsed.every(p => p.p.slice(3).every(v => v === 0)), 'the four classes the device does not know are exactly 0');
   const top = p => SPPPR_WIRE[p.p.indexOf(Math.max(...p.p))];
   const mostly = (g, wire) => { const of = parsed.filter(p => p.gesture === g).slice(5); return of.filter(p => top(p) === wire).length / of.length; };
@@ -190,7 +190,7 @@ test('ответ № 22 and 07.11 № 1: the emulator program writes the second 
   assert.equal(script.status, 2, 'a state outside the dictionary is refused, not sent as neutral');
 });
 
-test('ТЗ Delta Time: speed and smoothness come only from timestamp_ms — the same packets with any arrival jitter decode the same', () => {
+test('Delta Time: speed and smoothness come only from timestamp_ms — the same packets with any arrival jitter decode the same', () => {
   const ts = [], texts = [];
   let t = 50000;
   for (let i = 0; i < 60; i++) { t += 10 + (i * 37) % 90; ts.push(t); texts.push(packet(t, { flexion: Math.min(0.9, i / 40), extension: 0.05 })); }
@@ -203,7 +203,7 @@ test('ТЗ Delta Time: speed and smoothness come only from timestamp_ms — the 
   assert.deepEqual(shifted, even);
 });
 
-test('ТЗ часы МК: a repeated or late packet is dropped; a timer that went back > 1 s is a restart of the MCU', () => {
+test('часы МК: a repeated or late packet is dropped; a timer that went back > 1 s is a restart of the MCU', () => {
   const c = new McuClock();
   assert.equal(c.observe(10000, 5000), 'ok');
   assert.equal(c.observe(10000, 5010), 'stale', 'duplicate');
@@ -219,7 +219,7 @@ test('ТЗ часы МК: a repeated or late packet is dropped; a timer that wen
   assert.equal(d.dir, 0, 'after a restart everything starts from neutral');
 });
 
-test('ТЗ Softmax: the joystick is the difference of probabilities — x = flexion − extension (the task\'s example: 0.5)', () => {
+test('Softmax: the joystick is the difference of probabilities — x = flexion − extension (the spec\'s example: 0.5)', () => {
   const d = new SppprDecoder();
   d.push(TZ_EXAMPLE, 0);
   assert.ok(Math.abs(d.axes.x - 0.5) < 1e-9);
@@ -232,7 +232,7 @@ test('ТЗ Softmax: the joystick is the difference of probabilities — x = flex
   assert.ok(Math.abs(mid - (0.6 - SPPPR.deadZone) / (1 - SPPPR.deadZone)) < 0.02, 'effort = the axis past the dead zone');
 });
 
-test('ТЗ мышцы-антагонисты: flexors and extensors together cancel — no command, the co-activation is shown', () => {
+test('мышцы-антагонисты: flexors and extensors together cancel — no command, the co-activation is shown', () => {
   const d = new SppprDecoder();
   let ts = 0;
   for (let i = 0; i < 30; i++) d.push(packet(ts += 20, { flexion: 0.45, extension: 0.45 }), ts);
@@ -243,8 +243,8 @@ test('ТЗ мышцы-антагонисты: flexors and extensors together can
   assert.ok(f.a > 0.4 && f.b > 0.4, 'both channels are on for the two-channel schemes');
 });
 
-test('ТЗ ошибки классификации: a single wrong packet is a command of its own packet, never confirmed; a held movement is confirmed', () => {
-  // 6.3.2 — answer 5 of the experts (09.11): a quick reaction matters more, so the first packet is the command. A wrong
+test('ошибки классификации: a single wrong packet is a command of its own packet, never confirmed; a held movement is confirmed', () => {
+  // 6.3.2 — Motorica's specialists, 09.11, № 5: a quick reaction matters more, so the first packet is the command. A wrong
   // one is taken back by the next packet (a rollback, counted); what cannot be undone waits for a confirmed command
   // (core/hand.js, games/rhythm.js). Until 6.3.2 a dwell of 50 ms forgave it: the command never changed.
   for (const step of [10, 20, 50, 100]) {
@@ -270,7 +270,7 @@ test('ТЗ ошибки классификации: a single wrong packet is a c
   assert.equal(old.stats.forgiven, 1);
 });
 
-test('ТЗ Jitter: packets every 10–100+ ms — the joystick sampled at 60 fps rises without steps back or jerks', () => {
+test('Jitter: packets every 10–100+ ms — the joystick sampled at 60 fps rises without steps back or jerks', () => {
   const d = new SppprDecoder();
   let ts = 1000, arrival = 0;
   const xs = [];
@@ -287,7 +287,7 @@ test('ТЗ Jitter: packets every 10–100+ ms — the joystick sampled at 60 fps
   assert.ok(Math.max(...steps) < 0.08, `no jerk: ${Math.max(...steps)}`);
 });
 
-test('ТЗ Packet Loss: > 200 ms without a packet — the speed fades (inertia), the game does not freeze; long silence — signal lost', () => {
+test('Packet Loss: > 200 ms without a packet — the speed fades (inertia), the game does not freeze; long silence — signal lost', () => {
   const d = new SppprDecoder();
   let ts = 0;
   for (let i = 0; i < 30; i++) d.push(packet(ts += 20, { flexion: 0.8 }), ts);
@@ -304,14 +304,14 @@ test('ТЗ Packet Loss: > 200 ms without a packet — the speed fades (inertia),
   assert.equal(d.frame(ts + 3000).gesture, 'rest', 'after the loss the movement starts from neutral');
 });
 
-test('ТЗ эмулятор: the exact format, its own MCU clock, jitter 10–100+ ms, lost packets, dropouts > 200 ms, bursts and wrong packets', () => {
+test('эмулятор: the exact format, its own MCU clock, jitter 10–100+ ms, lost packets, dropouts > 200 ms, bursts and wrong packets', () => {
   const emu = new SppprEmulator({ realism: 1, seed: 4 });
   emu.setTarget({ gesture: 'flexion', effort: 0.6 });
   const got = [];
   for (let now = 0; now <= 120000; now += 16) got.push(...emu.pump(now));
   const parsed = got.map(g => ({ ...parseSppprPacket(g.text), at: g.at, text: g.text }));
   assert.ok(parsed.every(p => p.ok), 'every line keeps the contract');
-  assert.ok(parsed.every(p => Object.keys(JSON.parse(p.text)).join() === 'timestamp_ms,dist' && Object.keys(JSON.parse(p.text).dist).join() === SPPPR_WIRE.join()), 'keys in the task\'s order');
+  assert.ok(parsed.every(p => Object.keys(JSON.parse(p.text)).join() === 'timestamp_ms,dist' && Object.keys(JSON.parse(p.text).dist).join() === SPPPR_WIRE.join()), 'keys in the spec\'s order');
   assert.ok(parsed[0].ts > 1000, 'the MCU timer counts from the device\'s start, not from the phone\'s');
   assert.ok(parsed.some((p, i) => i && p.ts < parsed[i - 1].ts), 'rarely a packet overtakes another (the decoder drops the late one)');
   const byTs = [...parsed].sort((x, y) => x.ts - y.ts);
@@ -331,7 +331,7 @@ test('ТЗ эмулятор: the exact format, its own MCU clock, jitter 10–10
   assert.deepEqual(streamProfile(0).loss, 0, 'realism 0 — an ideal stream');
 });
 
-test('ТЗ эмулятор → декодер: the effort asked is the effort decoded; co-activation of the pads is no command', () => {
+test('эмулятор → декодер: the effort asked is the effort decoded; co-activation of the pads is no command', () => {
   const src = new SppprSource({ driver: new EmulatorDriver(new SppprEmulator({ realism: 0.5, seed: 2 })) });
   src.driver.setTarget({ gesture: 'flexion', effort: 0.6 });
   const efforts = [];
@@ -344,7 +344,7 @@ test('ТЗ эмулятор → декодер: the effort asked is the effort d
   assert.ok(moved / n < 0.1, `flexors and extensors together: rest ${1 - moved / n}`);
 });
 
-test('ТЗ одна строка: the emulator is replaced by a driver of the MCU in exactly one line; any driver with start(onPacket) works', () => {
+test('одна строка: the emulator is replaced by a driver of the MCU in exactly one line; any driver with start(onPacket) works', () => {
   const code = readFileSync('src/input/spppr-driver.js', 'utf8').split('\n').filter(l => l.trim() && !l.trim().startsWith('//') && !l.startsWith('import '));
   assert.deepEqual(code, ['export const createSppprDriver = o => new EmulatorDriver(new SppprEmulator(o));']);
   assert.ok(createSppprDriver({ seed: 1 }) instanceof EmulatorDriver);
@@ -357,7 +357,7 @@ test('ТЗ одна строка: the emulator is replaced by a driver of the MC
   assert.equal(src.sample(200).gesture, 'flexion');
 });
 
-test('ТЗ транспорт: the packet of the task through the bridge (WebSocket, postMessage, Synergy.feed) reaches the same decoder', () => {
+test('транспорт: a СПППР packet through the bridge (WebSocket, postMessage, Synergy.feed) reaches the same decoder', () => {
   assert.deepEqual(Object.keys(parseExternal(TZ_EXAMPLE)), ['spppr']);
   let now = 0;
   const bridge = new BridgeSource({ clock: () => now });
@@ -370,7 +370,7 @@ test('ТЗ транспорт: the packet of the task through the bridge (WebSoc
   assert.equal(bridge.spppr.stats.rejected, 1);
 });
 
-test('ТЗ конвейер: flexion closes, extension opens, the wrist states stand the hand; the joystick reaches the intent', () => {
+test('конвейер: flexion closes, extension opens, the wrist states stand the hand; the joystick reaches the intent', () => {
   const emu = new OnScreenEmulator({ realism: 0.3, seed: 9 });
   const pipe = new SignalPipeline({ scheme: 'gesture' });
   const hold = (gesture, from, to) => { emu.setTarget({ gesture, effort: 0.7, a: 0, b: 0 }); let last; for (let t = from; t < to; t += 16) last = pipe.process(emu.sample(t), t); return last; };
@@ -384,7 +384,7 @@ test('ТЗ конвейер: flexion closes, extension opens, the wrist states s
   assert.equal(rest.command, COMMAND.REST);
 });
 
-test('ТЗ отклик: from the first packet of a contraction to the command — the first packet itself, not the 90 ms debounce', () => {
+test('отклик: from the first packet of a contraction to the command — the first packet itself, not the 90 ms debounce', () => {
   const latency = step => {
     const d = new SppprDecoder();
     const pipe = new SignalPipeline({ scheme: 'gesture' });
@@ -399,16 +399,16 @@ test('ТЗ отклик: from the first packet of a contraction to the command �
     }
     return null;
   };
-  // The task packet sets frame.stable, so gestureStableMs (90) is not added. 6.3.2 — answer 5 of the experts (09.11),
+  // A СПППР packet sets frame.stable, so gestureStableMs (90) is not added. 6.3.2 — Motorica's specialists, 09.11, № 5,
   // «важнее обеспечить быструю реакцию на сигнал»: no dwell, the first packet of the contraction is the command — one
   // packet interval after the last neutral one. Until 6.3.2 the 50 ms dwell made it 80, 99 and 200 ms.
   assert.equal(latency(20), 20, '50 Hz');
   assert.equal(latency(1000 / 30), 33, '30 Hz');
-  // Q&A of the organizers (04.11.2026): the СПППР sends at 10 Hz with up to 100 ms of its own delay; the game adds none.
-  assert.equal(latency(100), 100, '10 Hz — the rate the organizers named: the first packet');
+  // Motorica's answers of 04.11.2026, № 24: the СПППР sends at 10 Hz with up to 100 ms of its own delay; the game adds none.
+  assert.equal(latency(100), 100, '10 Hz — the rate Motorica named: the first packet');
 });
 
-test('ТЗ управление только сигналом: «старт» и «дальше» без касания — сгибание, удержанное на потоке СПППР, после нейтрали', async () => {
+test('управление только сигналом: «старт» и «дальше» без касания — сгибание, удержанное на потоке СПППР, после нейтрали', async () => {
   const { HoldConfirm } = await import('../src/core/handsfree.js');
   const emu = new OnScreenEmulator({ realism: 0.5, seed: 4 });
   const pipe = new SignalPipeline({ scheme: 'gesture' });

@@ -1,4 +1,4 @@
-// 07.11 — answer 12 of the organizers' experts: «были случаи порядка 20 минут непрерывной игры, во время которой
+// 07.11 — Motorica's specialists, № 12: «были случаи порядка 20 минут непрерывной игры, во время которой
 // максимальная амплитуда сигнала снижалась. Утомляемость зависит в том числе от настроек чувствительности протеза и
 // требуемого мышечного усилия». The peak a person reaches in an exercise is kept with the run, and a game played again
 // today that peaks well under its first runs is a sign of fatigue. The peak, not the mean: at a submaximal effort the

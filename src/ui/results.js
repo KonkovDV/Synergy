@@ -61,7 +61,7 @@ function rewardList(report, pet = true) {
     ...(report.quests ?? []).map(q => ({ art: 'done', text: `Миссия выполнена: ${questText(q).title} · +${Math.round(q.xp)} XP` })),
     // 5.16: the medal of that achievement, the gift itself and the hand in the new look (the badge stands in).
     ...report.achievements.map(id => ({ art: 'medal', pic: () => achievementArt(id, true, 32), text: `Достижение: ${ACHIEVEMENTS.find(a => a.id === id)?.name ?? id}` })),
-    // 6.3.3: without the bird (answer 10 of the experts) its gifts are not named — the achievement above is the news
+    // 6.3.3: without the bird (Motorica's specialists, 09.11, № 10) its gifts are not named — the achievement above is the news
     ...(pet ? report.items ?? [] : []).map(id => ({ art: 'gift', pic: () => giftArt(id, 32), text: `Подарок Жар-птице: ${PET_ITEM_BY_ID[id]?.name ?? id}` })),
     ...report.skins.map(id => ({ art: 'palette', pic: () => skinArt(id, 32), text: `Новый облик: ${SKINS.find(sk => sk.id === id)?.name ?? id}` })),
     ...(report.levelUp ? [{ art: 'levelup', text: `Уровень игрока: ${report.level}` }] : []),
@@ -92,7 +92,7 @@ export function replaySummary(replay) {
 }
 
 /**
- * Cleanliness of closing and of opening, apart (the meetup: judge each signal, the other muscle stays quiet).
+ * Cleanliness of closing and of opening, apart (Motorica, 21.10: judge each signal, the other muscle stays quiet).
  * A game metric. Muscles differ by the level of injury, so one number would hide which one leaked.
  */
 export function cleanPairText(details) {
@@ -113,7 +113,7 @@ export function crossingsText(n) {
 const timesWord = n => ({ 2: 'вдвое', 3: 'втрое', 4: 'вчетверо' }[n] ?? `в ${n} раз`);
 
 /**
- * 6.1 — how often each channel's command started (Q&A of 04.11, answer 5: balance the use of both channels). Numbers and
+ * 6.1 — how often each channel's command started (Motorica's answers of 04.11, № 5: balance the use of both channels). Numbers and
  * the lean only: one exercise cannot tell a lean of its tasks («Мастерская» changes grips by B twice) from a lean of the
  * person — the specialist reads that in the report over a period. Pure: tests/balance.test.mjs.
  */
@@ -215,8 +215,8 @@ function safeReplayCard(replay) {
 export const MIXED_SAY = 15;
 
 /**
- * «Как прошло созвездие» (pure: tests/stars.test.mjs): the quality of control the organizers ask to show
- * (answers, № 18) in the metrics of a Fitts-type test — stars lit, how short the path (one movement at a time), overshoots,
+ * «Как прошло созвездие» (pure: tests/stars.test.mjs): the quality of control Motorica asks to show
+ * (04.11, № 18) in the metrics of a Fitts-type test — stars lit, how short the path (one movement at a time), overshoots,
  * mixed gestures (07.11, answer 4: the СПППР does not recognize them), the glide on a silent link.
  */
 export function starsReplaySummary(r) {
@@ -336,7 +336,7 @@ export function resultsScreen(app, { run, report: lastReport, planBonus = 0, cal
     h('b', { class: 'with-art' }, badgeArt('warning', 28), 'Мешал сигнал, а не вы'),
     h('p', {}, `За упражнение: ${signalIssuesText(issues)}. ${QUALITY_TIPS[issues[0].id].tip}.`),
     h('p', { class: 'note' }, 'Это отметится в отчёте специалисту. Если повторяется — покажите отчёт протезисту.')) : null;
-  // 5.31 — isolation in the words of the meetup of 21.10: how often the passive channel came on while the other worked.
+  // 5.31 — isolation in the words of Motorica's presentation of 21.10: how often the passive channel came on while the other worked.
   const crossNote = Number.isInteger(d.crossings) ? h('p', { class: 'note' }, crossingsText(d.crossings)) : null;
   const usesLine = usesText(run.uses);
   const usesNote = usesLine ? h('p', { class: 'note' }, usesLine) : null;
@@ -368,7 +368,7 @@ export function resultsScreen(app, { run, report: lastReport, planBonus = 0, cal
       planDone ? h('div', { class: 'card celebrate tinted' }, h('b', { class: 'with-art' }, badgeArt('trophy', 30), 'Тренировка дня выполнена'), h('p', {}, 'Отличная работа! День отдыха серию не прерывает.'),
         topUp ? h('p', { class: 'note' }, `Сегодня активной игры — ${topUp.minutes ? count(topUp.minutes, FORMS.minutes) : 'меньше минуты'}. Обычно хватает ${SESSION.activeMin[0]}–${SESSION.activeMin[1]} минут в день: если рука не устала, можно ещё одно упражнение.`) : null,
         topUp ? h('button', { class: 'btn ghost', onclick: () => app.go('play', { game: topUp.game, level: topUp.level }) }, `Ещё одно: ${GAME_BY_ID[topUp.game]?.title ?? topUp.game}`) : null,
-        // 6.0 — after a few training days, once: an offer to leave feedback (task of 28.10), never a modal
+        // 6.0 — after a few training days, once: an offer to leave feedback (Motorica's spec of 28.10), never a modal
         trainingDays(app.profile) >= 3 && !(app.profile.feedback?.length) && !app.showcase ? h('button', { class: 'btn ghost', onclick: () => app.go('feedback', { from: 'home' }) }, 'Оставить отзыв о тестировании') : null) : null,
       stopAdvice ? h('div', { class: 'card warn-card' }, h('b', { class: 'with-art' }, badgeArt('moon', 28), 'Пора отдохнуть'), h('p', {}, stopAdvice)) : null,
       lengthNote ? h('p', { class: 'note' }, lengthNote) : null,
@@ -383,7 +383,7 @@ export function resultsScreen(app, { run, report: lastReport, planBonus = 0, cal
         h('div', { class: 'row-actions' },
           stopAdvice && next ? h('button', { class: 'btn ghost', onclick: () => app.go('rest', { next }) }, 'Всё равно продолжить') : null,
           action.label === 'Ещё раз' || demo ? null : h('button', { class: 'btn ghost', onclick: () => app.go('play', { game: run.game, level: run.level, retention: run.retention, plan, pose: run.pose ?? pose }) }, 'Повторить'),
-          // 5.15 — embedded in the customer's app: hand control back to it (synergy:close, docs/embed/README.md).
+          // 5.15 — embedded in a host app: hand control back to it (synergy:close, docs/embed/README.md).
           app.embedded && !demo ? h('button', { class: 'btn ghost', onclick: () => { app.closeToHost('done'); app.go('home'); } }, 'Вернуться в приложение') : null,
           h('button', { class: 'btn ghost', onclick: () => app.go('home') }, 'Домой')))));
   const confirm = handsFree ? muscleConfirm(app, ring, primary.go) : null;

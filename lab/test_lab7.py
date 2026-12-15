@@ -32,7 +32,7 @@ class Lab7(unittest.TestCase):
         self.assertAlmostEqual(sum(f['probs'].values()), 1, delta=0.01)
         self.assertEqual(max(f['probs'], key=f['probs'].get), f['gesture'])
     def test_task_packet(self):
-        # 6.0 — the packet of the task: an integer MCU time and the seven wire names, a distribution that sums to 1
+        # 6.0 — the СПППР packet: an integer MCU time and the seven wire names, a distribution that sums to 1
         from lab7 import Emulator7, WIRE
         from signals import Preprocessor
         emu, pre = Emulator7(5), Preprocessor()

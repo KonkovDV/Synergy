@@ -30,7 +30,7 @@ const gripSwitchSteps = holdS => [
 ];
 
 /**
- * The prosthesis lock (5.14 — the customer's Motorica Start: both sensors above the threshold for a set time locks the
+ * The prosthesis lock (5.14 — Motorica Start: both sensors above the threshold for a set time locks the
  * hand, so signals of a moving arm no longer change the grip; users ask for it). Lock, rest while it holds, unlock —
  * with the hold time of the player's prosthesis (Настройки → «Блокировка протеза»). `lock` tells the screen to show
  * the padlock and keep the drawn hand still between the two holds.
@@ -45,8 +45,8 @@ const lockSteps = holdS => [
 
 /**
  * Gesture scheme: the gesture that closes the hand, the opening gesture, then — where the closing gestures are grips —
- * a second grip; all taken from GESTURES. 6.3.2: in a set of the task's СПППР the «second grip» repeated «Сгибание»
- * (the set has one closing class), and the movements of the wrist — four of the six gestures of the task — were never
+ * a second grip; all taken from GESTURES. 6.3.2: in a СПППР set the «second grip» repeated «Сгибание»
+ * (the set has one closing class), and the movements of the wrist — four of the six gestures of the spec — were never
  * shown before «Сейф», the skill check and «Созвездие» asked for them. There every wrist movement of the set has its
  * step (the hand on the screen stands still at them, as the prosthesis does: the step's picture shows the movement).
  */

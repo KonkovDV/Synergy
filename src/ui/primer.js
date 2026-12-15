@@ -51,7 +51,7 @@ function listView(app, from) {
         h('section', { class: 'card faq-intro' }, reader(p, withPet(app.settings)),
           h('p', {}, 'Короткие карточки о жизни с протезом. Переверните карточку касанием, а в конце темы проверьте себя — без времени и без оценок. Вопрос о здоровье — к врачу или протезисту.')),
         ...topics,
-        // 6.3.3: without the bird (answer 10 of the experts) the prize is the achievement itself
+        // 6.3.3: without the bird (Motorica's specialists, 09.11, № 10) the prize is the achievement itself
         withPet(app.settings)
           ? h('p', { class: 'note primer-prize' }, won ? achievementArt('primer', true, 28) : giftArt(prize.id, 28),
             won ? `«${ACHIEVEMENTS.find(a => a.id === 'primer').name}»: подарок «${prize.name}» — в гнезде.` : `Все проверки верно — подарок Жар-птице: «${prize.name}».`)

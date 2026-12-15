@@ -1,6 +1,6 @@
 import './pin-set.mjs'; // 6.0: the suite of earlier releases speaks the «Синергия» set (tests/pin-set.mjs)
 // 5.14: the nest and the welcome back, the celebration ladder, week to week, «дело дня», «Спросить Мио», the prosthesis
-// lock in «Первые шаги», embedding into the customer's app, the report period — and the SOTA checks taken from the
+// lock in «Первые шаги», embedding into a host app, the report period — and the SOTA checks taken from the
 // team's sample: a content linter (no blaming words), property tests on seeded random input, links between documents.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -93,7 +93,7 @@ test('faq: questions are unique, answers are not empty, numbers come from the co
   assert.match(text('howmuch'), new RegExp(`у детей — ${CHILD.dailySoftCapMin}`));
   for (const s of PET.stages.filter(s => s.from > 0)) assert.match(text('grow'), new RegExp(`с ${s.from}-го дня`));
   assert.match(text('transfer'), /подтверждён слабо/, 'honest about transfer');
-  // 6.3.2 — answer 11 of the experts (09.11): training without EMG on the on-screen emulator is not useful
+  // 6.3.2 — Motorica's specialists, 09.11, № 11: training without EMG on the on-screen emulator is not useful
   assert.match(text('waiting'), /не полезна/, 'no promise of a medical effect');
 });
 

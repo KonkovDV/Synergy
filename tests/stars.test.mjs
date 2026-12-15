@@ -1,4 +1,4 @@
-import './pin-tz.mjs'; // the joystick of the task's set (tests/pin-tz.mjs) — imported FIRST
+import './pin-tz.mjs'; // the joystick of the spec's set (tests/pin-tz.mjs) — imported FIRST
 // «Созвездие»: the joystick of the СПППР stream as a game (src/games/stars.js), the one rule of its directions
 // (src/core/joystick.js), a blend of the demo bot that must not stick to the pads.
 import test from 'node:test';
@@ -58,7 +58,7 @@ test('joystick rule: one direction per movement, the inverse of the picture, mir
   assert.equal(axesOfGesture('flexion', 0), null);
 });
 
-test('registry: «Созвездие» is in the catalogue, out of the plan and of the every-scheme list, offered in the task set only', () => {
+test('registry: «Созвездие» is in the catalogue, out of the plan and of the every-scheme list, offered in the spec\'s set only', () => {
   assert.ok(GAME_BY_ID.stars, 'a backup keeps its progress, a host may start it');
   assert.ok(!GAMES.some(g => g.id === 'stars'), 'GAMES run in every scheme and set — this one needs the joystick');
   assert.ok(!TRAINING_GAMES.some(g => g.id === 'stars') && !PLAN_CATALOG.some(g => g.id === 'stars'), 'not in the daily plan');
@@ -105,7 +105,7 @@ test('path efficiency (07.11, answer 4): one movement at a time — an L to a di
   assert.equal(pathEfficiency([0, 0], [1, 0], 0.5), 1, 'never above 1 (rounding)');
 });
 
-test('ТЗ softmax → vector: the spark flies at the probability difference; a 70/30 blend flies at 0.4 of a clear one', () => {
+test('softmax → vector: the spark flies at the probability difference; a 70/30 blend flies at 0.4 of a clear one', () => {
   const game = createGame('stars', { levelNumber: 4, scheme: 'gesture', seed: 1 });
   const gain = game.level.gain;
   game.step(0.1, { valid: true, gesture: 'flexion', axes: { x: 0.5, y: 0, z: 0 } }); // flexion − extension = 0.5 → left for the right arm
@@ -114,7 +114,7 @@ test('ТЗ softmax → vector: the spark flies at the probability difference; a 
   clear.step(0.2, { valid: true, gesture: 'supination', axes: { x: 0, y: -0.9, z: 0 } });  // supination 0.95 − pronation 0.05
   blend.step(0.2, { valid: true, gesture: 'supination', axes: { x: 0, y: -0.4, z: 0 } });  // supination 0.7 − pronation 0.3
   assert.ok(clear.pos.y > 0 && Math.abs(blend.pos.y / clear.pos.y - 0.4 / 0.9) < 1e-9, 'speed ∝ the difference');
-  // 07.11, answer 4 of the experts: the СПППР does not recognize compound gestures. Two pairs at once move the spark along
+  // Motorica's specialists, 07.11, № 4: the СПППР does not recognize compound gestures. Two pairs at once move the spark along
   // the axis of the decoder's command only; the other pair's share is counted as a mixed gesture.
   const both = createGame('stars', { levelNumber: 4, scheme: 'gesture', seed: 1 });
   both.step(0.2, { valid: true, gesture: 'extension', axes: { x: -0.4, y: -0.4, z: 0 } }); // extension and supination together
@@ -128,7 +128,7 @@ test('ТЗ softmax → vector: the spark flies at the probability difference; a 
   assert.equal(one.pos.y, 0, 'level 1 moves one pair: the other axis stands');
   const noise = createGame('stars', { levelNumber: 4, scheme: 'gesture', seed: 1 });
   noise.step(0.2, { valid: true, gesture: 'rest', axes: { x: 0.6, y: 0.3, z: 0 } }); // one wrong packet while the decoder says neutral
-  assert.deepEqual(noise.pos, { x: 0, y: 0 }, 'ТЗ: a single noise is forgiven — no direction, no motion');
+  assert.deepEqual(noise.pos, { x: 0, y: 0 }, 'a single noise is forgiven — no direction, no motion');
 });
 
 test('frame-rate independence: the same 2 s of joystick give the same spark at 30, 60 and 144 Hz', () => {
@@ -145,7 +145,7 @@ test('frame-rate independence: the same 2 s of joystick give the same spark at 3
 });
 
 for (const realism of [0.5, 1]) {
-  test(`ТЗ «Созвездие» на потоке СПППР (реалистичность ${realism}): every level ≥ 2★ for the autopilot, the stream never freezes it`, () => {
+  test(`«Созвездие» на потоке СПППР (реалистичность ${realism}): every level ≥ 2★ for the autopilot, the stream never freezes it`, () => {
     const bad = [];
     for (let L = 1; L <= LEVELS; L++) for (const seed of [3, 8]) {
       const { result, lostFrames, stream } = playStream('stars', { scheme: 'gesture', levelNumber: L, realism, seed });
@@ -178,7 +178,7 @@ test('doing nothing never earns a star: every star runs out of time', () => {
   assert.equal(r.details.solved, 0);
 });
 
-test('ТЗ инерция: a link silent > 200 ms lets the spark glide and slow down; the game never freezes', () => {
+test('инерция: a link silent > 200 ms lets the spark glide and slow down; the game never freezes', () => {
   const decoder = new SppprDecoder();
   const game = createGame('stars', { levelNumber: 4, scheme: 'gesture', seed: 6 });
   const pipeline = new SignalPipeline({ scheme: 'gesture' });

@@ -1,4 +1,4 @@
-// Showcase profile for a pitch or a demo to a specialist: three weeks of synthetic, clearly labelled
+// Showcase profile for a presentation or a demo to a specialist: three weeks of synthetic, clearly labelled
 // training data, built through the same domain rules (recordRun) as real play — so every screen
 // (progress, skill checks, confusions, report) shows a realistic picture. Lives in memory only.
 import { createRng } from './rng.js';
@@ -68,7 +68,7 @@ function assessmentRun(rng, date, scheme, k, profile, trials = null) {
   const share = Math.min(1, 0.7 + 0.28 * k);
   const selectionMs = Math.round(900 - 480 * k + 60 * rng()), completionMs = Math.round(2900 - 1300 * k + 120 * rng());
   // 6.3.2: drawn in every scheme, so the demo's days and games do not depend on it (the default became the threshold
-  // scheme, answer 2 of the experts, 09.11; a proportional-only draw shifted the whole period and its gesture runs).
+  // scheme, Motorica's specialists, 09.11, № 2; a proportional-only draw shifted the whole period and its gesture runs).
   const throughputBps = Math.round(100 * (0.8 + 0.9 * k + 0.1 * rng())) / 100;
   const completionRate = trials ? Math.round(100 * Math.round(share * trials) / trials) : Math.round(100 * share);
   const run = {

@@ -1,5 +1,5 @@
-import './pin-tz.mjs'; // 6.0: the published set (tests/pin-tz.mjs)
-// The games on the stream of the task (6.0): every level of the four games in the gesture scheme, driven by the autopilot
+import './pin-tz.mjs'; // 6.0: the spec's set (tests/pin-tz.mjs)
+// The games on the СПППР stream (6.0): every level of the four games in the gesture scheme, driven by the autopilot
 // through the on-screen emulator → JSON packets with the MCU's time → the decoder → the pipeline — on an average and on a
 // bad stream (jitter up to 140 ms, losses, dropouts > 200 ms, wrong packets). All three schemes: `npm run test:tz`.
 import test from 'node:test';
@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { playStream } from './stream-helpers.mjs';
 import { createGame } from '../src/games/registry.js';
 
-test('ТЗ «Ритм»: judging waits the task set delay, not the 200 ms of the other sets', async () => {
+test('«Ритм»: judging waits the delay of the spec\'s set, not the 200 ms of the other sets', async () => {
   const { RHYTHM_LATENCY_S } = await import('../src/games/rhythm.js');
   assert.equal(RHYTHM_LATENCY_S.gesture, 0.1);
   assert.equal(RHYTHM_LATENCY_S.threshold, 0.033);
@@ -18,7 +18,7 @@ const GAMES = ['grip', 'flight', 'rhythm', 'safe'];
 const levels = id => createGame(id, { levelNumber: 1, scheme: 'gesture', seed: 1 }).constructor.levels.length;
 
 for (const realism of [0.5, 1]) {
-  test(`ТЗ игры на потоке СПППР (реалистичность ${realism}): every level of four games, ≥ 2★ for the autopilot; the stream never freezes an exercise`, () => {
+  test(`игры на потоке СПППР (реалистичность ${realism}): every level of four games, ≥ 2★ for the autopilot; the stream never freezes an exercise`, () => {
     const bad = [];
     let gaps = 0, forgiven = 0;
     for (const id of GAMES) for (let L = 1; L <= levels(id); L++) {
@@ -33,7 +33,7 @@ for (const realism of [0.5, 1]) {
   });
 }
 
-test('ТЗ модель новичка на потоке: a delayed, noisy, lapsing player still finishes level 1 of every game', () => {
+test('модель новичка на потоке: a delayed, noisy, lapsing player still finishes level 1 of every game', () => {
   for (const id of GAMES) {
     const { result } = playStream(id, { scheme: 'gesture', levelNumber: 1, realism: 0.7, seed: 5, novice: true });
     assert.ok(result.stars >= 1, `${id}: ${result.stars}★ ${result.score}`);

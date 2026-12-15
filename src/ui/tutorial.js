@@ -1,6 +1,6 @@
 // «Первые шаги» — interactive tutorial with live feedback: the hand on screen follows the signal,
 // each step completes by itself when the command is held. Works with the on-screen emulator,
-// the organizers' emulator or real sensors (same pipeline as the games).
+// Motorica's emulator or real sensors (same pipeline as the games).
 import { h, toast } from './dom.js';
 import { topBar, signalMeter } from './widgets.js';
 import { TutorialRun } from '../core/tutorial.js';
@@ -101,7 +101,7 @@ export function tutorialScreen(app, { from = 'home' } = {}) {
       }
       if (locked && !drawSprite(ctx, 'ico-lock', 214, 76, 56)) padlock(ctx, 214, 70, COLORS.goodInk); // 5.16: the lock of the illustrations
       // 6.3.2 — the movement a gesture step asks for, as its picture: the hand above is the prosthesis, and at a movement
-      // of the wrist it stands still (the set of the task), so without the picture the step showed nothing to repeat.
+      // of the wrist it stands still (the spec's set), so without the picture the step showed nothing to repeat.
       const cue = run.step?.gesture ? GESTURE_BY_ID[run.step.gesture] : null;
       if (cue) {
         panel(ctx, 8, 8, 72, 72, 14);

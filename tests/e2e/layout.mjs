@@ -385,7 +385,7 @@ const STATES = [
   ['gesture-play', async p => { await p.evaluate(() => window.Synergy.go('settings')); await p.getByRole('radiogroup', { name: 'Схема управления' }).getByRole('radio', { name: /Жесты/ }).click(); await go(p, 'play', { game: 'safe', level: 5 }); }],
   ['gesture-running', async p => { await go(p, 'play', { game: 'safe', level: 5, demo: true }); await p.getByRole('button', { name: 'Старт' }).click(); await p.waitForTimeout(3600); }],
   ['gesture-tutorial', async p => go(p, 'tutorial')],
-  // 6.2 — «Чувствительность» in the gesture scheme of the task's set: the СПППР panel with the packet rate (10 Гц chosen).
+  // 6.2 — «Чувствительность» in the gesture scheme of the spec's set: the СПППР panel with the packet rate (10 Гц chosen).
   ['settings-stream', async p => {
     await go(p, 'settings'); const closed = p.locator('details.fold:not([open]) > summary'); while (await closed.count()) await closed.first().click();
     await p.getByRole('radiogroup', { name: 'Частота пакетов эмулятора СПППР' }).getByRole('radio', { name: /10 Гц/ }).click();
@@ -415,7 +415,7 @@ const STATES = [
   ['hc-home', async p => { await p.emulateMedia({ contrast: 'more' }); await go(p, 'home'); }],
   ['hc-play', async p => go(p, 'play', { game: 'flight', level: 1 })],
   ['forced-colors-settings', async p => { await p.emulateMedia({ contrast: 'no-preference', forcedColors: 'active' }); await go(p, 'settings'); const closed = p.locator('details.fold:not([open]) > summary'); while (await closed.count()) await closed.first().click(); }],
-  // 5.30 — the meetup of 21.10.2026: two prostheses, «Две руки», the controls under the left hand, the UBI4 set.
+  // 5.30 — Motorica's presentation of 21.10.2026: two prostheses, «Две руки», the controls under the left hand, the UBI4 set.
   ['settings-two', async p => {
     await p.emulateMedia({ contrast: 'no-preference', forcedColors: 'none' });
     await go(p, 'settings'); const closed = p.locator('details.fold:not([open]) > summary'); while (await closed.count()) await closed.first().click();
@@ -438,7 +438,7 @@ const STATES = [
     await p.goto(`${base}${base.includes('?') ? '&' : '?'}gestures=ubi4`); await p.waitForTimeout(400);
     await go(p, 'play', { game: 'safe', level: 6 });
   }],
-  // 5.15 — embedded in the customer's app (?embed=1, docs/embed/README.md): «Вернуться в приложение» among the actions.
+  // 5.15 — embedded in a host app (?embed=1, docs/embed/README.md): «Вернуться в приложение» among the actions.
   ['results-embedded', async p => { await p.emulateMedia({ forcedColors: 'none' }); await p.goto(`${base}${base.includes('?') ? '&' : '?'}embed=1`); await p.waitForTimeout(400); await go(p, 'results', { run: { ...run, stars: 3, score: 92 }, report: { xp: 137, levelUp: false, achievements: [], skins: [], unlockedLevel: null } }); }],
   // The first week was short and uneven: one offer to pick days and a time.
   ['home-rhythm', async p => {
@@ -451,7 +451,7 @@ const STATES = [
     await p.keyboard.press('Escape');
     await p.getByRole('button', { name: 'Выбрать дни и время' }).waitFor({ timeout: 4000 });
   }],
-  // 6.3.3 — answer 4г of the experts (09.11): the pair of «2 жеста + нейтраль» in the settings (two rows of six movements).
+  // 6.3.3 — Motorica's specialists, 09.11, № 4г: the pair of «2 жеста + нейтраль» in the settings (two rows of six movements).
   ['settings-pair', async p => {
     await p.evaluate(() => { localStorage.setItem('synergy.gestureSet', 'tz2'); localStorage.setItem('synergy.gesturePair', 'pronation,supination'); });
     await p.goto(base); await p.waitForTimeout(400);
@@ -461,7 +461,7 @@ const STATES = [
     // Chromium, and at the end of the page they lie under the bar — a «covered» that nobody can see
     const closed = p.locator('details.fold:not([open]) > summary'); while (await closed.count()) await closed.first().click();
   }],
-  // 6.3.3 — answer 10 of the experts (09.11): progress in numbers only — the home without the bird, three sections below.
+  // 6.3.3 — Motorica's specialists, 09.11, № 10: progress in numbers only — the home without the bird, three sections below.
   ['home-numbers', async p => {
     await p.evaluate(() => { localStorage.removeItem('synergy.gestureSet'); localStorage.removeItem('synergy.gesturePair'); });
     await p.goto(base); await p.waitForTimeout(400);

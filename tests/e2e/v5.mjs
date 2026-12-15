@@ -128,7 +128,7 @@ await audit('settings-stream');
 await page.getByRole('radiogroup', { name: 'Частота пакетов эмулятора СПППР' }).getByRole('radio', { name: /50 Гц/ }).click();
 await page.getByRole('radiogroup', { name: 'Схема управления' }).getByRole('radio', { name: /Пропорц/ }).click(); await wait(300);
 await go('calibration'); await wait(300); await audit('calibration');
-await go('audiosync'); await wait(500); await audit('audiosync'); // no screenshot: the archive is at its size limit (PLAN C.1.61)
+await go('audiosync'); await wait(500); await audit('audiosync'); // no screenshot: keeps the repository small
 await go('levels', { game: 'grip' }); await wait(300); await audit('levels');
 await go('rest', { next: { game: 'flight', level: 1, retention: false } }); await wait(300); await audit('rest');
 await go('pin'); await wait(300); await audit('pin');
@@ -286,8 +286,8 @@ for (const [scheme, game] of [['proportional', 'grip'], ['gesture', 'safe'], ['g
   for (const v of r.violations) a11y.push({ screen: `landscape-${game}`, rule: v.id, impact: v.impact, nodes: v.nodes.slice(0, 3).map(n => n.target.join(' ')) });
 }
 // 6.3.3 — on a page of its own: the steps above run in the demo profile, which saves nothing, and a reload in their middle
-// would leave it. Answer 4г of the experts (09.11) — the pair of «2 жеста + нейтраль» in the settings: picking for the
-// closing role the opening gesture swaps them (the page reloads with the new pair); answer 10 — progress in numbers only.
+// would leave it. Motorica's specialists, 09.11, № 4г — the pair of «2 жеста + нейтраль» in the settings: picking for the
+// closing role the opening gesture swaps them (the page reloads with the new pair); № 10 — progress in numbers only.
 const own = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
 own.on('pageerror', e => errors.push(`6.3.3: ${e.message}`));
 const goOn = (n, q = {}) => own.evaluate(([a, b]) => window.Synergy.go(a, b), [n, q]);

@@ -1,9 +1,12 @@
 cff-version: 1.2.0
 message: "Если вы ссылаетесь на этот проект, используйте эти метаданные."
-title: "Синергия: мобильная игра-тренажёр управления бионическим протезом по ЭМГ"
-version: 6.3.4
-date-released: 2026-11-10
+title: "Синергия: игра-тренажёр управления бионическим протезом кисти по ЭМГ"
+version: 7.0.0
+date-released: 2026-12-15
 authors:
-  - name: "Команда SYNERGY"
+  - family-names: "Коньков"
+    given-names: "Дмитрий"
+  - family-names: "Конькова"
+    given-names: "Елена"
 license-url: "LICENSE"
 keywords: [myoelectric, prosthesis, serious game, EMG, rehabilitation, accessibility]

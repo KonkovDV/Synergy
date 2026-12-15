@@ -172,7 +172,7 @@ export function drawHand(ctx, { x, y, size, pose, skin = 'graphite', angle = 0, 
     const end = -Math.PI / 2 + dir * 0.45, ex = Math.cos(end) * 0.78 * s, ey = -0.1 * s + Math.sin(end) * 0.78 * s;
     ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - dir * 0.16 * s, ey - 0.06 * s); ctx.moveTo(ex, ey); ctx.lineTo(ex - dir * 0.02 * s, ey + 0.16 * s); ctx.stroke();
   }
-  // 6.0 — the states of the task's СПППР. Deviation (adduction +1 toward the little finger, abduction −1 toward the thumb)
+  // 6.0 — the states of the spec's СПППР. Deviation (adduction +1 toward the little finger, abduction −1 toward the thumb)
   // tilts the hand in the picture's plane with a short arrow at the fingertips; pronation (+1) and supination (−1) turn
   // the forearm — the palm narrows as seen edge-on and an arrow circles the wrist. Signs, not anatomy (the cue says it).
   if (dev) {

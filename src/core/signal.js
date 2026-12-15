@@ -8,7 +8,7 @@ export const clamp = (x, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
 const SINCE_MAX_MS = 5000;
 
 /**
- * SignalFrame — one sample from any source (on-screen emulator, organizers' emulator, prosthesis).
+ * SignalFrame — one sample from any source (on-screen emulator, Motorica's emulator, prosthesis).
  * { t: ms, a: number ≥ 0, b: number ≥ 0, gesture?: id, confidence?: 0..1, effort?: 0..1 }
  * A frame of the СПППР decoder (stable: true) also carries the joystick, the link state and (6.2) `since`/`packetMs`.
  * Returns a clean copy or null when the frame must be ignored.
@@ -35,7 +35,7 @@ export function readFrame(f) {
     if (finite(f.coact)) frame.coact = clamp(f.coact);
     if (f.link === 'ok' || f.link === 'inertia') frame.link = f.link;
     if (finite(f.ageMs) && f.ageMs >= 0) frame.ageMs = Math.round(f.ageMs);
-    // 6.3.2: a command of one packet the next packet has not confirmed yet (answer 5 of the experts, 09.11)
+    // 6.3.2: a command of one packet the next packet has not confirmed yet (Motorica's specialists, 09.11, № 5)
     if (f.confirmed === false) frame.confirmed = false;
     // 6.2: when the command started (the phone clock, dated by the MCU's) and the packet period. A date from the future
     // is the frame's own time; one older than SINCE_MAX_MS or a period outside 1…1000 ms is not taken.
@@ -99,7 +99,7 @@ export function restIntent(scheme, valid, t = 0) {
 }
 
 /**
- * The organizers' answer 25: a loss longer than 1–2 s is critical. `update(lost, silentMs)` is true once, when the
+ * Motorica's answers of 04.11, № 25: a loss longer than 1–2 s is critical. `update(lost, silentMs)` is true once, when the
  * exercise has no signal (`lost`) and the source has given no data for `ms` (`silentMs` — from its last frame or packet,
  * SignalPipeline.silentMs; the play screen counts it anew from «Продолжить»); false while there is a signal, while the
  * silence is shorter, and after it was told. A silence counted again from below `ms` — the signal came back, or the
@@ -115,7 +115,7 @@ export class LossWatch {
   }
 }
 
-/** The task's bound on the response of the two channels (ТЗ 28.10, Поток 1). */
+/** The bound on the response of the two channels in Motorica's signal spec (28.10, Поток 1). */
 export const RESPONSE_LIMIT_MS = 100;
 
 /**
@@ -123,7 +123,7 @@ export const RESPONSE_LIMIT_MS = 100;
  * the command, measured on the pipeline itself (the way tests/stream1.test.mjs measures the defaults): 0.5 s of rest,
  * then channel A steps to `level` of the comfortable maximum at `hz` frames a second. Null when no command comes within
  * 0.5 s (the step is under the switch-on line). The settings show it next to the sliders, so a hold or a smoothing that
- * pushes the answer past the task's 100 ms is said, not left to the default's promise.
+ * pushes the answer past the spec's 100 ms is said, not left to the default's promise.
  */
 export function responseMs(params = {}, { hz = 60, level = 0.6 } = {}) {
   const pipeline = new SignalPipeline({ scheme: SCHEME.THRESHOLD, params });
@@ -145,8 +145,8 @@ export function latencyNote(params = {}) {
   // Hz as in README («17 мс при 60 Гц»): «кадрах/с» broke at the slash on a phone.
   const at = `${ms(at60)} при 60 Гц, ${ms(at30)} при 30 Гц`;
   return { over, text: over
-    ? `Отклик сейчас: ${at} — больше ${limit} по ТЗ. Уменьшите время удержания или сглаживание.`
-    : `Отклик сейчас: ${at} от первого кадра сжатия до команды — ТЗ: не больше ${limit}.` };
+    ? `Отклик сейчас: ${at} — больше допустимых ${limit}. Уменьшите время удержания или сглаживание.`
+    : `Отклик сейчас: ${at} от первого кадра сжатия до команды — допустимо не больше ${limit}.` };
 }
 
 export class SignalPipeline {
@@ -179,7 +179,7 @@ export class SignalPipeline {
 
   /**
    * How long the source has given no data, ms (Infinity before its first frame). A frame of the СПППР decoder is drawn
-   * at every step, packet or not: its data is the stream's last packet, `ageMs` old (answer 25 of the organizers counts
+   * at every step, packet or not: its data is the stream's last packet, `ageMs` old (Motorica's answer 25 of 04.11 counts
    * the loss from there).
    */
   silentMs(now) { return now - this.dataAt; }
@@ -257,7 +257,7 @@ export class SignalPipeline {
     const wasA = this.aOn, wasB = this.bOn;
     this.aOn = step(this.aOn, this.a, 0);
     this.bOn = step(this.bOn, this.b, 1);
-    // Q&A 04.11.2026 — which channel switched on last (the sport mode of the prosthesis: the later signal takes over).
+    // Motorica's answers of 04.11.2026 — which channel switched on last (the sport mode of the prosthesis: the later signal takes over).
     // Both in one frame — nobody is later; both off — forgotten.
     const upA = this.aOn && !wasA, upB = this.bOn && !wasB;
     if (upA !== upB) this.latest = upA ? 'a' : 'b';
@@ -317,7 +317,7 @@ export class SignalPipeline {
     else if (this.aOn && !this.bOn) command = COMMAND.CLOSE;
     else if (this.bOn && !this.aOn) command = COMMAND.OPEN;
     // Both on, not a co-contraction: the hand stands ('hold'), goes on with the first command ('first', the classic mode
-    // of the Q&A of 04.11.2026) or takes the later one ('latest', the sport mode) — BOTH_ON.
+    // of Motorica's answers of 04.11.2026) or takes the later one ('latest', the sport mode) — BOTH_ON.
     else if (this.aOn && this.bOn && this.params.bothOn === 'first' && this.lead) command = this.lead === 'a' ? COMMAND.CLOSE : COMMAND.OPEN;
     else if (this.aOn && this.bOn && this.params.bothOn === 'latest' && this.latest) command = this.latest === 'a' ? COMMAND.CLOSE : COMMAND.OPEN;
     const fixed = this.params.thresholdIntensity;

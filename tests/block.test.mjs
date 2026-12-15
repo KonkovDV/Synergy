@@ -47,7 +47,7 @@ function playThrough(app, maxS = 900) {
   return shown;
 }
 
-test('ТЗ блок плана: a short level is played round after round until the block is long enough; one plan item, every round a run', () => {
+test('блок плана: a short level is played round after round until the block is long enough; one plan item, every round a run', () => {
   store.clear();
   const app = new App(el('main'));
   app.profile.onboarded = true;
@@ -69,7 +69,7 @@ test('ТЗ блок плана: a short level is played round after round until 
   assert.match(text, /Блок: \d+ раунд/);
 });
 
-test('ТЗ блок плана: free play is one round, a run that already filled the block is not repeated', () => {
+test('блок плана: free play is one round, a run that already filled the block is not repeated', () => {
   store.clear();
   const app = new App(el('main'));
   app.profile.onboarded = true;
@@ -79,7 +79,7 @@ test('ТЗ блок плана: free play is one round, a run that already fille
   assert.equal(app.state.runs.length, 1);
 });
 
-test('ТЗ блок плана (Red Team): «✕» in the middle of round 2 shows the results of the rounds already played, not home', () => {
+test('блок плана (Red Team): «✕» in the middle of round 2 shows the results of the rounds already played, not home', () => {
   store.clear();
   const app = new App(el('main'));
   app.profile.onboarded = true;

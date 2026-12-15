@@ -1,5 +1,5 @@
 import './pin-set.mjs'; // 6.0: the suite of earlier releases speaks the «Синергия» set (tests/pin-set.mjs)
-// 6.0 — retention mechanics of the task of 28.10.2026: «1–3 локальные цели на игровую сессию из пула минимум 10 типов» and
+// 6.0 — retention mechanics of Motorica's spec of 28.10.2026: «1–3 локальные цели на игровую сессию из пула минимум 10 типов» and
 // «60–80 % времени геймплея — с критически важными таймингами, 20–40 % — другие механики».
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +10,7 @@ import { QUESTS, TIME_SHARE, SESSION } from '../src/config.js';
 import { playNovice } from './helpers.mjs';
 import { parseState, emptyState } from '../src/core/storage.js';
 
-test('ТЗ миссии: a pool of at least 10 types, each with words, a target per difficulty and a check of a finished exercise', () => {
+test('миссии: a pool of at least 10 types, each with words, a target per difficulty and a check of a finished exercise', () => {
   assert.ok(QUEST_IDS.length >= 10, `${QUEST_IDS.length} types`);
   for (const id of QUEST_IDS) {
     const q = QUEST_TYPES[id];
@@ -18,14 +18,14 @@ test('ТЗ миссии: a pool of at least 10 types, each with words, a target 
     assert.ok(q.schemes.length && q.title(q.tiers[0]).length > 5 && q.why.length > 10, id);
     assert.equal(typeof q.check, 'function', id);
   }
-  // what the task asks the game to train is covered by the pool
+  // what the spec asks the game to train is covered by the pool
   const skills = new Set(QUEST_IDS.map(id => QUEST_TYPES[id].skill));
   for (const s of ['separation', 'precision', 'stability', 'timing', 'switching', 'retention']) assert.ok(skills.has(s), s);
   assert.ok(QUEST_IDS.filter(id => QUEST_TYPES[id].schemes.includes('gesture')).length >= 10, 'the СПППР scheme has its own ten');
   assert.ok(QUEST_IDS.filter(id => QUEST_TYPES[id].schemes.includes('threshold')).length >= 10, 'the two channels have their ten');
 });
 
-test('ТЗ миссии: 1–3 a session — one for a beginner, two, then three; one on a light day; a child at most two', () => {
+test('миссии: 1–3 a session — one for a beginner, two, then three; one on a light day; a child at most two', () => {
   assert.equal(questCount({ trainingDays: 0 }), 1);
   assert.equal(questCount({ trainingDays: QUESTS.secondFromDay }), 2);
   assert.equal(questCount({ trainingDays: QUESTS.thirdFromDay }), 3);
@@ -40,7 +40,7 @@ test('ТЗ миссии: 1–3 a session — one for a beginner, two, then three
   }
 });
 
-test('ТЗ миссии: the weakest skill is asked first; a stronger player gets a higher target; the next session avoids the same types', () => {
+test('миссии: the weakest skill is asked first; a stronger player gets a higher target; the next session avoids the same types', () => {
   const weakSeparation = drawQuests({ id: 'a', scheme: 'proportional', count: 1, skills: { separation: 20, precision: 90, stability: 90, timing: 90, switching: 90, retention: 90 } });
   assert.equal(QUEST_TYPES[weakSeparation[0].type].skill, 'separation');
   const easy = drawQuests({ id: 'b', scheme: 'proportional', count: 3, skills: {} }), hard = drawQuests({ id: 'b', scheme: 'proportional', count: 3, skills: Object.fromEntries(['separation', 'precision', 'stability', 'timing', 'switching', 'retention'].map(k => [k, 90])) });
@@ -54,7 +54,7 @@ test('ТЗ миссии: the weakest skill is asked first; a stronger player get
   assert.ok(next.items.some(i => !first.items.map(x => x.type).includes(i.type)), 'the next session brings something new');
 });
 
-test('ТЗ миссии: a finished exercise completes the missions it fulfils, once, with a bounded reward; demo runs never count', () => {
+test('миссии: a finished exercise completes the missions it fulfils, once, with a bounded reward; demo runs never count', () => {
   const quests = { id: 's', lastAt: '2026-10-29T10:00:00.000Z', games: [], xp: 0, items: [
     { type: 'clean_close', target: 80, done: false }, { type: 'combo', target: 6, done: false }, { type: 'variety', target: 2, done: false }] };
   const run = { game: 'rhythm', stars: 2, details: { cleanClose: 91, bestCombo: 9, crossings: 0 }, at: '2026-10-29T10:05:00.000Z' };
@@ -74,7 +74,7 @@ test('ТЗ миссии: a finished exercise completes the missions it fulfils, 
   assert.ok(questText(report.quests[0]).title.includes('80'));
 });
 
-test('ТЗ миссии: a backup cannot invent a mission type, a target or a reward', () => {
+test('миссии: a backup cannot invent a mission type, a target or a reward', () => {
   const state = emptyState();
   state.profile.quests = { id: 'x'.repeat(100), lastAt: 'nonsense', games: ['grip', 5], xp: 1e9, items: [{ type: 'clean_close', target: 80, done: true }, { type: 'evil', target: 1 }, { type: 'combo', target: 999 }, { type: '__proto__', target: 1 }] };
   const clean = parseState(JSON.stringify(state)).profile.quests;
@@ -85,7 +85,7 @@ test('ТЗ миссии: a backup cannot invent a mission type, a target or a re
   assert.deepEqual(cleanQuests(null).items, []);
 });
 
-test('ТЗ 60–80 %: time of an exercise with live signal is «timed», everything else «other»; an idle screen does not count', () => {
+test('60–80 %: time of an exercise with live signal is «timed», everything else «other»; an idle screen does not count', () => {
   assert.equal(timeKind('play', true), 'timed');
   assert.equal(timeKind('play', false), 'other', 'intro, countdown, pause, no signal');
   assert.equal(timeKind('nest'), 'other');
@@ -100,7 +100,7 @@ test('ТЗ 60–80 %: time of an exercise with live signal is «timed», everyth
   assert.equal(shareVerdict(0.5), 'low'); assert.equal(shareVerdict(0.9), 'high');
 });
 
-test('ТЗ 60–80 %: the designed session — the plan of the day played by the novice model, exercises as blocks — is in the band', () => {
+test('60–80 %: the designed session — the plan of the day played by the novice model, exercises as blocks — is in the band', () => {
   // A block plays rounds of one level until SESSION.blockS of active play (ui/play.js); each round adds a 3-2-1.
   const blockOf = (id, scheme, levelNumber) => {
     let active = 0, rounds = 0;
@@ -121,7 +121,7 @@ test('ТЗ 60–80 %: the designed session — the plan of the day played by the
   assert.ok(single.share < TIME_SHARE.target[0], `one round each: ${Math.round(single.share * 100)} %`);
 });
 
-test('ТЗ обратная связь: SUS is scored the standard way, NASA-TLX raw is a mean; a backup cannot inject answers or text', async () => {
+test('обратная связь: SUS is scored the standard way, NASA-TLX raw is a mean; a backup cannot inject answers or text', async () => {
   const { susScore, tlxScore, cleanSurvey, cleanSurveys, surveyRows, SUS_ITEMS, TLX_ITEMS } = await import('../src/core/survey.js');
   assert.equal(SUS_ITEMS.length, 10);
   assert.equal(susScore([5, 1, 5, 1, 5, 1, 5, 1, 5, 1]), 100);
@@ -145,7 +145,7 @@ test('ТЗ обратная связь: SUS is scored the standard way, NASA-TLX
   assert.equal(parseState(JSON.stringify(state)).profile.feedback.length, 1);
 });
 
-test('ТЗ обратная связь: an untouched load slider is not an answer of 5', async () => {
+test('обратная связь: an untouched load slider is not an answer of 5', async () => {
   const noop = () => {};
   globalThis.Node = class Node {};
   const el = tag => {

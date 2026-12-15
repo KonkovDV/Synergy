@@ -3,7 +3,7 @@
 The audit of 29.10 found pictures made of two or three separate pictures that read wrong: the Firebird with a thing laid
 on it (a kokoshnik slid off the crest, a lantern hanging in the air, another light and scale), the hand of «Мастерская»
 with a thing laid under its fingertips (the egg hung under the fingers, nothing held it), the hanging pinch, key and
-point stitched from the arm of one picture and the hand of another, and the seven states of the task's gesture set drawn
+point stitched from the arm of one picture and the hand of another, and the seven states of the spec's gesture set drawn
 by code as small dark hands. Each is generated again as ONE picture, by the team in an image generator, from the jobs
 below: a prompt, the reference picture to attach (made here from the catalogue, so the design stays the same) and the
 names the cells become.
@@ -132,8 +132,8 @@ def gesture_job() -> dict:
     cells = "\n".join(f"{i + 1}) {text}." for i, (_, text) in enumerate(GESTURE_CELLS))
     return {
         "id": "tz-gestures", "priority": 1, "kind": "gestures", "grid": [4, 2],
-        "title": "Жесты ТЗ: нейтраль, шесть движений кисти, коактивация",
-        "why": "В наборе ТЗ (по умолчанию) шесть жестов из семи рисовались кодом — маленькие тёмные кисти со стрелками; коактивация в «Сейфе» — тоже.",
+        "title": "Жесты СПППР: нейтраль, шесть движений кисти, коактивация",
+        "why": "В наборе СПППР (по умолчанию) шесть жестов из семи рисовались кодом — маленькие тёмные кисти со стрелками; коактивация в «Сейфе» — тоже.",
         "names": [f"gesture-{g}" for g, _ in GESTURE_CELLS],
         "ref": {"top": ["hand-rest", "hand-close", "hand-open"]},
         "attach": "Эталон: кисть игры стоя — покой, кулак, ладонь.",
@@ -534,9 +534,9 @@ def markdown(all_jobs: list[dict]) -> str:
            "**Как делать.** Один лист — одно сообщение генератору изображений: приложите эталон листа и вставьте промпт целиком. "
            "Эталоны делает `python tools/regen.py --refs ПАПКА` (файл `<лист>.jpg`). Готовую картинку сохраните под именем листа "
            "(`tz-gestures.png`, `hold-1.png` …) в одну папку и выполните `python tools/regen.py --import ПАПКА`. Или загрузите "
-           "листы в отдельную ветку `art-inbox` (не в main: лист весит 2–3 МБ и остался бы в истории архива) — импорт — той же командой `python tools/regen.py --import`.", "",
+           "листы в отдельную ветку `art-inbox` (не в main: лист весит 2–3 МБ и остался бы в истории репозитория) — импорт — той же командой `python tools/regen.py --import`.", "",
            "**Бюджет.** Первая очередь — около 1,4 МБ картинок, это предел тестов (`tests/v516.test.mjs`). Вторая и третья — ещё "
-           "около 1,8 МБ: каждый мегабайт картинок ложится в архив сдачи около 4 раз (docs/ART.md, «Бюджет»). Их — когда в архиве "
+           "около 1,8 МБ: каждый мегабайт картинок ложится в репозиторий и выпуск около 4 раз (docs/ART.md, «Бюджет»). Их — когда "
            "будет место.", "",
            "**Проверка листа перед импортом.** Фон — ровный пурпурный; ячейки не касаются друг друга; в каждой ячейке то, что "
            "сказано; кисть правая, ладонь к зрителю; у птицы тот же дизайн, что на эталоне. Неудачную ячейку можно пропустить: "

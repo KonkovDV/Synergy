@@ -76,7 +76,7 @@ class ServerTest(unittest.IsolatedAsyncioTestCase):
             writer.close()
 
     async def test_a_source_that_reads_the_pads_says_so_and_only_it(self):
-        # 6.1 (Q&A of 04.11, answer 13): with real EMG the game shows no multi-touch pads; only a source that listens to them
+        # 6.1 (Motorica's answers of 04.11, № 13): with real EMG the game shows no multi-touch pads; only a source that listens to them
         # (the raw-EMG lab, --lab) asks for the remote — the first message to every client.
         class Lab(Silent):
             listens = True
@@ -131,7 +131,7 @@ class HardeningTest(unittest.TestCase):
         huge = json.loads('{"type": "intent", "effort": ' + '9' * 400 + ', "a": -' + '9' * 400 + '}')
         self.assertEqual(clean_intent(huge)['effort'], 1.0)
         self.assertEqual(clean_intent(huge)['a'], 0.0)
-        self.assertEqual(GESTURES[0], 'rest', 'the task numbers neutral 0; the game calls it rest')
+        self.assertEqual(GESTURES[0], 'rest', 'the spec numbers neutral 0; the game calls it rest')
 
     def test_a_failing_source_does_not_stop_the_pump(self):
         class Broken:
@@ -174,7 +174,7 @@ class HardeningTest(unittest.TestCase):
         self.assertTrue(sent and all(len(p) < 4200 for p in sent), 'later frames still go out, the big one does not')
 
     def test_task_packets_go_out_once_in_order(self):
-        # 6.0 — the packet of the task carries the MCU time: the bridge forwards it as it came, never resends it
+        # 6.0 — the СПППР packet carries the MCU time: the bridge forwards it as it came, never resends it
         pk = lambda t, f: {'timestamp_ms': t, 'dist': {'neutral': 1 - f, 'flexion': f, 'extension': 0, 'pronation': 0, 'supination': 0, 'adduction': 0, 'abduction': 0}}
         self.assertTrue(is_task_packet(pk(1, 0.5)))
         self.assertFalse(is_task_packet({'a': 0.1, 'b': 0.2}))

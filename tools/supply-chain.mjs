@@ -2,7 +2,7 @@
 // Sources: OpenSSF Scorecard checks Pinned-Dependencies, Token-Permissions, Dangerous-Workflow; GitHub's hardening guide
 // for Actions; dependency cooldowns (Dependabot `cooldown`, 7 days: most malicious releases of 2024–2025 were live for
 // less than a week). The product itself has no runtime dependencies (CONTRIBUTING.md, KISS).
-// Usage: node tools/supply-chain.mjs — prints the findings, exit 1 if any. The submission gate calls checkSupplyChain().
+// Usage: node tools/supply-chain.mjs — prints the findings, exit 1 if any. tests/supplychain.test.mjs calls checkSupplyChain().
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

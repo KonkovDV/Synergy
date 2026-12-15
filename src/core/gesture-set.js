@@ -5,8 +5,8 @@
 // (SYNERGY_GESTURE_SET — the whole suite runs on each set), then the default.
 
 /** Known sets; the definitions are in vocabulary.js. */
-// 6.0: the set of the published task (tz) is the default; the others stay for hosts and old addresses.
-// 04.11: tz2 — the same СПППР with two gestures and neutral (Q&A of the organizers, answer 22).
+// 6.0: the set of Motorica's signal spec (tz) is the default; the others stay for hosts and old addresses.
+// 04.11: tz2 — the same СПППР with two gestures and neutral (Motorica's answers of 04.11, № 22).
 export const GESTURE_SET_IDS = Object.freeze(['tz', 'tz2', 'synergy', 'ubi4', 'spr8']);
 export const DEFAULT_GESTURE_SET = 'tz';
 /** localStorage key of the person's choice. */
@@ -37,10 +37,10 @@ export function saveGestureSet(id, env = globalThis) {
 }
 
 /**
- * 6.3.3 — the two gestures of the СПППР «2 жеста + нейтраль». The experts of Motorica, 09.11 (answer 4г): «два любых
+ * 6.3.3 — the two gestures of the СПППР «2 жеста + нейтраль». Motorica's specialists, 09.11, № 4г: «два любых
  * жеста и нейтральное состояние». The closing gesture first, the opening one second: «pronation,supination». The same
  * order of sources as the set — the page address (?pair=…), the person's choice in the settings, SYNERGY_GESTURE_PAIR of
- * the test runner — and the same rule: a value that is not a pair of the task's dictionary is ignored, never thrown on.
+ * the test runner — and the same rule: a value that is not a pair of the spec's dictionary is ignored, never thrown on.
  * Which ids are gestures of the dictionary is vocabulary.js's to say (`isPair`); this file only reads and stores.
  */
 export const GESTURE_PAIR_KEY = 'synergy.gesturePair';

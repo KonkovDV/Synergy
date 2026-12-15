@@ -1,6 +1,6 @@
-import './pin-tz.mjs'; // the set of the published task — the product's default: this file runs on it whatever the runner chose
-// 6.3.4 — the audit before the upload of 11.11: what a person or the jury reads must say what the build does after the
-// experts' answers of 07.11 and 09.11. Found by watching the screencast frame by frame and by reading the documents the
+import './pin-tz.mjs'; // the spec's set — the product's default: this file runs on it whatever the runner chose
+// 6.3.4 — the audit of 11.11: what a person reads must say what the build does after the answers of Motorica's
+// specialists of 07.11 and 09.11. Found by watching the screencast frame by frame and by reading the documents the
 // README links against the code:
 //   • the settings still explained the stream by the rule of 6.3.1 («жест подтверждает следующий пакет, через 100 мс»)
 //     beside a stream line that counts rollbacks — since 6.3.2 the command comes with the first packet (answer 5);
@@ -19,7 +19,7 @@ import { SCENES } from '../tools/screencast-plan.mjs';
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 test('6.3.4 answer 5: the settings explain the stream by the decoder\'s own rule — the first packet, a rollback', () => {
-  assert.equal(SPPPR.dwellMs, 0, 'the command on the first packet (answer 5 of the experts, 09.11)');
+  assert.equal(SPPPR.dwellMs, 0, 'the command on the first packet (Motorica\'s specialists, 09.11, № 5)');
   const now = streamRateNote();
   assert.match(now, /с первым же пакетом/);
   assert.match(now, /откат/, 'the word of the stream line («откатов N»)');
@@ -32,10 +32,10 @@ test('6.3.4 answer 5: the settings explain the stream by the decoder\'s own rule
 });
 
 test('6.3.4: the documents the README links do not wait for answers that have come, and name the default scheme of the build', () => {
-  const current = ['README.md', 'LIMITS.md', 'docs/TZ_COMPLIANCE.md', 'docs/INTEGRATION.md', 'ios/README.md', 'submission/README.md', 'submission/TECH_DOCS.md'];
+  const current = ['README.md', 'LIMITS.md', 'docs/REQUIREMENTS.md', 'docs/INTEGRATION.md', 'ios/README.md', 'docs/TECH_DOCS.md'];
   for (const doc of current) {
     const text = read(doc);
-    assert.doesNotMatch(text, /вопрос\s+\d+\s+чек-пойнта\s+09\.11|до ответа имя поля/, `${doc}: an open question of the checkpoint of 09.11 — the answers came on 10.11 (docs/TASK.md)`);
+    assert.doesNotMatch(text, /до ответа имя поля/, `${doc}: waits for an answer that came on 10.11 (docs/MOTORICA.md)`);
   }
   const limits = read('LIMITS.md');
   const scheme = SCHEME_INFO[DEFAULT_SETTINGS.scheme].name.toLowerCase().replace(/ый$/, 'ая');
@@ -43,8 +43,8 @@ test('6.3.4: the documents the README links do not wait for answers that have co
   for (const other of Object.keys(SCHEME_INFO).filter(id => id !== DEFAULT_SETTINGS.scheme && id !== 'gesture')) {
     assert.doesNotMatch(limits, new RegExp(`Схема по умолчанию — ${SCHEME_INFO[other].name.toLowerCase().replace(/ый$/, 'ая')}\\.`), 'no second default');
   }
-  // the compliance table: the stream's command and the rest advice as the build has them since 6.3.2
-  const tz = read('docs/TZ_COMPLIANCE.md');
+  // the requirements table: the stream's command and the rest advice as the build has them since 6.3.2
+  const tz = read('docs/REQUIREMENTS.md');
   assert.doesNotMatch(tz, /одиночный пакет никогда не становится командой/, 'answer 5: the command comes with the first packet');
   assert.doesNotMatch(tz, /с пиком на 25 % ниже первых двух[^|]*— признак усталости: «Пора отдохнуть»/, 'answer 7в: no rest advice from a falling peak');
 });

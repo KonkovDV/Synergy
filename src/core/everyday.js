@@ -1,7 +1,7 @@
 // «Дело дня в быту» (5.14): one simple two-handed task of daily life per day, done with the prosthesis and ticked by
 // the player. Why: games train control, but the transfer of game skill to the prosthesis is weakly shown (Garske et al.
 // 2021; Li et al. 2024 — «use daily-life tasks»), and with one hand intact people use the prosthesis in only 24 % of
-// one-handed and 38 % of two-handed tasks (UEFS-P, 2023). The customer says the same: «один носит протез каждый день,
+// one-handed and 38 % of two-handed tasks (UEFS-P, 2023). Motorica says the same: «один носит протез каждый день,
 // другой оставляет его на полке — начинается это с тренировки». Light, safe objects only: no hot liquids, no knives,
 // nothing heavy or fragile. It is a self-report: the report says «отмечено», never «измерено».
 

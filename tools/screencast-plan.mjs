@@ -1,16 +1,15 @@
-// 6.2 — the storyboard of the screencast (task of 28.10: «обязательные файлы: исходный код, скринкаст, документация»;
-// Q&A of 04.11, answer 33: a demonstration of the current version with the questions of a checkpoint). Words and timings
+// 6.2 — the storyboard of the screencast: a demonstration of the current version, scene by scene. Words and timings
 // only — tools/screencast.mjs plays each scene in the real game and burns the caption beside the phone. One source for
 // the captions on the video and for the .srt next to it. The numbers come from docs/evidence.json at record time
 // ({tests}, {apkKb}, {a11yLight}, {a11yDark}, {layout}, {version}), so the video never quotes a number of another build.
 // Wording rules — LIMITS.md: what is in the game, measured on the emulator, no promise of an effect on a prosthesis.
 
-/** Chapters in the order of the task's criteria and their weights (docs/TASK.md, «ТЗ 28.10»). */
+/** Chapters in the order of the demo: the two kinds of control, training, motivation, the specialist, accessibility. */
 export const CHAPTERS = Object.freeze({
   intro: 'Синергия {version}',
   tutorial: 'Обучающий режим',
-  stream1: 'Поток 1 · два канала ЭМГ',
-  stream2: 'Поток 2 · СПППР',
+  stream1: 'Два канала ЭМГ',
+  stream2: 'Поток распознавания жестов · СПППР',
   training: 'Обучение',
   motivation: 'Мотивация и удержание',
   specialist: 'Для специалиста',
@@ -22,12 +21,12 @@ export const CHAPTERS = Object.freeze({
 export const SCENES = Object.freeze([
   { id: 'cover', chapter: 'intro', seconds: 5,
     title: 'Игра-тренажёр управления бионическим протезом',
-    text: 'Устанавливаемый APK, офлайн, без аккаунта. Оба потока управления из ТЗ: два канала ЭМГ и поток СПППР.' },
+    text: 'Для протезов кисти «Моторики». Устанавливаемый APK, офлайн, без аккаунта. Два вида управления: два канала ЭМГ и поток распознавания жестов СПППР.' },
   { id: 'start', chapter: 'intro', seconds: 6,
     title: 'От знакомства до плана дня — три касания',
     text: 'Правила безопасности, затем главная: план дня на 5–10 минут, миссии сессии, Жар-птица.' },
-  // 6.3.3 — the organizers, 10.11: the video shows the training mode and at least one level played with the emulator in
-  // the frame next to the game, with comments. The tutorial here; a whole level of «Мастерская» in «Обучение».
+  // 6.3.3 — the video shows the training mode and at least one whole level played with the emulator in the frame next
+  // to the game, with comments: the tutorial here, a level of «Мастерская» in «Обучение».
   { id: 'tutorial', chapter: 'tutorial', seconds: 13,
     title: '«Первые шаги»: каждый навык — с живой подсказкой',
     text: 'Покой, сжатие (A), снова покой, раскрытие (B), сила, смена хвата, блокировка. Клавиши F и J — площадки A и B эмулятора внизу экрана.' },
@@ -36,7 +35,7 @@ export const SCENES = Object.freeze([
     text: 'У каждого канала свой порог; время удержания, подавление ложных срабатываний, мёртвая зона. A + B — отдельная команда.' },
   { id: 'stream2', chapter: 'stream2', seconds: 12,
     title: 'Пакет {"timestamp_ms", "dist"} по жёсткому контракту',
-    text: '10 Гц, как назвали организаторы. Время — по часам микроконтроллера, команда — с первого пакета, ошибочный пакет откатывается. «2 жеста» — любая пара.' },
+    text: '10 Гц — номинальная частота потока. Время — по часам микроконтроллера, команда — с первого пакета, ошибочный пакет откатывается. «2 жеста» — любая пара.' },
   { id: 'rhythm', chapter: 'training', seconds: 12,
     title: '«Ритм» на потоке 10 Гц',
     text: 'Удар судится по пакету, в котором началось движение, — одинаково на 10 и 50 Гц. Играет демо-автопилот тем же путём сигнала.' },
@@ -57,7 +56,7 @@ export const SCENES = Object.freeze([
     text: 'Кнопки под здоровую руку, озвучивание. axe: 0 нарушений в {a11yLight} состояниях светлой темы и {a11yDark} тёмной.' },
   { id: 'outro', chapter: 'outro', seconds: 6,
     title: 'Код, тесты и документы — в репозитории',
-    text: '{tests} автотестов, раскладка проверена на {layout} сочетаниях экрана и текста, APK {apkKb} КБ. Каждое требование ТЗ — docs/TZ_COMPLIANCE.md.' },
+    text: '{tests} автотестов, раскладка проверена на {layout} сочетаниях экрана и текста, APK {apkKb} КБ. Требования и как они проверены — docs/REQUIREMENTS.md.' },
 ]);
 
 /** The placeholders of the captions, from docs/evidence.json (the numbers of this very build). */

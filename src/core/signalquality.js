@@ -1,4 +1,4 @@
-// Тренер качества сигнала (5.30). At the meetup of 21.10.2026 the Motorica expert named why people give up training:
+// Тренер качества сигнала (5.30). At Motorica's presentation of 21.10.2026 its expert named why people give up training:
 // it is hard, and «электрические наводки, любой неплотный контакт может повлиять на качество сигнала». The game sees the
 // signal anyway, so it says what is wrong and what to do — practical tips (skin, electrodes, socket, interference), not a
 // diagnosis; what persists goes to the specialist's report. Works on the frames of an external source in the units of

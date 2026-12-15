@@ -1,5 +1,5 @@
 // Ubiquitous language of the trainer. Every module names things exactly as below;
-// docs/GLOSSARY.md mirrors this file for designers, clinicians and jury.
+// docs/GLOSSARY.md mirrors this file for designers and clinicians.
 import { selectedGestureSet, selectedGesturePair } from './gesture-set.js';
 
 /** Commands a control scheme can produce from two EMG channels or a gesture. */
@@ -13,7 +13,7 @@ export const COMMAND = Object.freeze({
 
 /**
  * The gesture picture of a two-channel command (`gesture-<id>`, ui/art-manifest.js), the same in every set (29.10): the
- * fist for closing, the palm for opening, the coactivation for A + B. In the set of the task «close» is wrist flexion —
+ * fist for closing, the palm for opening, the coactivation for A + B. In the spec's set «close» is wrist flexion —
  * a picture of a wrist, while a card of two channels asks to squeeze.
  */
 export const COMMAND_PICTURE = Object.freeze({ close: 'fist', open: 'open', switch: 'coact', rest: 'rest' });
@@ -22,7 +22,7 @@ export const COMMAND_NAME = {
   rest: 'Покой', close: 'Сжатие', open: 'Раскрытие', switch: 'Коактивация', wrist: 'Запястье',
 };
 
-/** Control schemes named in the task: two EMG buttons (threshold / proportional) and 7 gestures. */
+/** Control schemes named in Motorica's signal spec (28.10): two EMG buttons (threshold / proportional) and 7 gestures. */
 export const SCHEME = Object.freeze({
   THRESHOLD: 'threshold',
   PROPORTIONAL: 'proportional',
@@ -115,14 +115,14 @@ const UBI4 = {
 };
 
 /**
- * 5.31 — the third hypothesis for «7 жестов»: the states on the meetup slide «СППР» (22.10.2026).
- * Not the published task and not the default; 6.0 keeps it for old addresses, the task's set is TZ below. Grab closes; extension opens (slide «4 состояния» shows that pose open);
+ * 5.31 — the third hypothesis for «7 жестов»: the states on the slide «СППР» of Motorica's presentation (22.10.2026).
+ * Not Motorica's published dictionary and not the default; 6.0 keeps it for old addresses, the spec's set is TZ below. Grab closes; extension opens (slide «4 состояния» shows that pose open);
  * the other five move the wrist and do not change the grip. `roll` 1 — pronation, −1 — supination (a sign, like `wrist`).
  */
 const SPR8 = {
   id: 'spr8', name: 'СППР', short: 'покой + 7 · слайд', size: 8,
-  text: 'Гипотеза по слайду митапа: покой и семь состояний конечности. Состав объявит задача 28.10. Хват выбирается жестом.',
-  source: 'слайд «СППР» митапа 21.10.2026 — гипотеза, не опубликованный набор',
+  text: 'Покой и семь состояний конечности со слайда «СППР» презентации «Моторики» 21.10.2026 — гипотеза до публикации словаря. Хват выбирается жестом.',
+  source: 'слайд «СППР» презентации «Моторики» 21.10.2026 — гипотеза, не опубликованный набор',
   classOrder: ['rest', 'sflex', 'sext', 'sadd', 'sabd', 'spro', 'ssup', 'sgrab'],
   gestures: [
     { id: 'rest',  motorica: 'Neutral',    name: 'Покой',      command: 'rest',  grip: null,  pose: [0.25, 0.2, 0.25, 0.3, 0.35], wrist: 0,  roll: 0,  introducedAt: null, cue: 'Полностью расслабьте кисть', use: 'Отдых между движениями' },
@@ -137,19 +137,19 @@ const SPR8 = {
 };
 
 /**
- * 6.0 — THE PUBLISHED SET: the gesture dictionary of the СПППР from the organizers' task of 28.10.2026 (docs/TASK.md,
- * «ТЗ 28.10»): 0 Neutral, 1 Flexion, 2 Extension, 3 Pronation, 4 Supination, 5 Adduction, 6 Abduction. classOrder is the
- * task's numbering; `wire` — the key of the class in the packet's `dist` (core/spppr.js reads them from here, not from a
- * copy). The task builds the training on two antagonists — flexors and extensors — and forms the joystick vector as
- * flexion − extension, so flexion is the closing channel and extension the opening one (as on the meetup slide «4
- * состояния»: «флексия — канал закрытия, экстензия — канал открытия»). The other four move the wrist: the hand stands.
+ * 6.0 — THE PUBLISHED SET: the gesture dictionary of the СПППР from Motorica's signal spec of 28.10.2026
+ * (docs/MOTORICA.md): 0 Neutral, 1 Flexion, 2 Extension, 3 Pronation, 4 Supination, 5 Adduction, 6 Abduction. classOrder is the
+ * spec's numbering; `wire` — the key of the class in the packet's `dist` (core/spppr.js reads them from here, not from a
+ * copy). The spec builds the training on two antagonists — flexors and extensors — and forms the joystick vector as
+ * flexion − extension, so flexion is the closing channel and extension the opening one (as on the slide «4
+ * состояния» of Motorica's presentation: «флексия — канал закрытия, экстензия — канал открытия»). The other four move the wrist: the hand stands.
  * `axis` — [joystick axis, sign]: x = flexion − extension, y = pronation − supination, z = abduction − adduction.
  * `dev` — radial (−1, abduction) or ulnar (+1, adduction) deviation; `roll` — pronation (+1) or supination (−1).
  */
 const TZ = {
-  id: 'tz', name: 'СПППР (ТЗ)', short: '7 состояний · СПППР', size: 7,
-  text: 'Поток вероятностей СПППР по ТЗ: нейтраль и шесть движений кисти. Сгибание закрывает кисть, разгибание раскрывает; чем чётче жест, тем быстрее движение, а сила хвата набирается временем.',
-  source: 'ТЗ организаторов 28.10.2026: словарь жестов кисти СПППР',
+  id: 'tz', name: 'СПППР · 7 состояний', short: '7 состояний · СПППР', size: 7,
+  text: 'Поток вероятностей СПППР: нейтраль и шесть движений кисти. Сгибание закрывает кисть, разгибание раскрывает; чем чётче жест, тем быстрее движение, а сила хвата набирается временем.',
+  source: 'словарь жестов кисти СПППР «Моторики», 28.10.2026',
   classOrder: ['rest', 'flexion', 'extension', 'pronation', 'supination', 'adduction', 'abduction'],
   gestures: [
     { id: 'rest',       wire: 'neutral',    motorica: 'Neutral',    name: 'Нейтраль',   command: 'rest',  grip: null,   pose: [0.25, 0.2, 0.25, 0.3, 0.35], wrist: 0,  roll: 0,  dev: 0,  axis: null,     introducedAt: null, cue: 'Расслабьте кисть и предплечье — базовое положение', use: 'Покой между движениями: протез держит то, что взял' },
@@ -163,21 +163,21 @@ const TZ = {
 };
 
 /**
- * 04.11 — the second dictionary of the СПППР. The organizers' Q&A (answer 22, docs/TASK.md): a СПППР is «2 gestures +
- * neutral» or «6 gestures + neutral», and answer 23 asks every mode to be fully playable. The task trains the antagonists
+ * 04.11 — the second dictionary of the СПППР. Motorica's answers of 04.11 (№ 22, docs/MOTORICA.md): a СПППР is «2 gestures +
+ * neutral» or «6 gestures + neutral», and № 23 asks every mode to be fully playable. The spec trains the antagonists
  * and forms the joystick as flexion − extension, so the pair by default is flexion and extension.
- * 6.3.3 — the experts of Motorica, 09.11 (answer 4г): «2 жеста + нейтраль» means ANY two gestures and neutral. The pair
+ * 6.3.3 — Motorica's specialists, 09.11, № 4г: «2 жеста + нейтраль» means ANY two gestures and neutral. The pair
  * is chosen in the settings (or by the host's address, ?pair=pronation,supination — core/gesture-set.js): the first
  * gesture closes the hand, the second opens it. They are the gesture objects of TZ — names, wire keys, axes, pictures —
  * with the command of their place in the pair, so nothing is said twice; the default pair is TZ's own objects unchanged.
  * Its packet's `dist` holds exactly neutral and the pair (core/spppr.js also takes the seven with the others at 0).
  */
 const PAIR_IDS = Object.freeze(TZ.gestures.filter(g => g.command !== COMMAND.REST).map(g => g.id));
-/** The gestures a pair may take: the six movements of the task's dictionary, in its order. */
+/** The gestures a pair may take: the six movements of the spec's dictionary, in its order. */
 export const PAIR_GESTURES = Object.freeze(PAIR_IDS.map(id => TZ.gestures.find(g => g.id === id)));
-/** The pair the task reads (the joystick's flexion − extension): flexion closes, extension opens. */
+/** The pair the spec reads (the joystick's flexion − extension): flexion closes, extension opens. */
 export const DEFAULT_PAIR = Object.freeze(['flexion', 'extension']);
-/** Two different movements of the task's dictionary, the closing one first. */
+/** Two different movements of the spec's dictionary, the closing one first. */
 export const isPair = ids => Array.isArray(ids) && ids.length === 2 && ids[0] !== ids[1] && ids.every(id => PAIR_IDS.includes(id));
 /** The pair of this page load: [closing, opening] ids. */
 export const GESTURE_PAIR = Object.freeze([...(selectedGesturePair(isPair) ?? DEFAULT_PAIR)]);
@@ -190,7 +190,7 @@ const TZ_PAIR = ['rest', ...GESTURE_PAIR];
 const TZ2 = {
   id: 'tz2', name: 'СПППР · 2 жеста', short: '3 состояния · СПППР', size: 3,
   text: `Поток СПППР «2 жеста + нейтраль»: ${PAIR_CLOSE.name.toLowerCase()} закрывает кисть, ${PAIR_OPEN.name.toLowerCase()} раскрывает; чем чётче жест, тем быстрее движение, а сила хвата набирается временем.`,
-  source: 'ответы организаторов 04.11.2026 (№ 22) и экспертов 09.11 (№ 4г): СПППР «2 любых жеста + нейтраль»',
+  source: 'ответы «Моторики» 04.11.2026 (№ 22) и 09.11 (№ 4г): СПППР «2 любых жеста + нейтраль»',
   classOrder: TZ_PAIR,
   pair: GESTURE_PAIR,
   gestures: [TZ.gestures[0], inPair(PAIR_CLOSE, COMMAND.CLOSE), inPair(PAIR_OPEN, COMMAND.OPEN)],
@@ -198,10 +198,10 @@ const TZ2 = {
 
 /** Every set, by id (no prototype: ids come from settings and addresses). The published set first. */
 export const GESTURE_SETS = Object.assign(Object.create(null), { tz: TZ, tz2: TZ2, synergy: SYNERGY, ubi4: UBI4, spr8: SPR8 });
-/** 6.0 — the wire contract of the СПППР stream is fixed by the task, whatever set the game speaks (core/spppr.js). */
+/** 6.0 — the wire contract of the СПППР stream is fixed by Motorica's spec, whatever set the game speaks (core/spppr.js). */
 export const SPPPR_SET = TZ;
 /**
- * 04.11 — the sets whose classes are a dictionary of the СПППР (Q&A, answer 22): the seven of the task and its pair. Their
+ * 04.11 — the sets whose classes are a dictionary of the СПППР (answers of 04.11, № 22): the seven of the spec and its pair. Their
  * gesture scheme reads the packet stream; the dictionaries of core/spppr.js are their class orders.
  */
 export const SPPPR_SETS = Object.freeze([TZ, TZ2]);
@@ -210,9 +210,9 @@ export const GESTURE_SET = Object.freeze((({ gestures, ...meta }) => meta)(GESTU
 /** The set of this page load is a dictionary of the СПППР: its gesture scheme reads the packet stream (fixed at import). */
 export const STREAM_SET = SPPPR_SETS.some(set => set.id === GESTURE_SET.id);
 /**
- * 07.11 — answer 3 of the organizers' experts: a probability of the СПППР says how much a contraction looks like its
+ * 07.11 — Motorica's specialists, № 3: a probability of the СПППР says how much a contraction looks like its
  * pattern, and it grows as the person and the model co-adapt; it is not the force of the contraction. The gesture scheme
- * of the task's sets reads that stream, so there the force of a grip and the altitude of a flight are gathered by how long
+ * of the spec's sets reads that stream, so there the force of a grip and the altitude of a flight are gathered by how long
  * a movement is held (rate control, as in the threshold scheme), the speed follows the clarity of the movement only up to
  * SPPPR.fullSpeedAt (core/spppr.js `clarityRate`), and force bands stay with the two channels, whose amplitudes are force
  * (Stream 1). The other sets keep the effort their source reports.
@@ -245,7 +245,7 @@ export const OPENING_GESTURE = GESTURES.find(g => g.command === COMMAND.OPEN);
  * 6.3.2 — THE GRIPS OF THE HAND. A myoelectric hand of two channels has grips of its own — power, pinch, lateral — and
  * takes the next one by a signal (Motorica: the opening signal again at the open hand; other hands: a co-contraction),
  * whatever dictionary a gesture recognizer speaks. Where the closing gestures of the set are grips (Синергия, UBI4) the
- * hand has those, as before. The sets of the task's СПППР name movements of the wrist: their one closing class, wrist
+ * hand has those, as before. The СПППР sets name movements of the wrist: their one closing class, wrist
  * flexion, closes the hand but is no grip — there the hand keeps the three grips of the «Синергия» set (names, poses).
  * Until 6.3.2 the hand took its grips, their names and the pose of «Сжатие» from the closing gestures alone, so in the
  * default set (since 6.0) it had one grip called «Сгибание», never switched it, and closed into the half-bent fingers of
@@ -271,7 +271,7 @@ export const GRIP_NAME = Object.fromEntries([...CLOSING_GESTURES.map(g => [g.gri
 export const GRIP_POSE = Object.freeze(Object.fromEntries([...CLOSING_GESTURES.map(g => [g.grip, g.pose]), ...HAND_GRIPS.map(g => [g.grip, g.pose])]));
 /**
  * The closing gesture of the set that selects a grip in the gesture scheme — or, in a set whose closing class is no grip
- * (the task's СПППР), that one class: there every object is taken by it.
+ * (a СПППР set), that one class: there every object is taken by it.
  */
 export const gripGesture = grip => CLOSING_GESTURES.find(g => g.grip === grip) ?? CLOSING_GESTURES[0];
 /**
@@ -315,7 +315,7 @@ export const SKILL_NAME = {
   separation: 'Разделение', switching: 'Переключение', retention: 'Без подсказки',
 };
 
-/** Channel schemes lead with isolation (Prahm 2017; the meetup asked for it first). The gesture scheme keeps the old order.
+/** Channel schemes lead with isolation (Prahm 2017; Motorica's presentation of 21.10 asked for it first). The gesture scheme keeps the old order.
  *  CSV columns stay in `SKILL_NAME` order so old spreadsheets still line up. */
 export function skillKeys(scheme) {
   const keys = Object.keys(SKILL_NAME);

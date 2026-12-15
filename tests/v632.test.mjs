@@ -1,7 +1,7 @@
-import './pin-tz.mjs'; // the set of the published task — the product's default: this file runs on it whatever the runner chose
-// 6.3.2 — audit of 09.11.2026, evening. Since 6.0 the product starts in the gesture set of the task,
+import './pin-tz.mjs'; // the spec's set — the product's default: this file runs on it whatever the runner chose
+// 6.3.2 — audit of 09.11.2026, evening. Since 6.0 the product starts in the gesture set of the spec,
 // while the suite of earlier releases stays pinned to the «Синергия» set (tests/pin-set.mjs). In the default set the hand
-// of the two channels took its grips, their names and the pose of «Сжатие» from the closing gestures — and the task's
+// of the two channels took its grips, their names and the pose of «Сжатие» from the closing gestures — and the spec's
 // set has one, wrist flexion: one grip called «Сгибание», no grip switch in «Мастерская», a hand that closed half-way
 // instead of into a fist, a tutorial that repeated «Сгибание» and never showed the wrist. Every test here failed on 6.3.1.
 import test from 'node:test';

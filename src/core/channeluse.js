@@ -1,5 +1,5 @@
-// The balance of the two channels (05.11). The organizers' Q&A of 04.11.2026, answer 5: «В Потоке 1 используются оба
-// канала; частоту их использования сбалансировать, без доминирования одного»; answer 30 names the imbalance of EMG
+// The balance of the two channels (05.11). Motorica's answers of 04.11.2026, № 5: «В Потоке 1 используются оба
+// канала; частоту их использования сбалансировать, без доминирования одного»; № 30 names the imbalance of EMG
 // channels among the faults of earlier games. Pure, no DOM.
 //
 // The frequency of use of a channel is how often its command starts. An entry into «Сжатие» uses A (the flexors, the

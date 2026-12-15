@@ -1,5 +1,5 @@
 """Imports the generated pictures of 5.32 — the bionic hands, the rooms of «Две руки» and «Мастерская», the basket
-(docs/ART.md; the prompts and the model in docs/GAME_VISUALS.md §7–8, submission/AI_REPORT.md).
+(docs/ART.md; the prompts and the model in docs/GAME_VISUALS.md §7–8, docs/AI_REPORT.md).
 
 Hands: one sheet with three hands in a row — rest, fist, open palm — on a flat magenta key. One sheet, not three
 pictures: the three poses come out of the generator as one design, one scale and one light.
@@ -119,7 +119,7 @@ def edges(img: Image.Image) -> tuple[float, float]:
 # Colour grade of the rooms: the generator renders them pale; the brand's light is vivid (the day a little more —
 # airy mint on white washes out on a phone in daylight).
 VIVID = {"day": 1.3, "night": 1.12}
-QUALITY = 92  # 5.32: full native size and a high WebP quality — the archive has room (docs/GAME_VISUALS.md §10)
+QUALITY = 92  # 5.32: full native size and a high WebP quality — the budget has room (docs/GAME_VISUALS.md §10)
 
 
 def rooms(manifest: dict, pictures: dict[str, str]):
@@ -275,7 +275,8 @@ def cover(manifest: dict, name: str, path: str, size=(900, 675)):
 # per stage (one design per stage); every picture is scaled so that the nest has one width and one bottom line on all
 # of them — the nest does not change as the bird grows, and turning the nest on does not move the bird's frame.
 NEST_W, NEST_FLOOR, PET_SIZE = 0.62, 0.95, 512
-# 26.10: the archive of the platform holds ≈ 6 MB more and a picture lands in it ≈ 4.3 times (docs/ART.md, «Бюджет»):
+# 26.10: the budget has ≈ 6 MB of room, and a picture lands in the repository and the release ≈ 4.3 times (docs/ART.md,
+# «Бюджет»):
 # the 21 birds in their nests at WebP 80 (≈ 20 KB each, the team's birds are 17–48 KB), the grips of the hanging hand at 85
 PET_QUALITY, GRIP_QUALITY = 80, 85
 

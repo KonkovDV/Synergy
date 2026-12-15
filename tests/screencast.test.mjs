@@ -10,7 +10,7 @@ const tool = readFileSync('tools/screencast.mjs', 'utf8');
 // The shape of docs/evidence.json (tools/evidence.mjs) — the plan is checked on its own, as the gesture drill copies code.
 const ev = { version: '9.9.9', tests: { total: 1234, failed: 0 }, apk: { kb: 4321 }, a11y: { light: 30, dark: 9, violations: 0 }, layout: { combinations: 999, findings: 0 } };
 
-// 6.3.3 — the organizers, 10.11: the video shows the training mode and a whole level played with the emulator in the frame:
+// 6.3.3 — the video shows the training mode and a whole level played with the emulator in the frame:
 // two minutes and a bit (75–100 s until 6.3.2).
 test('screencast: 110–160 s in scenes of 4 s and more, every scene played by the tool, every chapter named', () => {
   assert.ok(plannedSeconds() >= 110 && plannedSeconds() <= 160, `${plannedSeconds()} s`);
@@ -22,7 +22,7 @@ test('screencast: 110–160 s in scenes of 4 s and more, every scene played by t
   }
   assert.equal(new Set(SCENES.map(s => s.id)).size, SCENES.length, 'scene ids are unique');
   assert.deepEqual(acts.filter(a => !SCENES.some(s => s.id === a)), [], 'no action without a scene');
-  // the chapters follow the criteria of the task in one pass: a chapter does not come back later
+  // the chapters come in one pass: a chapter does not come back later
   const order = SCENES.map(s => s.chapter).filter((c, i, all) => all.indexOf(c) === i);
   for (let i = 1; i < SCENES.length; i++) if (SCENES[i].chapter !== SCENES[i - 1].chapter) assert.ok(order.indexOf(SCENES[i].chapter) > order.indexOf(SCENES[i - 1].chapter), SCENES[i].id);
 });

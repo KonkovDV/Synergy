@@ -43,10 +43,10 @@ test('art: the catalogue is the files — every entry exists with its size, byte
   assert.equal(ART_BYTES, manifest.total_bytes);
 });
 
-// 5.32: the budget follows the real limit — the platform takes a 30 MB archive, and a picture lands in it about 4.3 times
+// 5.32: the budget follows what a picture costs — it lands in the repository and the release about 4.3 times
 // (the tree, the history, the APK, the one-file HTML as base64). Measured 26.10: about 20 MB with 1.9 MB of pictures.
 // 29.10: the whole pictures that replace collages (tools/regen.py, docs/REGEN.md) have a budget of their own — their
-// first priority fits in 1.5 MB; the rest waits for room in the archive (docs/ART.md, «Бюджет»).
+// first priority fits in 1.5 MB; the rest waits for room in the budget (docs/ART.md, «Бюджет»).
 const REGEN = new Set(JSON.parse(readFileSync('tools/regen-jobs.json', 'utf8')).flatMap(j => j.names.filter(n => n !== '-')).flatMap(n => [n, `${n}-obj`]));
 test('art: size budget — the set ≤ 3.5 MB and the regenerated whole pictures ≤ 1.5 MB, a pet ≤ 64 KB, a generated hand, prop or scene ≤ 160 KB, an icon ≤ 32 KB', () => {
   const regen = Object.keys(ART).filter(n => REGEN.has(n)).reduce((sum, n) => sum + manifest.items[n].bytes, 0);
@@ -133,7 +133,7 @@ test('art: the canvas pictures — every Workshop object and the lock of the tut
   // Rooms decode to about 4 MB each and the home screen never paints one: they load with their game.
   assert.deepEqual([...roomPictures('grip')].sort(), ['bg-grip-day', 'bg-grip-night']);
   assert.deepEqual([...roomPictures('tutorial')].sort(), ['bg-duo-day', 'bg-duo-night']);
-  assert.deepEqual(roomPictures('flight'), [], 'no generated sky until the archive has room');
+  assert.deepEqual(roomPictures('flight'), [], 'no generated sky until the budget has room');
   const pictures = readFileSync('src/ui/pictures.js', 'utf8');
   assert.match(pictures, /names = CANVAS_PICTURES\.filter\(n => !n\.startsWith\('bg-'\)\)/);
   assert.match(readFileSync('src/ui/play.js', 'utf8'), /loadSprites\(roomPictures\(game\)\)/);
@@ -254,9 +254,9 @@ test('build: dist/ carries the pictures and precaches them; the one-file build i
   const inline = JSON.parse(one.match(/window\.SYNERGY_ART=(\{.*?\});<\/script>/s)[1]);
   assert.deepEqual(Object.keys(inline).sort(), Object.keys(ART).sort());
   assert.ok(Object.values(inline).every(u => u.startsWith('data:image/webp;base64,')));
-  // 04.11: the first queue of whole pictures (≤ 1.5 MB, tools/regen.py) adds ~2 MB of base64 here; 26.10 the archive was ~20 MB
-  // with 1.9 MB of pictures and a picture lands in it ~4.3 times, so +1.5 MB → ~26.5 MB, still under the 30 MB limit.
-  assert.ok(Buffer.byteLength(one) < 7 * 1024 * 1024, 'the one-file build stays under 7 MB (the archive limit is 30 MB)');
+  // 04.11: the first queue of whole pictures (≤ 1.5 MB, tools/regen.py) adds ~2 MB of base64 here; 26.10 the repository and the
+  // release were ~20 MB with 1.9 MB of pictures and a picture lands there ~4.3 times, so +1.5 MB → ~26.5 MB.
+  assert.ok(Buffer.byteLength(one) < 7 * 1024 * 1024, 'the one-file build stays under 7 MB');
 });
 
 // 5.16, found on Windows: a PowerShell round trip read a UTF-8 file as Windows-1251 and wrote it back — the title of

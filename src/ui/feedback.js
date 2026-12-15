@@ -1,4 +1,4 @@
-// «Отзыв о тестировании» (6.0; task of 28.10: «возможность собрать обратную связь от пользователей по итогам тестирования»).
+// «Отзыв о тестировании» (6.0; Motorica's spec of 28.10: «возможность собрать обратную связь от пользователей по итогам тестирования»).
 // SUS, the raw NASA-TLX (four subscales) and three questions of the game, a free text; kept on the device, exported by the
 // person as JSON or CSV (core/survey.js). Menus are for the sound hand: plain buttons, no swipes, no timers.
 import { h, toast } from './dom.js';

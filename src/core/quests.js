@@ -1,7 +1,7 @@
-// Missions of a session (6.0, task of 28.10.2026: «механика удержания — 1–3 локальные цели на игровую сессию из пула минимум
+// Missions of a session (6.0, Motorica's spec of 28.10.2026: «механика удержания — 1–3 локальные цели на игровую сессию из пула минимум
 // 10 типов локальных миссий»). Unlike the goal of the week (core/missions.js — one at a time, taken by choice), these come
 // by themselves with each session: 1 for a beginner, 2 later, 3 for a trained player; 1 on a light day. Each one is a
-// check of a finished exercise against its own record (run.details, run.skills, run.stream) — what the task asks to train:
+// check of a finished exercise against its own record (run.details, run.skills, run.stream) — what the spec asks to train:
 // isolation of the antagonists, fewer co-activations, force and hold control, reaction speed, the muscle–action link,
 // confidence of the recognizer. A mission never asks for more effort than an exercise already does, never expires within
 // its session, and gives a small reward (≤ 45 XP; the whole daily plan gives 60). Pure; no DOM.

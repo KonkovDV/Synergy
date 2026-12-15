@@ -26,10 +26,10 @@ export const DEFAULT_SETTINGS = {
   source: 'touch',          // touch | bridge | demo
   side: 'right',            // сторона протеза: зеркалит каналы и раскладку; при двух протезах — тот, что ведёт упражнение
   mirrorHint: false,        // 5.32: картинка жеста зеркальная — повторять здоровой рукой; по умолчанию выключено
-  controlHand: 'auto',      // 5.30: кнопки на экране под руку — auto (здоровая: напротив протеза) | left | right (митап 21.10)
-  prostheses: 'one',        // основной сценарий — один протез (письменные ответы митапа); «два» — если протезы на обеих руках
+  controlHand: 'auto',      // 5.30: кнопки на экране под руку — auto (здоровая: напротив протеза) | left | right («Моторика», 21.10)
+  prostheses: 'one',        // основной сценарий — один протез (письменные ответы «Моторики»); «два» — если протезы на обеих руках
   sensitivity: SIGNAL.onThreshold, // порог закрытия, канал A
-  sensitivityB: SIGNAL.onThreshold, // порог открытия, канал B: свой, как в приложении протеза (письменные ответы митапа)
+  sensitivityB: SIGNAL.onThreshold, // порог открытия, канал B: свой, как в приложении протеза (письменные ответы «Моторики»)
   coThreshold: SIGNAL.coThreshold,
   realism: 0.5,             // шум и перекрёстные помехи эмулятора
   streamRateHz: STREAM_RATES_HZ[0], // пакетов в секунду у экранного эмулятора СПППР: 10 — номинал потока (ответы 04.11 № 24 и 07.11 № 2), или 50
@@ -45,12 +45,12 @@ export const DEFAULT_SETTINGS = {
   reminder: '19:00',
   name: '',
   petName: '',              // имя Жар-птицы (пусто — «Искра»)
-  prosthesis: 'yes',        // yes | waiting — протез уже есть или его делают (5.14); 6.3.2: без ЭМГ не тренировка (ответ экспертов 09.11 № 11)
+  prosthesis: 'yes',        // yes | waiting — протез уже есть или его делают (5.14); 6.3.2: без ЭМГ не тренировка (ответ экспертов «Моторики» 09.11, № 11)
   lockHoldS: LOCK.holdDefaultS, // удержание A+B для блокировки, как в приложении протеза (5.14)
   gripSwitch: GRIP_SWITCH.defaultMode, // open — как в протезах «Моторики»: раскрыть до конца и снова B; co — коактивация (5.23)
-  bothOn: BOTH_ON.defaultMode, // 5.32: второй канал позже первого — идёт первая команда (first, по умолчанию с 6.3.2: ответ экспертов 09.11 № 2), кисть стоит (hold) или вторая (latest, спортивный)
+  bothOn: BOTH_ON.defaultMode, // 5.32: второй канал позже первого — идёт первая команда (first, по умолчанию с 6.3.2: ответ специалистов «Моторики» 09.11, № 2), кисть стоит (hold) или вторая (latest, спортивный)
   holdOpenS: GRIP_SWITCH.holdDefaultS, // удержание повторного раскрытия для смены хвата («peak length» в Motorica Start)
-  // 6.0 — параметры сигнала из ТЗ (Поток 1): время удержания, подавление ложных срабатываний, мёртвая зона порога,
+  // 6.0 — параметры сигнала из спецификации «Моторики» (Поток 1): время удержания, подавление ложных срабатываний, мёртвая зона порога,
   // сглаживание, ограничение скачков, мёртвая зона пропорционального выхода (config.js SIGNAL)
   holdMs: SIGNAL.holdMs,
   refractoryMs: SIGNAL.refractoryMs,
@@ -63,7 +63,7 @@ export const DEFAULT_SETTINGS = {
   fadedFeedback: true,      // затухающие подсказки: опытный игрок видит шкалу не в каждой попытке
   adaptRest: true,          // подстройка покоя под дрейф датчиков (только внешний источник)
   audience: 'adult',        // adult | child (короче план, ниже дневной лимит)
-  companion: 'firebird',    // firebird | numbers — как отмечать прогресс (6.3.3, ответ экспертов 09.11 № 10: взрослым — цифры)
+  companion: 'firebird',    // firebird | numbers — как отмечать прогресс (6.3.3, ответ экспертов «Моторики» 09.11, № 10: взрослым — цифры)
   parentPin: '',            // хэш PIN родителя (детский режим): ворота, а не защита данных
   pinLock: { fails: 0, until: 0 }, // тормоз перебора PIN
   // Accessibility (Game Accessibility Guidelines, WCAG 2.2 / ГОСТ Р 52872-2019)
@@ -214,7 +214,7 @@ function cleanDays(days) {
  * is untrusted: a field it invents is dropped, a string or a huge number is not kept.
  */
 const STREAM_FIELDS = { packets: 1e7, rejected: 1e7, stale: 1e7, gaps: 1e6, forgiven: 1e7, reboots: 1e4, rateHz: 1000, jitterMs: 10000, maxGapMs: 3.6e6, meanConfidence: 100, coactivation: 100 };
-/** 04.11 — the dictionary of the stream: the size of one of the СПППР's dictionaries (3 or 7, Q&A answer 22), no other. */
+/** 04.11 — the dictionary of the stream: the size of one of the СПППР's dictionaries (3 or 7, answers of 04.11, № 22), no other. */
 const STREAM_CLASSES = SPPPR_DICTIONARIES.map(d => d.length);
 export function cleanStream(s) {
   if (!isObject(s)) return null;

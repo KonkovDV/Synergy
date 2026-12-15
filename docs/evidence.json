@@ -1,24 +1,24 @@
 {
- "version": "6.3.4",
- "generated": "2026-11-10T17:52:24.901Z",
+ "version": "7.0.0",
+ "generated": "2026-12-15T20:18:17.935Z",
  "tests": {
-  "total": 624,
+  "total": 614,
   "failed": 0,
-  "at": "2026-11-10T17:48:31.844Z",
-  "platform": "linux 6.18.44-fc-v338",
-  "node": "v22.23.4"
+  "at": "2026-12-15T20:18:17.935Z",
+  "platform": "linux 6.18.44-fc-v1782",
+  "node": "v22.23.5"
  },
  "a11y": {
   "light": 39,
   "dark": 10,
   "violations": 0,
   "errors": 0,
-  "browser": "153.0.8010.12",
+  "browser": "158.0.8127.88",
   "axe": "4.14.0",
-  "source": "ffedb1fa3fc2054e",
-  "at": "2026-11-10T17:26:29.340Z",
-  "platform": "linux 6.18.44-fc-v338",
-  "node": "v22.23.4"
+  "source": "9adef8d1e6d58c02",
+  "at": "2026-12-15T19:54:09.294Z",
+  "platform": "linux 6.18.44-fc-v1782",
+  "node": "v22.23.5"
  },
  "layout": {
   "states": 83,
@@ -27,23 +27,23 @@
   "combinations": 1992,
   "findings": 0,
   "errors": 0,
-  "seconds": 1250,
-  "source": "ffedb1fa3fc2054e",
-  "at": "2026-11-10T17:43:46.051Z",
-  "platform": "linux 6.18.44-fc-v338",
-  "node": "v22.23.4"
+  "seconds": 1420,
+  "source": "9adef8d1e6d58c02",
+  "at": "2026-12-15T20:17:49.457Z",
+  "platform": "linux 6.18.44-fc-v1782",
+  "node": "v22.23.5"
  },
  "apk": {
-  "file": "release/Synergy-6.3.4.apk",
-  "bytes": 5231538,
+  "file": "release/Synergy-7.0.0.apk",
+  "bytes": 5231438,
   "kb": 5109,
-  "sha256": "417bcf9c5d35ded8e99386b060e62f5f6624ac5abd9472fb90d8f623a96a206d"
+  "sha256": "a16a134dd3e976450645bf88cacb07360a23e9c778c70444fb5f3d76129ba588"
  },
  "html": {
   "file": "release/synergy-standalone.html",
-  "bytes": 6876379,
+  "bytes": 6876370,
   "kb": 6715,
-  "sha256": "de524d96d1abf3930dd0a0629f16088a0e88bc861be4cf669400eaae6c7aac47"
+  "sha256": "05a6ea76f72daa585ce4622a0214e38e021505a881ca233df282dcacee39d9eb"
  },
  "art": {
   "pictures": 244,

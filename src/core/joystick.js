@@ -1,5 +1,5 @@
-// The joystick of the СПППР stream on the screen (6.0, «Созвездие»). The decoder gives the axes of the task
-// (core/spppr.js): x = flexion − extension, y = pronation − supination, z = abduction − adduction. One rule turns them
+// The joystick of the СПППР stream on the screen (6.0, «Созвездие»). The decoder gives the axes of Motorica's
+// signal spec (core/spppr.js): x = flexion − extension, y = pronation − supination, z = abduction − adduction. One rule turns them
 // into a direction on the screen, for every picture that shows the joystick (the dot under the signal bars, the spark of
 // «Созвездие») and for the autopilot that has to move it — so the three never disagree. Pure, no DOM.
 //   Horizontal: in the neutral pose of the forearm (thumb up) wrist flexion moves the hand towards the body's midline —
@@ -16,7 +16,7 @@ export function stickVector(axes, { mirror = false } = {}) {
 }
 
 /**
- * Which class of the task's set moves the spark towards a screen direction: 'left' | 'right' | 'up' | 'down'.
+ * Which class of the spec's set moves the spark towards a screen direction: 'left' | 'right' | 'up' | 'down'.
  * The inverse of stickVector (the autopilot and the hints use it).
  */
 export function stickGesture(direction, { mirror = false } = {}) {
@@ -27,12 +27,12 @@ export function stickGesture(direction, { mirror = false } = {}) {
   return 'rest';
 }
 
-/** The name of a class of the task's set («Сгибание» …) — the game speaks the words of the task whatever set is shown. */
+/** The name of a class of the spec's set («Сгибание» …) — the game speaks the words of the spec whatever set is shown. */
 export const taskGestureName = id => SPPPR_SET.gestures.find(g => g.id === id)?.name ?? id;
 
 /**
  * The axes a frame without the stream's joystick still means (the gesture emulator of the tests, a recognizer that sends a
- * label): the axis of its gesture in the task's set, scaled by the intensity. Null when the gesture has no axis.
+ * label): the axis of its gesture in the spec's set, scaled by the intensity. Null when the gesture has no axis.
  */
 export function axesOfGesture(gestureId, intensity) {
   const g = SPPPR_SET.gestures.find(x => x.id === gestureId);
@@ -42,13 +42,13 @@ export function axesOfGesture(gestureId, intensity) {
   return axes;
 }
 
-/** The joystick axis ('x', 'y', 'z') of a class of the task's set, or null (neutral, a class of another set). */
+/** The joystick axis ('x', 'y', 'z') of a class of the spec's set, or null (neutral, a class of another set). */
 export const axisOf = gestureId => SPPPR_SET.gestures.find(x => x.id === gestureId)?.axis?.[0] ?? null;
 
 /**
- * 07.11 — what a frame moves by: the axis of the decoder's command alone (answer 4 of the experts: the СПППР does not
+ * 07.11 — what a frame moves by: the axis of the decoder's command alone (Motorica's specialists, № 4: the СПППР does not
  * recognize compound gestures — the other pair's share is a leak or a mixed gesture and moves nothing), at the
- * probability difference of that pair (the task: «вектор джойстика формируется разностью flexion − extension»).
+ * probability difference of that pair (the spec: «вектор джойстика формируется разностью flexion − extension»).
  * `axes` — the decoder's, past its dead zone (−1…1); without them (a gesture label) the frame's intensity. Null when the
  * command has no axis or the frame points the other way.
  */

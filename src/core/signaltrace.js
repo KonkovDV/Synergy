@@ -1,5 +1,5 @@
 // Live trace of the two channels (5.32): the last seconds of A and B with their switch-on lines, like the sensor graph
-// of the prosthesis app. Motorica's expert at the meetup judged progress «по чистоте сигналов открытия и закрытия, без
+// of the prosthesis app. Motorica's expert at the presentation of 21.10 judged progress «по чистоте сигналов открытия и закрытия, без
 // помех от противоположной мышцы»: the trace shows the overlap and counts the same cleanliness as the results.
 import { SIGNAL_TRACE } from '../config.js';
 

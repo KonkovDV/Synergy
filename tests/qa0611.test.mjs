@@ -1,5 +1,5 @@
-import './pin-tz.mjs'; // the set of the task — imported FIRST (tests/pin-tz.mjs)
-// The organizers' answers that the code did not keep yet: four values of Stream 1 in one message,
+import './pin-tz.mjs'; // the spec's set — imported FIRST (tests/pin-tz.mjs)
+// Motorica's answers that the code did not keep yet: four values of Stream 1 in one message,
 // losses of the stream, the settings a host gets back — and the Red Team cases found next to them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -133,7 +133,7 @@ test('«Универсал» is the four training games themselves — «Две 
   assert.match(readFileSync(new URL('../src/app.js', import.meta.url), 'utf8'), /training: PLAN_CATALOG\.map\(g => g\.id\)/, 'the app passes the four');
 });
 
-test('«Созвездие» on the 10 Hz stream the organizers named: every level ≥ 2★, the novice lights level 1', async () => {
+test('«Созвездие» on the 10 Hz stream Motorica named: every level ≥ 2★, the novice lights level 1', async () => {
   const { playStream } = await import('./stream-helpers.mjs');
   const { StarsGame } = await import('../src/games/stars.js');
   for (let level = 1; level <= StarsGame.levels.length; level++) {
@@ -147,7 +147,7 @@ test('«Созвездие» on the 10 Hz stream the organizers named: every lev
 test('a host cannot start «Созвездие» where it cannot be played; the demo profile tells the host nothing', async () => {
   const { GAME_BY_ID, playableIn } = await import('../src/games/registry.js');
   const { parseLaunch } = await import('../src/services/host.js');
-  assert.equal(playableIn(GAME_BY_ID.stars, 'tz'), true, 'the task\'s set has both axes');
+  assert.equal(playableIn(GAME_BY_ID.stars, 'tz'), true, 'the spec\'s set has both axes');
   for (const set of ['tz2', 'synergy', 'ubi4', 'spr8']) assert.equal(playableIn(GAME_BY_ID.stars, set), false, `${set}: its spark would never move`);
   for (const id of ['grip', 'flight', 'rhythm', 'safe', 'check', 'duo']) assert.equal(playableIn(GAME_BY_ID[id], 'synergy'), true, id);
   assert.equal(playableIn(undefined), false);

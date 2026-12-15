@@ -11,8 +11,8 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "6.3.4"
-    CURRENT_PROJECT_VERSION: "54"
+    MARKETING_VERSION: "7.0.0"
+    CURRENT_PROJECT_VERSION: "55"
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     DEVELOPMENT_TEAM: ""
@@ -49,7 +49,7 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: ru.synergy.trainer
             CFBundleURLSchemes: [synergy]
-        # ws:// to the desktop bridge or the organizers' emulator on the local network (tools, bridge/ws_bridge.py).
+        # ws:// to the desktop bridge or Motorica's emulator on the local network (tools, bridge/ws_bridge.py).
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         NSLocalNetworkUsageDescription: Игра получает сигнал датчиков или эмулятора с компьютера в вашей сети.

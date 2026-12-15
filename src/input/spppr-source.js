@@ -1,7 +1,7 @@
 // SppprSource — the СПППР stream as a source of SignalFrames: a driver (spppr-driver.js — the emulator or the MCU) gives
 // JSON lines, the decoder (core/spppr.js) turns them into frames at any phone time. Same `sample(now)` as every source.
-// OnScreenEmulator — what the app gives the pads, the keyboard and the autopilot: in the gesture scheme of a set of the
-// task (its seven states, or its «2 gestures + neutral») the target goes to the СПППР stream (JSON text through the
+// OnScreenEmulator — what the app gives the pads, the keyboard and the autopilot: in the gesture scheme of a set of
+// Motorica's spec (its seven states, or its «2 gestures + neutral») the target goes to the СПППР stream (JSON text through the
 // decoder, as from the prosthesis); in the two-channel schemes to the EMG envelope emulator, as before.
 import { SppprDecoder } from '../core/spppr.js';
 import { GESTURE_CLASS_ORDER, STREAM_SET } from '../core/vocabulary.js';
@@ -34,12 +34,12 @@ export class SppprSource {
   get stats() { return this.decoder.stats; }
 }
 
-/** The task's sets speak the СПППР stream; another set keeps the frames of EmgEmulator (its own classes). */
+/** The spec's sets speak the СПППР stream; another set keeps the frames of EmgEmulator (its own classes). */
 export const streamsSpppr = () => STREAM_SET;
 
 export class OnScreenEmulator {
   /** The pads stand in for a СПППР of the dictionary the person chose: three classes for «2 жеста», else seven.
-   *  rateHz — packets a second of that СПППР: the nominal 10 by default (answer 2 of 07.11), or 50.
+   *  rateHz — packets a second of that СПППР: the nominal 10 by default (07.11, № 2), or 50.
    *  decimals (09.11) — a СПППР that rounds its probabilities and does not fix the sum (tests, `npm run test:tz`). */
   constructor({ realism = 0.5, seed = 7, driver = null, rateHz = undefined, decimals = null } = {}) {
     this.emg = new EmgEmulator({ realism, seed });
@@ -57,7 +57,7 @@ export class OnScreenEmulator {
     this.stream.decoder.resetStats();
   }
   setTarget(t) { this.emg.setTarget(t); this.stream.driver.setTarget?.({ ...this.emg.target }); }
-  /** The gesture scheme (a target with a gesture) of the task's set goes through the stream. */
+  /** The gesture scheme (a target with a gesture) of the spec's set goes through the stream. */
   usesStream() { return streamsSpppr() && this.emg.target.gesture != null; }
   sample(t) { return this.usesStream() ? this.stream.sample(t) : this.emg.sample(t); }
   /** What the stream panel shows: rate, jitter, gaps, refused packets, the last packet. */

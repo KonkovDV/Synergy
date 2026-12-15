@@ -110,7 +110,7 @@ export const PAIN_STOP_TEXT = 'Остановиться было правиль�
  * Performance-based signs of fatigue within today's runs: the latest score dropped well below the
  * first exercises after several active minutes. The mean EMG amplitude is avoided on purpose: at a
  * submaximal effort the surface-EMG amplitude *rises* with fatigue, so it is not a safe signal alone. The peak
- * amplitude of a game played again today is a separate sign (07.11, answer 12 of the experts: core/fatigue.js).
+ * amplitude of a game played again today is a separate sign (Motorica's specialists, 07.11, № 12: core/fatigue.js).
  */
 export function fatigueSigns(runsToday, history = []) {
   const runs = runsToday.filter(r => !r.demo && !r.details?.assessment);
@@ -136,7 +136,7 @@ export const capAdvice = softCapMin => `Сегодня уже больше ${sof
 
 /**
  * Safety after an exercise: signs of fatigue — the score — then the daily cap; null — the plan may go on. `titleOf`
- * names a game in the advice. 6.3.2 — the experts of Motorica, 09.11 (answer 7в): a fall of the signal's peak is not a
+ * names a game in the advice. 6.3.2 — Motorica's specialists, 09.11, № 7в: a fall of the signal's peak is not a
  * reason to offer rest («пользователь сам решит отдохнуть, когда почувствует, что у него перестаёт получаться»). The peaks
  * stay in the run records, the CSV and the report (core/fatigue.js); the advice no longer reads them.
  */

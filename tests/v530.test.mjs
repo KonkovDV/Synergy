@@ -1,5 +1,5 @@
 import './pin-set.mjs'; // 6.0: the suite of earlier releases speaks the «Синергия» set (tests/pin-set.mjs)
-// 5.30 — meetup of 21.10.2026 (docs/TASK.md, «Митап»): controls under the hand that taps them, two prostheses, response
+// 5.30 — Motorica's presentation of 21.10.2026 (docs/MOTORICA.md): controls under the hand that taps them, two prostheses, response
 // within the prosthesis's ≈150 ms. Each test fails on 5.29.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -41,7 +41,7 @@ test('5.30 hands: A, the grasp, under the thumb of the tapping hand — DOM orde
   assert.deepEqual(order('right'), ['B', 'AB', 'A']);
 });
 
-// The meetup: the prosthesis answers in ≈150 ms, and a fast answer makes it feel part of the body. The game must not add
+// Motorica, 21.10: the prosthesis answers in ≈150 ms, and a fast answer makes it feel part of the body. The game must not add
 // more than that on top of the source: measured from the first frame of a step to the command, at Motorica's ≤ 30 Hz.
 test('5.30 response: from the first frame of a contraction to the command — within 150 ms, two channels and gestures', async () => {
   const { SignalPipeline } = await import('../src/core/signal.js');
@@ -119,7 +119,7 @@ test('5.30 «Две руки»: cards ask each hand at once — one, then both, 
     ['close', 'rest', 1], ['rest', 'close', 1], ['open', 'rest', 2], ['rest', 'open', 2], ['close', 'close', 3], ['open', 'open', 3], ['close', 'open', 4], ['open', 'close', 4]]);
   assert.equal(DUO_PROMPTS[0].name, 'Левая сжимает, правая отдыхает');
   assert.equal(DUO_PROMPTS[4].name, 'Обе сжимают');
-  assert.ok(DuoGame.levels.length >= 3, 'the meetup: at least three levels');
+  assert.ok(DuoGame.levels.length >= 3, 'at least three levels');
   const hand = (command, relaxed = command === 'rest') => ({ valid: true, command, relaxed });
   assert.equal(DuoGame.handMatches('rest', hand('rest')), true);
   assert.equal(DuoGame.handMatches('rest', { valid: true, command: 'rest', relaxed: false }), false, 'two tense muscles are not rest');
@@ -179,9 +179,9 @@ public class Harness { public static void main(String[] a) {
     assert.equal(built.status, 0, built.stderr);
     const run = spawnSync('java', ['-cp', [join(dir, 'stubs'), join(dir, 'classes')].join(process.platform === 'win32' ? ';' : ':'), 'ru.synergy.trainer.Harness'], { encoding: 'utf8' });
     assert.deepEqual(run.stdout.trim().split(/\r?\n/), ['[?game=grip&level=2&gestures=ubi4&self=1]', '[?game=duo&self=1]', '[?level=2&gestures=ubi4&self=1]', '[?game=grip&self=1]', '[]', '[?game=check&gestures=synergy&self=1]', '[?game=grip&level=3&gestures=spr8&self=1]', '[?game=safe&level=1&gestures=tz2&self=1]',
-      // 6.1 (Q&A of 04.11, answer 16): the arm and the thresholds; a wrong side or a lone or out-of-range threshold is dropped
+      // 6.1 (answers of 04.11, № 16): the arm and the thresholds; a wrong side or a lone or out-of-range threshold is dropped
       '[?game=grip&level=2&side=left&closeThreshold=60&openThreshold=45&self=1]', '[?game=grip&self=1]', '[?side=right&self=1]', '[?closeThreshold=0&openThreshold=255&self=1]',
-      // 6.3.3 (answer 4г of 09.11): the pair of «2 жеста» — two different movements of the task's dictionary; the same
+      // 6.3.3 (09.11, № 4г): the pair of «2 жеста» — two different movements of the spec's dictionary; the same
       // movement twice, the neutral, a tail after the pair and grips of another set are dropped. This harness had six
       // arguments while launchQuery took seven: where there was no JDK the test was skipped and nobody saw it.
       '[?game=safe&level=1&gestures=tz2&pair=pronation,supination&self=1]', '[?game=grip&gestures=tz2&self=1]', '[?game=grip&gestures=tz2&self=1]', '[?game=grip&gestures=tz2&self=1]', '[?game=grip&gestures=tz2&self=1]']);
@@ -240,7 +240,7 @@ test('5.30 links: an exercise the app opens itself (APK or iPhone link, PWA shor
   assert.ok(manifest.shortcuts.length >= 3 && manifest.shortcuts.every(x => /[?&]self=1\b/.test(x.url) && info(new URLSearchParams(x.url.split('?')[1]).get('game'))), 'shortcuts of the installed app open known games as its own');
 });
 
-// Тренер качества сигнала: the meetup — people give up when the signal is bad (interference, a loose contact).
+// Тренер качества сигнала: Motorica, 21.10 — people give up when the signal is bad (interference, a loose contact).
 test('5.30 signal quality: noise at rest, spikes, a frozen value and saturation are told apart; a clean signal is quiet', async () => {
   const { SignalQualityMonitor, QUALITY_TIPS } = await import('../src/core/signalquality.js');
   const cal = { rest: [0, 0], max: [1, 1] };
@@ -277,7 +277,7 @@ test('5.30 signal quality: noise at rest, spikes, a frozen value and saturation 
   assert.equal(m.samples.length, 1);
 });
 
-test('5.30 session length: the plan fits the meetup\'s 5–10 min; under 5 min one more exercise is offered, never on a stop or a light day', async () => {
+test('5.30 session length: the plan fits Motorica\'s 5–10 min; under 5 min one more exercise is offered, never on a stop or a light day', async () => {
   const { sessionTopUp, buildDailyPlan, createProfile } = await import('../src/core/progress.js');
   const { PLAN_CATALOG } = await import('../src/games/registry.js');
   const { SESSION } = await import('../src/config.js');

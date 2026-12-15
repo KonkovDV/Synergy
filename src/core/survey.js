@@ -1,8 +1,8 @@
-// Feedback after testing (6.0; task of 28.10.2026: «возможность собрать обратную связь от пользователей по итогам
+// Feedback after testing (6.0; Motorica's spec of 28.10.2026: «возможность собрать обратную связь от пользователей по итогам
 // тестирования»). Three standard short instruments, kept on the device and exported by the person (JSON, CSV):
 //   SUS — System Usability Scale (Brooke 1996): 10 statements, 1–5, a score 0–100 (≥ 68 is above the usual average);
 //   NASA-TLX, raw, four subscales (Hart & Staveland 1988; raw TLX — Hart 2006): mental demand, physical demand, effort,
-//   frustration, 0–10 — the task asks the game to lower the cognitive load of control, this is how it is asked;
+//   frustration, 0–10 — the spec asks the game to lower the cognitive load of control, this is how it is asked;
 //   three questions of the game itself (1–5) and a free text. Not a clinical scale and not a diagnosis. Pure.
 
 /** SUS in Russian; odd items are positive, even items negative (the scoring depends on it). */
@@ -19,7 +19,7 @@ export const SUS_ITEMS = [
   'Мне пришлось многому научиться, прежде чем начать',
 ];
 
-/** Raw NASA-TLX, four subscales the task cares about; 0 — very low, 10 — very high. */
+/** Raw NASA-TLX, four subscales the spec cares about; 0 — very low, 10 — very high. */
 export const TLX_ITEMS = [
   { id: 'mental', text: 'Умственная нагрузка: сколько приходилось думать, какую мышцу напрячь' },
   { id: 'physical', text: 'Физическая нагрузка: насколько устали мышцы предплечья' },

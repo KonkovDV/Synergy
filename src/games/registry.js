@@ -14,12 +14,12 @@ const ALL = [SCHEME.THRESHOLD, SCHEME.PROPORTIONAL, SCHEME.GESTURE];
 const meta = Game => ({ Game, id: Game.id, title: Game.title, skills: Game.skills });
 // Gesture-scheme instructions (5.11): the lists spoke of A/B under six gesture pads. Names come from the vocabulary,
 // so the 28.10 set changes them too.
-// 6.3.2: a set of the task's СПППР has one gesture that closes the hand, so it is named, not given «as an example».
+// 6.3.2: a СПППР set has one gesture that closes the hand, so it is named, not given «as an example».
 const GRASP = () => (GRIPS_ARE_GESTURES ? `жест хвата (например, «${CLOSING_GESTURES[0].name}»)` : `«${CLOSING_GESTURES[0].name}»`), OPEN = () => `«${OPENING_GESTURE.name}»`;
 /** The same at the start of a sentence and for «кольца — …»: «Жест хвата» or «Сгибание». */
 const GRASP_WORD = () => (GRIPS_ARE_GESTURES ? 'жест хвата' : `«${CLOSING_GESTURES[0].name}»`);
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-/** 07.11 (answer 3): the gesture scheme of the task's sets reads probabilities — force and height come from holding a gesture. */
+/** 07.11 (answer 3): the gesture scheme of the spec's sets reads probabilities — force and height come from holding a gesture. */
 const RATE = () => rateControl(SCHEME.GESTURE);
 
 export const GAMES = [
@@ -50,13 +50,13 @@ export const GAMES = [
   },
   {
     ...meta(SafeGame), schemes: ALL,
-    tagline: 'Код движения: откройте сейф серией жестов',
+    tagline: 'Наберите код серией жестов и откройте сейф',
     teaches: 'Выбор нужного жеста или команды, чистые переходы через покой, повторяемость паттернов.',
     how: ['Покажите команду с карточки и держите, пока заполняется круг', 'Между цифрами кода — полный покой', 'Неверная команда отнимает очки — лучше точнее, чем быстрее'],
     howGesture: () => ['Покажите жест с карточки и держите, пока заполняется круг', 'Между цифрами кода — полный покой', 'Если удобно, чуть меняйте положение руки. Позу игра не проверяет и пользу для распознавания не обещает.', 'Неверный жест отнимает очки — лучше точнее, чем быстрее'],
   },
   {
-    // 5.30 — two prostheses (meetup 21.10). Not in the daily plan: it is offered on the home screen when the settings say
+    // 5.30 — two prostheses (Motorica, 21.10). Not in the daily plan: it is offered on the home screen when the settings say
     // «Протезы: два»; on the on-screen emulator it shows two pairs of pads (keys: left F/D, right J/K).
     ...meta(DuoGame), schemes: DUO_SCHEMES, twoProstheses: true,
     tagline: 'Два протеза: каждая рука — своё, потом обе вместе',
@@ -73,7 +73,7 @@ export const GAMES = [
 
 /**
  * «Созвездие» — games on the joystick of the СПППР stream
- * (core/joystick.js). They need both axes of the task's set (x = flexion − extension, y = pronation − supination), so they
+ * (core/joystick.js). They need both axes of the spec's set (x = flexion − extension, y = pronation − supination), so they
  * are offered only in its gesture scheme (`available`; «2 жеста» has the x axis only) and stay out of `GAMES`, whose every
  * game runs in every scheme and set (tests/games.test.mjs). They are in the catalogue (`GAME_BY_ID`) always: a backup or a
  * switch of the set must not drop their progress, and a host may start one by id. Not in the daily plan, like «Две руки».
@@ -92,7 +92,7 @@ export const JOYSTICK_GAMES = [
 const ALL_GAMES = [...GAMES, ...JOYSTICK_GAMES];
 
 /**
- * Whether a game can be played in a gesture set: a joystick game needs the axes of the task's set (in another set its
+ * Whether a game can be played in a gesture set: a joystick game needs the axes of the spec's set (in another set its
  * spark would never move), every other game runs in every set. A host's launch or start of an unplayable one is refused.
  */
 export const playableIn = (entry, setId = GESTURE_SET.id) => !!entry && (!entry.joystick || setId === SPPPR_SET.id);

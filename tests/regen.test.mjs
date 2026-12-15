@@ -1,4 +1,4 @@
-import './pin-set.mjs'; // the suite of earlier releases speaks the «Синергия» set; the task's set is read by name below
+import './pin-set.mjs'; // the suite of earlier releases speaks the «Синергия» set; the spec's set is read by name below
 // 29.10 — whole pictures instead of collages (docs/GAME_VISUALS.md §12, docs/REGEN.md): the jobs the team generates in
 // the generator's sheets name the pictures the code reads, the documents carry every prompt, and the code prefers a whole picture to two
 // laid together — a bird in its look, a hand holding a thing, the gesture of a card.
@@ -31,7 +31,7 @@ test('regen: every job has a prompt, a reference of catalogue pictures, a grid t
   assert.equal(new Set(all).size, all.length, 'no picture is generated twice');
 });
 
-test('regen: the gestures of the task\'s set and the coactivation, under the names the cards read', () => {
+test('regen: the gestures of the spec\'s set and the coactivation, under the names the cards read', () => {
   const tz = GESTURE_SETS.tz.gestures.map(g => `gesture-${g.id}`);
   assert.deepEqual(names('gestures').sort(), [...tz, 'gesture-coact'].sort());
   // a card shows the gesture it asks for, a two-channel command the same picture in every set

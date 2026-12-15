@@ -17,7 +17,7 @@ await page.evaluate(url => { const s = window.Synergy; s.useBridge(url); s.go('p
 await page.waitForTimeout(2500);
 const demo = await page.evaluate(() => window.Synergy.state().bridge);
 const statusText = await page.locator('.bridge-status').first().textContent();
-// 6.1 (Q&A of 04.11, answer 13): a source that does not read the pads gets none — with real EMG no multi-touch.
+// 6.1 (answers of 04.11, № 13): a source that does not read the pads gets none — with real EMG no multi-touch.
 const demoPads = await page.locator('.controls .pads').count();
 await page.getByRole('button', { name: 'Старт' }).click();
 await page.waitForTimeout(6000);
@@ -31,7 +31,7 @@ if (labWs) {
   // The intro dialog makes the pads inert (5.11): the exercise starts first, then the remote is pressed.
   await page.getByRole('button', { name: 'Старт' }).click();
   await page.waitForFunction(() => !/Старт через/.test(document.body.innerText), null, { timeout: 20000 });
-  // 6.0: the default set is the task's dictionary — the lab's LDA has the same classes (lab/lab7.py GESTURES)
+  // 6.0: the default set is the spec's dictionary — the lab's LDA has the same classes (lab/lab7.py GESTURES)
   const key = page.locator('.gkey', { hasText: 'Сгибание' });
   const box = await key.boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.4);

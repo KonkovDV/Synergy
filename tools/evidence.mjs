@@ -2,7 +2,7 @@
 // The e2e scripts leave their summaries in tools/.cache/evidence/; this
 // script adds the tests, the release files and the pictures, writes docs/evidence.json and the README table between
 // <!-- evidence:begin --> and <!-- evidence:end -->, and sets the APK size and the test count wherever NUMBER_DOCS quote
-// them (6.0, 04.11). The submission gate checks that they agree.
+// them (6.0, 04.11), so the documents agree with the build.
 // Usage: node tools/evidence.mjs [--no-tests]   (after tools/build-apk.sh, npm run e2e:a11y, npm run audit:layout)
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -19,7 +19,7 @@ const where = () => ({ at: new Date().toISOString(), platform: `${platform()} ${
 /**
  * What the browser checks run on (5.29): every file of src/ and styles/ and index.html, path and bytes, in one SHA-256.
  * 5.28.0 changed «Азбука» after the last e2e; the e2e then stopped on it, and the README still quoted the 5.27 run. A
- * run records this fingerprint, and the gate compares it with the code being submitted. Line endings are LF on every
+ * run records this fingerprint, so a run can be compared with the code it is quoted for. Line endings are LF on every
  * system (.gitattributes), so Windows and Linux agree.
  */
 export function sourceFingerprint(dir = root) {
@@ -50,7 +50,7 @@ const plural = (n, [one, few, many]) => (n % 10 === 1 && n % 100 !== 11 ? one : 
 const day = iso => (iso ? iso.slice(0, 10).split('-').reverse().join('.') : '—');
 const mb = bytes => (bytes / 1024 / 1024).toFixed(bytes < 10 * 1024 * 1024 ? 2 : 1).replace('.', ',');
 
-/** The README table «Главное · Цифра · Где проверить» from docs/evidence.json (the gate compares it). */
+/** The README table «Главное · Цифра · Где проверить» from docs/evidence.json (tests/v517.test.mjs checks it). */
 export function renderTable(e) {
   const t = e.tests, a = e.a11y, l = e.layout;
   const rows = [
@@ -102,7 +102,7 @@ export function readmeBlock(text) {
 }
 
 /**
- * The numbers of the evidence wherever the gate reads them in prose (tools/number-docs.mjs): the APK size, and the test
+ * The numbers of the evidence wherever the documents quote them in prose (tools/number-docs.mjs): the APK size, and the test
  * count once the suite has run. A number not measured (no APK built, no test run) is left as the documents have it.
  */
 export function withEvidenceNumbers(text, evidence) {
@@ -127,7 +127,7 @@ function publish(evidence) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  // Two passes: the suite contains the gate, which checks this file — it must already name this version and APK.
+  // Two passes: the suite reads these files — they must already name this version and APK when it runs.
   publish(collect({ runTests: false }));
   const evidence = process.argv.includes('--no-tests') ? collect({ runTests: false }) : collect({ runTests: true });
   publish(evidence);

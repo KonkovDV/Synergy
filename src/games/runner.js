@@ -5,7 +5,7 @@
 import { ChannelUse, sumUses } from '../core/channeluse.js';
 
 export function toEmulatorTarget(t) {
-  // One movement at a time (answer 4 of the experts, 07.11: the СПППР does not recognize compound gestures).
+  // One movement at a time (Motorica's specialists, 07.11, № 4: the СПППР does not recognize compound gestures).
   return t.gesture ? { gesture: t.gesture, effort: t.effort ?? 0.6, a: 0, b: 0 } : { a: t.a ?? 0, b: t.b ?? 0, gesture: null };
 }
 

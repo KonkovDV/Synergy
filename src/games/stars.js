@@ -1,9 +1,9 @@
-// «Созвездие» (6.0, 05.11.2026) — the joystick of the СПППР stream as a game. The task of 28.10: «Управление должно быть
+// «Созвездие» (6.0, 05.11.2026) — the joystick of the СПППР stream as a game. Motorica's signal spec of 28.10: «Управление должно быть
 // плавным и учитывать доли вероятностей (например, вектор джойстика формируется разностью flexion − extension)» and «при
 // отсутствии пакета > 200 мс игра должна гасить скорость (инерция), но не зависать». Before this game the axes were only a
 // dot under the signal bars; here they fly a spark. Its velocity is the probability difference of the pair of antagonists
 // the decoder's command belongs to (core/spppr.js), so a 70/30 mixture flies slower than a clear 95/5, and a silent link
-// lets the spark glide to a stop instead of freezing it. The experts' answers of 07.11: the СПППР does not recognize
+// lets the spark glide to a stop instead of freezing it. The answers of Motorica's specialists of 07.11: the СПППР does not recognize
 // compound gestures (answer 4) — the spark goes one movement at a time, along the axis of the command; the share of the
 // other pair is a mixed gesture, counted, never flown. A probability grows as the person and the model co-adapt (answer
 // 3): here that is a faster spark, never a target — a star is lit by stopping in it, at any speed, and the challenge point
@@ -13,7 +13,7 @@
 // metrics are those of the Fitts-type tests of myoelectric control (completion rate, time, path efficiency, overshoots —
 // Wurth & Hargrove 2014, J NeuroEng Rehabil 11:91). Velocity control: to stay in a star the person has to relax to
 // neutral, so every star also asks for a relaxation on time. The lit stars join into the constellation of the run.
-// A game metric, not a clinical test. Only the gesture scheme of the task's set (registry: JOYSTICK_GAMES).
+// A game metric, not a clinical test. Only the gesture scheme of the spec's set (registry: JOYSTICK_GAMES).
 import { Game, clamp01, pct } from './base.js';
 import { stickVector, stickGesture, taskGestureName, commandAxes, axisOf } from '../core/joystick.js';
 import { GESTURE_CLASS_ORDER } from '../core/vocabulary.js';
@@ -107,7 +107,7 @@ export class StarsGame extends Game {
   static title = 'Созвездие';
   static skills = ['precision', 'stability', 'timing'];
   static levels = LEVELS;
-  /** Moves on the joystick of the СПППР stream (registry.js: offered in the gesture scheme of the task's set). */
+  /** Moves on the joystick of the СПППР stream (registry.js: offered in the gesture scheme of the spec's set). */
   static joystick = true;
 
   constructor(opts) {
@@ -149,7 +149,7 @@ export class StarsGame extends Game {
     const star = this.star;
     if (!star) return;
     // The stream's joystick; a frame without it (a gesture label) means the axis of its gesture at its intensity.
-    // The task asks to forgive single noises and classification errors: the spark moves only while the decoder holds a
+    // The spec asks to forgive single noises and classification errors: the spark moves only while the decoder holds a
     // direction (two agreeing packets and a dwell, core/spppr.js). A wrong packet at rest used to nudge it — a resting
     // player lit a star by drift (05.11). Once a direction holds, the spark goes along the axis of that command at the
     // speed of the probabilities' difference of its pair (commandAxes: answer 4 of 07.11, one movement at a time).
@@ -281,7 +281,7 @@ export class StarsGame extends Game {
       meanReachMs: reach === null ? null : Math.round(reach * 1000),
       pathEfficiency: eff === null ? null : pct(eff),
       overshoots: lit.reduce((sum, s) => sum + s.overshoots, 0),
-      // The task's inertia, measured: how long the spark glided on a silent link; how much of the motion went with the
+      // The spec's inertia, measured: how long the spark glided on a silent link; how much of the motion went with the
       // other pair at work too — a mixed gesture the СПППР does not recognize (answer 4 of 07.11).
       inertiaMs: Math.round(this.inertiaS * 1000),
       mixed: this.movingS > 0.5 ? pct(this.mixedS / this.movingS) : null,
@@ -361,7 +361,7 @@ export class StarsGame extends Game {
 
   /**
    * «Вероятности → вектор» on the field: at each side the probability of the movement that pushes the spark there, as a
-   * bar under its name. The difference of two opposite bars is the speed along that axis (the task's example).
+   * bar under its name. The difference of two opposite bars is the speed along that axis (the spec's example).
    */
   drawCompass(ctx, { cx, cy, half, labelGap, w }, intent) {
     const probs = intent?.valid && Array.isArray(intent.probs) && this.liveFeedback(this.index) ? intent.probs : null;

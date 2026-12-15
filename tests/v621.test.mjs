@@ -1,6 +1,6 @@
-import './pin-tz.mjs'; // the set of the task — imported FIRST (tests/pin-tz.mjs)
+import './pin-tz.mjs'; // the spec's set — imported FIRST (tests/pin-tz.mjs)
 // 6.2.1 — the audit of 06.11, evening. Each test failed on 6.2.0:
-//   • answer 25 of the organizers («потерю больше 1–2 секунд считать критической и выходить»): a silent СПППР stream
+//   • Motorica's answers of 04.11, № 25 («потерю больше 1–2 секунд считать критической и выходить»): a silent СПППР stream
 //     was declared lost 1.8 s after its last packet and paused 2.8 s after it — the watchdog waited a second time on top
 //     of the decoder's own limit, and the pause counted one more second from there;
 //   • «Созвездие» started by a host or a link in a two-channel scheme (the default one is proportional) drew gesture pads
@@ -74,7 +74,7 @@ test('ответ № 25: a silent СПППР link is lost at SPPPR.linkLostMs af
   assert.ok(lostAfter > SIGNAL.frameTimeoutMs && lostAfter <= SIGNAL.frameTimeoutMs + FRAME_MS + 1, `two channels: ${Math.round(lostAfter)} ms`);
 });
 
-test('ответ № 25: the critical pause counts the silence of the source — once per loss, inside the organizers\' 1–2 s', () => {
+test('ответ № 25: the critical pause counts the silence of the source — once per loss, inside Motorica\'s 1–2 s', () => {
   assert.ok(SIGNAL.criticalLossMs >= 1000 && SIGNAL.criticalLossMs <= 2000, 'inside «1–2 s»');
   assert.ok(SIGNAL.criticalLossMs >= SPPPR.linkLostMs, 'the stream rides on inertia up to its own limit first');
   const w = new LossWatch();
@@ -161,7 +161,7 @@ test('«Созвездие» started by a host in a two-channel scheme runs in i
     const app = new App(el('main'));
     app.profile.onboarded = true;
     app.updateSettings({ scheme });
-    assert.equal(window.Synergy.start('stars', 1), true, 'the task\'s set has both axes: the host may start it');
+    assert.equal(window.Synergy.start('stars', 1), true, 'the spec\'s set has both axes: the host may start it');
     const session = app.screen.session();
     assert.equal(session.scheme, 'gesture', 'a game of the joystick is gestures whatever the settings say');
     assert.equal(session.runner.pipeline.scheme, 'gesture', `${scheme}: the pipeline follows the exercise, not the settings`);

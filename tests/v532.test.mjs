@@ -94,7 +94,7 @@ function hold(pipe, f, ms, t0 = 0) {
 }
 
 test('5.32 both on: the second channel later than the first — the hand stands («hold») or goes on with the first («first»)', () => {
-  // 6.3.2 — the experts of Motorica, 09.11 (answer 2): «если оба канала превышают порог, выполняется первая команда».
+  // 6.3.2 — Motorica's specialists, 09.11 (№ 2): «если оба канала превышают порог, выполняется первая команда».
   assert.equal(BOTH_ON.defaultMode, 'first', 'the default law is the prosthesis\'s');
   const run = bothOn => {
     const p = new SignalPipeline({ scheme: 'proportional', params: bothOn ? { bothOn } : {} });
@@ -126,7 +126,7 @@ test('5.32 both on: a co-contraction is still a co-contraction; one frame for bo
   assert.equal(lost.lead, null, 'a lost signal forgets the leader');
 });
 
-test('Q&A 04.11 both on: the sport mode — the later channel takes over; when it lets go, the first one leads again', () => {
+test('answers of 04.11, both on: the sport mode — the later channel takes over; when it lets go, the first one leads again', () => {
   const run = () => {
     const p = new SignalPipeline({ scheme: 'proportional', params: { bothOn: 'latest' } });
     return [
@@ -161,7 +161,7 @@ test('5.32 both on: the setting is saved, checked on import and said in words', 
   assert.equal(parseState(JSON.stringify({ version: 4, settings: { bothOn: 'race' } })).settings.bothOn, 'first', 'an unknown law from a backup is dropped');
   assert.match(bothOnText('first'), /продолжает первую команду/);
   assert.match(bothOnText('first'), /протезист/);
-  assert.match(bothOnText('first'), /«Моторики»/, '6.3.2: the law of the prosthesis (answer 2 of the experts, 09.11)');
+  assert.match(bothOnText('first'), /«Моторики»/, '6.3.2: the law of the prosthesis (Motorica\'s specialists, 09.11, № 2)');
   assert.match(bothOnText('hold'), /останавливается/);
 });
 
@@ -214,7 +214,7 @@ test('5.32 Mio: sensors on the shoulder or other muscles — the game reads two 
   assert.doesNotMatch(text, /согн(и|ите) кисть/, 'no imaginary hand: the sensor muscle is what moves');
 });
 
-// 26.10: the onboarding, the FAQ and the calendar reminder promised «10–15 минут», while the plan, the organiser and
+// 26.10: the onboarding, the FAQ and the calendar reminder promised «10–15 минут», while the plan, Motorica and
 // SESSION.activeMin say 5–10 minutes of active play. The promise is now read from the one constant.
 test('5.32 session length: every promise of the session length comes from SESSION.activeMin', async () => {
   const { SESSION } = await import('../src/config.js');

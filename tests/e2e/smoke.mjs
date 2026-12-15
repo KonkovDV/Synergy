@@ -66,7 +66,7 @@ await wait(300); await page.getByRole('button', { name: 'Старт' }).click();
 // and a run by hand on the keys of the set (2 — flexion) that moves the spark.
 await page.evaluate(() => window.Synergy.go('home')); await wait(400);
 const starsCard = page.getByRole('button', { name: 'Играть на джойстике' });
-if (!(await starsCard.count())) errors.push('home: no «Созвездие» card in the gesture scheme of the task set');
+if (!(await starsCard.count())) errors.push('home: no «Созвездие» card in the gesture scheme of the spec\'s set');
 else { await starsCard.click(); await wait(300); await shot('14-stars-levels'); }
 await page.evaluate(() => window.Synergy.go('play', { game: 'stars', level: 4, demo: true }));
 await wait(300); await page.getByRole('button', { name: 'Старт' }).click();
@@ -77,7 +77,7 @@ await page.evaluate(() => window.Synergy.go('play', { game: 'stars', level: 1 })
 await wait(300); await page.getByRole('button', { name: 'Старт' }).click(); await wait(4200);
 await page.keyboard.down('Digit3'); await wait(900); await shot('17-stars-hand'); await page.keyboard.up('Digit3'); await wait(300);
 
-// 06.11 — Q&A of 04.11, answer 25: «потерю больше 1–2 секунд надо считать критической и выходить». The host's frames
+// 06.11 — answers of 04.11, № 25: «потерю больше 1–2 секунд надо считать критической и выходить». The host's frames
 // stop in the middle of an exercise: after 1.5 s without a frame (6.2.1: SIGNAL.criticalLossMs) it pauses and says why.
 await page.evaluate(() => { window.Synergy.feed({ a: 0.02, b: 0.02 }); window.__feed = setInterval(() => window.Synergy.feed({ a: 0.02, b: 0.02 }), 40); });
 await page.evaluate(() => window.Synergy.go('play', { game: 'grip', level: 1 }));

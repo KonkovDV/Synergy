@@ -36,7 +36,7 @@ test('audit F3: the response the settings show is measured on the pipeline at th
   assert.ok(at30 !== null && at30 <= 34, `30 Hz: ${at30} ms`);
   assert.ok(responseMs({ holdMs: SIGNAL.holdMs + 100 }) > at60 + 90, 'the hold time adds up');
   assert.ok(responseMs({ smoothingMs: 150 }) > responseMs({ smoothingMs: 10 }), 'a longer smoothing answers later');
-  assert.ok(responseMs({ holdMs: 300 }) > 100, 'the longest hold is over the task\'s 100 ms');
+  assert.ok(responseMs({ holdMs: 300 }) > 100, 'the longest hold is over the 100 ms of Motorica\'s signal spec');
   assert.equal(responseMs({ onThreshold: 0.45 }, { level: 0.3 }), null, 'a contraction under the line is no command at all');
   const ok = latencyNote({});
   assert.equal(ok.over, false);
@@ -44,7 +44,7 @@ test('audit F3: the response the settings show is measured on the pipeline at th
   assert.match(ok.text, /100 мс/);
   const slow = latencyNote({ holdMs: 200 });
   assert.equal(slow.over, true);
-  assert.match(slow.text, /больше 100 мс/);
+  assert.match(slow.text, /больше допустимых 100 мс/);
   assert.match(slow.text, /удержани/);
   // The note follows the sliders: settings.js paints it again on every change, not once when the screen was built.
   const settings = read('src/ui/settings.js');

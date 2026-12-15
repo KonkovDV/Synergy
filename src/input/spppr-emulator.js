@@ -1,15 +1,15 @@
-// SppprEmulator — the СПППР of the task (28.10.2026) without a prosthesis: it writes the same JSON lines a recognizer on
-// the prosthesis's MCU would send, {"timestamp_ms": …, "dist": {…}}, and models what the task warns about:
+// SppprEmulator — the СПППР of Motorica's signal spec (28.10.2026) without a prosthesis: it writes the same JSON lines a recognizer on
+// the prosthesis's MCU would send, {"timestamp_ms": …, "dist": {…}}, and models what the spec warns about:
 //   • its own MCU timer, counted from the device's start and not tied to the phone's clock (and a rare restart);
 //   • packets every 10–100+ ms (jitter), delivered in bursts when the radio stalls, rarely out of order;
 //   • lost packets and dropouts longer than 200 ms;
 //   • classification errors: single wrong packets and the confusions of movements that share muscles (config.js);
 //   • the rise and fall of a contraction: the probability of a class grows over ~70 ms and fades over ~110 ms;
-//   • its dictionary (Q&A of 04.11, answer 22): the seven states, or «2 gestures + neutral». The structure of the stream
-//     does not change (07.11, answer 1 of the experts): a packet always holds the seven keys; a two-gesture device writes
+//   • its dictionary (Motorica's answers of 04.11, № 22): the seven states, or «2 gestures + neutral». The structure of the stream
+//     does not change (Motorica's specialists, 07.11, № 1): a packet always holds the seven keys; a two-gesture device writes
 //     exact zeros for the four classes it does not know, and a movement outside its dictionary is not recognized at all
 //     (neutral), not even by a wrong packet. A softmax over seven classes is never exactly zero (SOFTMAX_FLOOR);
-//   • one movement at a time: the СПППР does not recognize compound gestures (07.11, answer 4).
+//   • one movement at a time: the СПППР does not recognize compound gestures (07.11, № 4).
 // The target comes from the on-screen pads, the keyboard or a game's autopilot — the same {gesture, effort} or {a, b} as
 // EmgEmulator. Deterministic for a seed. The game reads it through EmulatorDriver (spppr-driver.js: the one line to
 // replace with the MCU's driver).
@@ -23,7 +23,7 @@ const N = IDS.length;
 const index = id => IDS.indexOf(id);
 const by = cmd => SPPPR_SET.gestures.find(g => g.command === cmd)?.id;
 // The classes the two channels {a, b} of a target produce: the flexors and the extensors. 6.3.3 — in «2 жеста + нейтраль»
-// the pair chosen for it (answer 4г of the experts, 09.11): a device of that pair knows no other movement.
+// the pair chosen for it (Motorica's specialists, 09.11, № 4г): a device of that pair knows no other movement.
 const own = g => (STREAM_SET && index(g?.id) > 0 ? index(g.id) : -1);
 const CLOSE = own(CLOSING_GESTURES[0]) > 0 ? own(CLOSING_GESTURES[0]) : index(by(COMMAND.CLOSE));
 const OPEN = own(OPENING_GESTURE) > 0 ? own(OPENING_GESTURE) : index(by(COMMAND.OPEN));
@@ -33,7 +33,7 @@ const OPEN = own(OPENING_GESTURE) > 0 ? own(OPENING_GESTURE) : index(by(COMMAND.
  */
 export const SOFTMAX_FLOOR = 0.002;
 
-/** 6.2 — the packet rates the emulator offers (config.js): 50 Hz by default, 10 Hz — the organizers' (answer 24). */
+/** 6.2 — the packet rates the emulator offers (config.js): 50 Hz by default, 10 Hz — Motorica's nominal rate (04.11, № 24). */
 export { STREAM_RATES_HZ };
 
 /**
@@ -47,15 +47,15 @@ export function streamProfile(realism = 0.5, rateHz = STREAM_RATES_HZ[0]) {
   return {
     periodMs,                      // the MCU sends at 50 Hz (or 10): this is the mean interval, not the median
     spread: 0.45 * r,              // log-normal jitter around that mean (exp(s²/2) is taken back in send)
-    // 50 Hz keeps the task's floor of 10 ms. At 10 Hz a 10 ms packet would be a 100 Hz burst, so the floor is half a period.
+    // 50 Hz keeps the spec's floor of 10 ms. At 10 Hz a 10 ms packet would be a 100 Hz burst, so the floor is half a period.
     minMs: periodMs <= 25 ? 10 : Math.round(periodMs / 2),
-    maxMs: Math.max(40, periodMs) + 100 * r, // still past 100 ms at 10 Hz (the task: 10–100+ ms of jitter)
+    maxMs: Math.max(40, periodMs) + 100 * r, // still past 100 ms at 10 Hz (the spec: 10–100+ ms of jitter)
     longEvery: r ? 4 / r : 0,      // seconds between rare long intervals (100–160 ms at 50 Hz, 1.4–2 periods at 10 Hz)
     latencyMs: 6, latencyJitterMs: 14 * r, // radio and OS: a base delay and an exponential tail
     stallEvery: r ? 12 / r : 0,    // seconds between radio stalls: packets wait and arrive together
     stallMs: [50, 160],
     loss: 0.03 * r,                // independent packet loss
-    dropoutEvery: r ? 25 / r : 0,  // seconds between dropouts longer than the task's 200 ms
+    dropoutEvery: r ? 25 / r : 0,  // seconds between dropouts longer than the spec's 200 ms
     dropoutMs: [220, 520],
     reorder: 0.004 * r,            // a packet overtaken by the next one
     glitchPerS: 0.8 * r,           // single wrong packets per second while a movement is held
@@ -65,7 +65,7 @@ export function streamProfile(realism = 0.5, rateHz = STREAM_RATES_HZ[0]) {
   };
 }
 
-/** Confusion weights of a class of the task's set (symmetric pairs of GESTURE_CONFUSION; other classes weigh `other`). */
+/** Confusion weights of a class of the spec's set (symmetric pairs of GESTURE_CONFUSION; other classes weigh `other`). */
 function confusionOf(i) {
   const id = IDS[i];
   const row = IDS.map((other, j) => (j === i || j === 0 ? 0 : GESTURE_CONFUSION.other));
@@ -84,11 +84,11 @@ export class SppprEmulator {
    * @param {number} [o.seed]
    * @param {number} [o.bootMs] the MCU timer at the first packet (it counts from the device's start)
    * @param {object} [o.profile] overrides of streamProfile
-   * @param {number} [o.classes] the device's dictionary: 7 (the task's states) or 3 («2 gestures + neutral»); its packets
-   *   hold the seven keys either way (answer 1 of 07.11)
+   * @param {number} [o.classes] the device's dictionary: 7 (the spec's states) or 3 («2 gestures + neutral»); its packets
+   *   hold the seven keys either way (07.11, № 1)
    * @param {number} [o.rateHz] packets a second: 50 or 10 (6.2, STREAM_RATES_HZ)
    * @param {number|null} [o.decimals] 09.11 — a device that rounds every probability to 1, 2 or 3 decimals and leaves
-   *   the sum as it falls (question 4 of the checkpoint of 09.11); null — rounded to 0.001 with the sum kept exact
+   *   the sum as it falls (question 4 to Motorica's specialists, 09.11); null — rounded to 0.001 with the sum kept exact
    */
   constructor({ realism = 0.5, seed = 11, bootMs = null, profile = {}, classes = SPPPR_WIRE.length, rateHz = STREAM_RATES_HZ[0], decimals = null } = {}) {
     this.rng = createRng(seed);
@@ -123,10 +123,10 @@ export class SppprEmulator {
   set rateHz(v) { this._rateHz = v; this.realism = this._realism; }
 
   /**
-   * What the person does: a gesture of the active set (or of the task's) with an effort, or two channels {a, b} — the
+   * What the person does: a gesture of the active set (or of the spec's) with an effort, or two channels {a, b} — the
    * flexors and the extensors, both at once when both are set (co-activation: the probabilities cancel on the x axis).
    * The effort maps to a probability above the decoder's dead zone, so the decoder gives the same effort back. One
-   * movement at a time: the СПППР does not recognize compound gestures (answer 4 of the experts, 07.11), so a target has
+   * movement at a time: the СПППР does not recognize compound gestures (Motorica's specialists, 07.11, № 4), so a target has
    * no blend of two movements (6.0–6.2.1 had one for the diagonals of «Созвездие»); its confusions remain.
    */
   setTarget(t) {
@@ -181,7 +181,7 @@ export class SppprEmulator {
     this.advanceTo(at);
     // the next interval: log-normal around the period, rarely a long one
     // exp(s·Z) has mean exp(s²/2), so the selected rate would be the median and the mean would run slow.
-    // Subtracting s²/2 makes the mean interval the period the button names; the clamp keeps the task's range.
+    // Subtracting s²/2 makes the mean interval the period the button names; the clamp keeps the spec's range.
     const s = P.spread;
     let next = Math.max(P.minMs, Math.min(P.maxMs, P.periodMs * Math.exp(s * rng.gauss() - s * s / 2)));
     if (P.longEvery && rng() < (dt / 1000) / P.longEvery) next = Math.max(next, P.periodMs <= 25 ? rng.range(100, 160) : rng.range(P.periodMs * 1.4, P.periodMs * 2));
@@ -222,7 +222,7 @@ export class SppprEmulator {
       used += this.level[i];
     }
     // single wrong packets: most of the mass jumps to a partner of the class held (or anywhere from neutral). 6.2: the
-    // partner is drawn from the whole row of the task's seven states, and one the device does not know becomes neutral —
+    // partner is drawn from the whole row of the spec's seven states, and one the device does not know becomes neutral —
     // a 3-class СПППР loses the movement there rather than swapping it for the antagonist (in 6.1 every wrong packet of
     // «2 жеста» while a movement was held went to the antagonist; with seven classes that is 3 % of them).
     const held = this.level.reduce((best, v, i) => (i && v > (this.level[best] ?? 0) ? i : best), 0);
@@ -261,7 +261,7 @@ export class SppprEmulator {
   }
 }
 
-/** A gesture of another set → the class of the task that does the same to the hand (close → flexion, open → extension;
+/** A gesture of another set → the class of the spec's set that does the same to the hand (close → flexion, open → extension;
  *  in «2 жеста + нейтраль» — the gestures of its pair). */
 function taskClassOf(gesture) {
   const cmd = GESTURE_BY_ID[gesture]?.command;

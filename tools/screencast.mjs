@@ -1,5 +1,4 @@
-// 6.2 — the screencast (task of 28.10: «обязательные файлы: исходный код, скринкаст, документация»; Q&A of 04.11,
-// answer 33: a demonstration of the current version with the questions of a checkpoint), recorded from this very build.
+// 6.2 — the screencast: a demonstration of the current version with comments, recorded from this very build.
 // Two passes:
 //   1. the real game in Chromium as a 430 × 932 phone (a size the layout linter checks), driven scene by scene
 //      (tools/screencast-plan.mjs); only the phone is recorded, 1 : 1 — a recorder of the whole 1920 × 1080 stage took the
@@ -9,12 +8,9 @@
 //   npm run screencast                     → tools/.cache/screencast/synergy-<version>-screencast.mp4 (+ .srt, -chapters.txt)
 //   node tools/screencast.mjs --out DIR    another folder; --no-build — dist/ as it is; --draft — record even when the
 //                                          evidence of this build is not clean (the captions quote it)
-//   npm run screencast -- --publish        also copies the video and its subtitles to submission/Synergy-<version>-screencast.*
-// 6.3.4 — the video of the build is kept in submission/ (the task, «Отправка решения»: the repository carries the source
-// code, the screencast and the documentation); the team uploads the same file to the platform. Needs Playwright's
-// Chromium and ffmpeg.
+// Needs Playwright's Chromium and ffmpeg.
 import { createRequire } from 'node:module';
-import { mkdirSync, readFileSync, writeFileSync, rmSync, statSync, copyFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, rmSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -91,7 +87,7 @@ const ACT = {
     await page.getByRole('button', { name: 'Пропустить обучение' }).click(); await wait(1200);
     await page.keyboard.press('Escape'); // the hint tour of the home screen
   },
-  // 6.3.3 — the training mode (the organizers, 10.11): the first steps pass with the keys of the emulator's pads.
+  // 6.3.3 — the training mode: the first steps pass with the keys of the emulator's pads.
   tutorial: async () => {
     await go('tutorial'); await wait(2600);        // «Покой» passes by itself
     await hold('KeyF', 2400); await wait(2600);   // «Сжатие · A», then «Снова покой»
@@ -114,8 +110,8 @@ const ACT = {
     await hold('Digit4', 1500);
   },
   rhythm: async () => { await go('play', { game: 'rhythm', level: 2, demo: true }); await wait(700); await start(); },
-  // 6.3.3 — a whole level with the emulator in the frame (the organizers, 10.11): the demo presses the pads of the emulator
-  // (ui/play.js), in the threshold scheme — the scheme of serial hands (answer 2 of the experts, 09.11).
+  // 6.3.3 — a whole level with the emulator in the frame: the demo presses the pads of the emulator (ui/play.js), in the
+  // threshold scheme — the scheme of serial hands (Motorica's specialists, 09.11, № 2).
   grip: async () => {
     await scheme(/Порог/); await go('play', { game: 'grip', level: 1, demo: true }); await wait(700); await start();
     await page.waitForSelector('.results', { timeout: 60000 });
@@ -235,10 +231,3 @@ writeFileSync(join(out, `${name}.json`), `${JSON.stringify({ version, recorded: 
 if (!flag('keep')) rmSync(work, { recursive: true, force: true });
 say(`${mp4} — ${Math.round(total)} с, ${Math.round(statSync(mp4).size / 1024 / 102.4) / 10} МБ; субтитры .srt и главы рядом`);
 if (errors.length) { console.error(`screencast: ошибки во время записи:\n  ${errors.join('\n  ')}`); process.exit(1); }
-if (flag('publish')) {
-  // One video in the repository — of this version (the gate refuses another one): the earlier files go.
-  const dir = join(ROOT, 'submission');
-  for (const f of readdirSync(dir).filter(f => /^Synergy-.*-screencast\.(mp4|srt)$/.test(f))) rmSync(join(dir, f));
-  for (const ext of ['mp4', 'srt']) copyFileSync(join(out, `${name}.${ext}`), join(dir, `Synergy-${version}-screencast.${ext}`));
-  say(`submission/Synergy-${version}-screencast.mp4 и .srt — для репозитория и загрузки на платформу`);
-}

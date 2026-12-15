@@ -1,7 +1,7 @@
 import './pin-set.mjs'; // the suite of earlier releases speaks the «Синергия» set (tests/pin-set.mjs)
-// Q&A of the organizers (04.11.2026): embedding is launch and data exchange by routing (answer 15); Motorica Start passes
+// Motorica's answers of 04.11.2026: embedding is launch and data exchange by routing (№ 15); Motorica Start passes
 // the game the side of the arm, the thresholds and the stream of the two EMG sensors, and the game may return the
-// sensitivity and the thresholds (answer 16). Until 6.1 a launch carried only the game, the level and the gesture set,
+// sensitivity and the thresholds (№ 16). Until 6.1 a launch carried only the game, the level and the gesture set,
 // and a result only the score. The keys are ours — the open code of Motorica Start passes none yet.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -48,10 +48,10 @@ test('ответ № 16: the result returns the thresholds of the exercise in th
   assert.deepEqual(Object.keys(resultMessage(run, '6.1.0', { channels: ch })).sort(), ['at', 'channels', 'durationS', 'game', 'level', 'protocol', 'retention', 'scheme', 'score', 'skills', 'stars', 'type', 'version']);
 });
 
-// 6.3.3 — the experts of Motorica, 09.11 (answer 4г): «2 жеста + нейтраль» is any two gestures. A host opens the game in
+// 6.3.3 — Motorica's specialists, 09.11 (№ 4г): «2 жеста + нейтраль» is any two gestures. A host opens the game in
 // its pair (?gestures=tz2&pair=pronation,supination); the Android and iPhone apps pass only known shapes on, so both
-// carry the pair with the keys of the task's dictionary, two different ones, and the page checks it again.
-test('6.3.3 answer 4г: the Android and iPhone apps pass the pair of «2 жеста» on, with the keys of the task\'s dictionary', async () => {
+// carry the pair with the keys of the spec's dictionary, two different ones, and the page checks it again.
+test('6.3.3 answer 4г: the Android and iPhone apps pass the pair of «2 жеста» on, with the keys of the spec\'s dictionary', async () => {
   const { readFileSync } = await import('node:fs');
   const { PAIR_GESTURES } = await import('../src/core/vocabulary.js');
   const keys = PAIR_GESTURES.map(g => g.wire).join('|');

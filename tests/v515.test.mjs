@@ -1,6 +1,6 @@
 import './pin-set.mjs'; // 6.0: the suite of earlier releases speaks the «Синергия» set (tests/pin-set.mjs)
-// 5.15: the embedding kit for every stack of the case (the team's sample gives each platform a guide, an example and an
-// honest «how verified»; its scene bridge adds the «ready» handshake).
+// 5.15: the embedding kit for every common stack of a host app (the team's sample gives each platform a guide, an
+// example and an honest «how verified»; its scene bridge adds the «ready» handshake).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -11,7 +11,7 @@ import { GAMES } from '../src/games/registry.js';
 const info = id => ({ grip: { levels: 8 }, check: { levels: 1 } }[id] ?? null);
 const run = { at: '2026-10-19T09:00:00.000Z', game: 'grip', level: 2, scheme: 'proportional', score: 84, stars: 2, durationS: 61, skills: { precision: 81 } };
 
-test('host: every native channel of the case stacks is heard without a glue script — exactly one gets each message', () => {
+test('host: every native channel of the host stacks is heard without a glue script — exactly one gets each message', () => {
   const stacks = {
     'SynergyHost.onMessage': got => ({ SynergyHost: { onMessage: got, onResult: () => assert.fail('onMessage wins over the 5.14 onResult') } }),
     'SynergyHost.postMessage': got => ({ SynergyHost: { postMessage: got } }), // Flutter JavaScriptChannel, Android interface
@@ -79,7 +79,7 @@ test('host: commands from the host are validated like the URL; embed=1 marks an 
   assert.ok(!isEmbedded(parseLaunch('', info), { SynergyNative: { speak() {} } }), 'the app\'s own APK shell is not a host');
 });
 
-test('embed kit: every case stack has a guide section and an example file, each says how it was verified', () => {
+test('embed kit: every host stack has a guide section and an example file, each says how it was verified', () => {
   const guide = readFileSync('docs/embed/README.md', 'utf8');
   const examples = {
     Web: 'docs/embed/web/host.html', Android: 'docs/embed/android/SynergyHostActivity.kt', iOS: 'docs/embed/ios/SynergyHostView.swift',
@@ -179,7 +179,7 @@ test('primer: numbers follow the config, grips follow the gesture set (the set o
   assert.match(grip.cards.find(c => c.id === 'names').back(), /большой и указательный/);
   assert.match(grip.cards.find(c => c.id === 'proportional').back(), /пропорциональной схеме/);
   assert.match(grip.cards.find(c => c.id === 'proportional').back(), /пороговой схеме скорость одна/);
-  assert.match(grip.cards.find(c => c.id === 'proportional').back(), /серийные протезы «Моторики»/, '6.3.2: answer 2 of the experts, 09.11');
+  assert.match(grip.cards.find(c => c.id === 'proportional').back(), /серийные протезы «Моторики»/, '6.3.2: Motorica\'s specialists, 09.11, № 2');
   assert.match(grip.check().find(q => q.id === 'fragile').why, /пороговой скорость одна/);
   assert.match(PRIMER.find(d => d.id === 'signal').cards.find(c => c.id === 'terms').back(), /не записываются/);
   const signal = PRIMER.find(d => d.id === 'signal');

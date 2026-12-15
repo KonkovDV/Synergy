@@ -1,15 +1,15 @@
-// СПППР stream of the organizers' task (28.10.2026) — the packet and its decoding. Pure, deterministic, no DOM.
+// СПППР stream of Motorica's signal spec (28.10.2026) — the packet and its decoding. Pure, deterministic, no DOM.
 //   packet:  {"timestamp_ms": <MCU timer, ms since the device started>, "dist": {"neutral": p, "flexion": p, …}}
 //   parseSppprPacket — the hard contract: a packet is taken whole or refused with a reason, never «fixed». Its `dist` is
-//              the seven states of the task — for a СПППР of «2 gestures + neutral» too, with its four unknown classes at
-//              zero (07.11, answer 1 of the experts: the structure of the stream does not change); a `dist` of exactly
-//              those three keys, the reading of answer 22 before 07.11, is taken as well.
+//              the seven states of the spec — for a СПППР of «2 gestures + neutral» too, with its four unknown classes at
+//              zero (Motorica's specialists, 07.11, № 1: the structure of the stream does not change); a `dist` of exactly
+//              those three keys, the reading of answer 22 (04.11) before 07.11, is taken as well.
 //   McuClock — the MCU timer is not the phone's clock. Every dt is a difference of timestamp_ms; the offset to the
 //              phone clock serves only to draw between packets (lower envelope of arrival − timestamp).
 //   SppprDecoder — softmax → joystick. Probabilities are smoothed on MCU time; the axes are differences of probabilities
 //              (x = flexion − extension, y = pronation − supination, z = abduction − adduction; vocabulary.js `axis`);
-//              the dominant axis becomes the command with hysteresis on the first packet that shows it (answer 5 of the
-//              experts, 09.11: a quick reaction matters more), and the next packet takes back a command it does not
+//              the dominant axis becomes the command with hysteresis on the first packet that shows it (Motorica's
+//              specialists, 09.11, № 5: a quick reaction matters more), and the next packet takes back a command it does not
 //              confirm (a rollback); a dwell on MCU time can be set instead (SPPPR.dwellMs, 50 ms until 6.3.2: one
 //              wrong packet was forgiven); between packets the axes go on along their slope (jitter 10–100+ ms without
 //              jerks); after 200 ms without a packet the speed fades (inertia), much later the link counts as lost.
@@ -18,15 +18,15 @@ import { plural } from './format.js';
 import { SPPPR_SET, SPPPR_SETS, STREAM_SET, GESTURE_BY_ID, GESTURE_CLASS_ORDER, CLOSING_GESTURES, OPENING_GESTURE, COMMAND } from './vocabulary.js';
 
 const BY_ORDER = SPPPR_SET.classOrder.map(id => SPPPR_SET.gestures.find(g => g.id === id));
-/** The keys of `dist`, in the task's class order (0 neutral … 6 abduction). */
+/** The keys of `dist`, in the spec's class order (0 neutral … 6 abduction). */
 export const SPPPR_WIRE = Object.freeze(BY_ORDER.map(g => g.wire));
 const wireOf = id => BY_ORDER.find(g => g.id === id).wire;
 /**
- * The dictionaries a СПППР may have (Q&A of 04.11, answer 22), smallest first: the keys a packet's `dist` holds, in the
- * task's class order — «2 gestures + neutral» (3 classes) and the seven states. From the sets of vocabulary.js.
+ * The dictionaries a СПППР may have (Motorica's answers of 04.11, № 22), smallest first: the keys a packet's `dist` holds,
+ * in the spec's class order — «2 gestures + neutral» (3 classes) and the seven states. From the sets of vocabulary.js.
  */
-// 6.3.3: the pair of «2 жеста» is chosen (answer 4г of the experts, 09.11) and its set lists the closing gesture first; the
-// keys of a dictionary stay in the task's class order whatever the pair.
+// 6.3.3: the pair of «2 жеста» is chosen (Motorica's specialists, 09.11, № 4г) and its set lists the closing gesture first;
+// the keys of a dictionary stay in the spec's class order whatever the pair.
 const inTaskOrder = keys => [...keys].sort((x, y) => SPPPR_WIRE.indexOf(x) - SPPPR_WIRE.indexOf(y));
 export const SPPPR_DICTIONARIES = Object.freeze(SPPPR_SETS.map(set => Object.freeze(inTaskOrder(set.classOrder.map(wireOf)))).sort((x, y) => x.length - y.length));
 /** The dictionary of `classes` keys (3 or 7); another number is the full one. */
@@ -34,13 +34,13 @@ export const sppprDictionary = classes => SPPPR_DICTIONARIES.find(d => d.length 
 /** Class indexes outside the smallest dictionary (the four wrist movements «2 жеста + нейтраль» does not know). */
 const OUTSIDE_SMALL = SPPPR_WIRE.map((key, i) => (SPPPR_DICTIONARIES[0].includes(key) ? -1 : i)).filter(i => i >= 0);
 /**
- * 07.11 — answer 1 of the experts: the structure of the stream does not change, so a СПППР of «2 жеста + нейтраль» sends
+ * 07.11 — Motorica's specialists, № 1: the structure of the stream does not change, so a СПППР of «2 жеста + нейтраль» sends
  * the seven keys too, its four unknown classes at exactly zero. A softmax over seven classes never gives an exact zero, so
  * a stream whose four are zero in every packet of an exercise — this many at least — is taken as the smaller dictionary.
  */
 export const DICTIONARY_MIN_PACKETS = 30;
 
-/** A dictionary in the organizers' words («2 жеста + нейтраль», «6 жестов + нейтраль»); null for a size of none. */
+/** A dictionary in Motorica's words («2 жеста + нейтраль», «6 жестов + нейтраль»); null for a size of none. */
 export function dictionaryName(classes) {
   if (!SPPPR_DICTIONARIES.some(d => d.length === classes)) return null;
   const moves = classes - 1;
@@ -63,8 +63,8 @@ export function dictionaryNote(streamClasses, setId, keys = streamClasses) {
 }
 /**
  * 6.3.4 — the words under «Частота пакетов» in the settings, from the decoder's own rule (SPPPR.dwellMs): since 6.3.2 the
- * command comes with the first packet of a movement and a disagreeing next packet takes it back (answer 5 of the experts,
- * 09.11). Until 6.3.4 the settings still said «жест подтверждает следующий пакет, через 100 мс» — the rule of 6.3.1, next
+ * command comes with the first packet of a movement and a disagreeing next packet takes it back (Motorica's
+ * specialists, 09.11, № 5). Until 6.3.4 the settings still said «жест подтверждает следующий пакет, через 100 мс» — the rule of 6.3.1, next
  * to a stream line that counted the rollbacks.
  */
 export function streamRateNote(params = SPPPR) {
@@ -109,7 +109,7 @@ export function sumToleranceOf(values, params = SPPPR) {
 }
 
 /**
- * The hard contract of the task. A string (one JSON object) or an already parsed object. Returns
+ * The hard contract of the spec. A string (one JSON object) or an already parsed object. Returns
  * { ok: true, ts, p, classes } — p: the seven probabilities in class order, normalized by their sum, 0 for a class the
  * packet's dictionary does not have; classes: the size of that dictionary (3 or 7) — or { ok: false, error, detail }.
  * The keys of `dist` must be exactly one dictionary (SPPPR_DICTIONARIES): a key of none is 'unknown'; otherwise the
@@ -149,7 +149,7 @@ export function parseSppprPacket(input, params = SPPPR) {
 
 /**
  * A packet of the contract, as the emulator and the documents write it: the keys of the dictionary of `classes` (3 or 7)
- * in the task's order, p — the seven probabilities in class order.
+ * in the spec's order, p — the seven probabilities in class order.
  */
 export function sppprPacket(ts, p, classes = SPPPR_WIRE.length) {
   const dist = {};
@@ -186,7 +186,7 @@ export class McuClock {
 }
 
 // classes — the dictionary of the stream (3 or 7), null before the first packet: the keys of the last packet, and for the
-// seven keys of the contract the classes that had a probability (07.11, answer 1 — see DICTIONARY_MIN_PACKETS).
+// seven keys of the contract the classes that had a probability (07.11, № 1 — see DICTIONARY_MIN_PACKETS).
 // keys — how many keys the last packet's `dist` had; outside — a class the smaller dictionary lacks had a probability.
 // decimals (09.11) — the step the last packet's values sat on (1 or 2 decimals), null for full precision.
 const blankStats = () => ({
@@ -200,14 +200,14 @@ const median = list => { if (!list.length) return null; const s = [...list].sort
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 
 /**
- * 07.11 (answer 3 of the experts) — the speed of a movement on the СПППР stream, 0…1, from its clarity: the decoder's
+ * 07.11 (Motorica's specialists, № 3) — the speed of a movement on the СПППР stream, 0…1, from its clarity: the decoder's
  * effort or the share of an axis past the dead zone. It follows the clarity up to `full` and stays at 1 above it, so a
  * probability that grows as the person and the model co-adapt does not make the game faster; it is never a force.
  */
 export const clarityRate = (clarity, full = SPPPR.fullSpeedAt) => (Number.isFinite(clarity) && full > 0 ? clamp(clarity / full, 0, 1) : 0);
 
 /**
- * The class a decoded state means in the gesture set the game speaks. In the task's set — itself; in another set the
+ * The class a decoded state means in the gesture set the game speaks. In the spec's set — itself; in another set the
  * flexors close with its first grip, the extensors open, a wrist movement is rest (the hand of that set does not turn).
  * 6.3.3 — a dictionary of the СПППР the game speaks (the seven states, or «2 жеста + нейтраль» with the pair chosen for
  * it) has its own closing and opening movement: a class outside it does nothing to the hand. Before, a flexion in a
@@ -318,8 +318,8 @@ export class SppprDecoder {
 
   /**
    * The dominant axis decides the direction: it becomes a command at `enter`, stays one down to `exit`, and a change
-   * needs the smoothed AND the newest raw packet to agree, held `dwellMs` on the MCU clock. 6.3.2 (answer 5 of the
-   * experts, 09.11): the dwell is 0 — the first such packet is the command. It is confirmed when a later raw packet agrees
+   * needs the smoothed AND the newest raw packet to agree, held `dwellMs` on the MCU clock. 6.3.2 (Motorica's
+   * specialists, 09.11, № 5): the dwell is 0 — the first such packet is the command. It is confirmed when a later raw packet agrees
    * with it; until then the next packet that disagrees decides alone (the smoothing and the hysteresis do not hold an
    * unconfirmed command), so a wrong packet is a command of its own packet and is taken back by the next one — a
    * rollback. With a dwell, a candidate that did not last is a forgiven noise. Both are single wrong packets of the
@@ -406,7 +406,7 @@ export class SppprDecoder {
       gesture, confidence: this.dir === NEUTRAL ? this.p[NEUTRAL] : this.p[this.dir], effort,
       axes: { x: dead(axes.x) * fade, y: dead(axes.y) * fade, z: dead(axes.z) * fade },
       probs: alignedProbs(this.p), stable: true, uncertain: sorted[0] - sorted[1] < P.uncertainMargin,
-      // 6.3.2 — the command is taken on its first packet (answer 5 of the experts, 09.11); it is confirmed once the next
+      // 6.3.2 — the command is taken on its first packet (Motorica's specialists, 09.11, № 5); it is confirmed once the next
       // packet agrees (or a dwell held it). What cannot be undone waits for that: a held object is let go and a note of
       // «Ритм» is judged by a confirmed command, dated by its first packet (core/hand.js, games/rhythm.js).
       confirmed: this.dirConfirmed,
@@ -444,8 +444,8 @@ function axesOf(p) {
 
 /**
  * Class indexes of the closing and the opening movement — the antagonists that are the two channels of the stream: the
- * flexors and the extensors (the x axis). 6.3.3 — in «2 жеста + нейтраль» the pair chosen for it (answer 4г of the
- * experts, 09.11): its closing gesture is channel A, its opening one channel B, and co-activation is both of them at once.
+ * flexors and the extensors (the x axis). 6.3.3 — in «2 жеста + нейтраль» the pair chosen for it (Motorica's
+ * specialists, 09.11, № 4г): its closing gesture is channel A, its opening one channel B, and co-activation is both of them at once.
  */
 const ANTAGONISTS = (() => {
   const own = STREAM_SET ? [CLOSING_GESTURES[0], OPENING_GESTURE].map(g => BY_ORDER.findIndex(c => c.id === g?.id)) : [-1, -1];
@@ -462,5 +462,5 @@ function alignedProbs(p) {
   return out.map(v => Math.round(1000 * v) / 1000);
 }
 
-/** True when a message is a packet of the task (not necessarily a valid one): the bridge routes it to the decoder. */
+/** True when a message is a СПППР packet (not necessarily a valid one): the bridge routes it to the decoder. */
 export const isSppprPacket = msg => isObj(msg) && 'timestamp_ms' in msg && 'dist' in msg;

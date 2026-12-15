@@ -4,16 +4,16 @@ import { HAND_GRIPS } from './core/vocabulary.js';
 
 export const APP = {
   name: 'Синергия',
-  version: '6.3.4',
+  version: '7.0.0',
   storageKey: 'synergy.v4',
   ageRating: '0+',          // information product category, 436-ФЗ ст. 12 (no content restricted for children)
 };
 
 export const SIGNAL = {
   frameTimeoutMs: 300,      // watchdog: no fresh valid frame for this long → «сигнал потерян»
-  // Q&A of 04.11, answer 25: «потерю больше 1–2 секунд надо считать критической и выходить». The running exercise pauses
+  // Motorica's answers of 04.11, № 25: «потерю больше 1–2 секунд надо считать критической и выходить». The running exercise pauses
   // («Сигнал потерян», ui/play.js) once the source has given no data this long — counted from its last frame, or from the
-  // last packet of the СПППР stream, so both streams pause inside the organizers' 1–2 s. It equals SPPPR.linkLostMs: the
+  // last packet of the СПППР stream, so both streams pause inside Motorica's 1–2 s. It equals SPPPR.linkLostMs: the
   // stream rides on inertia up to the moment its link is lost, then pauses at once. 6.2.0 counted one more second from
   // the declared loss, which for the stream came after a second wait of the watchdog: 2.8 s of silence.
   criticalLossMs: 1500,
@@ -32,7 +32,7 @@ export const SIGNAL = {
   gestureMinConfidence: 0.6,
   gestureStableMs: 90,      // a gesture must persist this long before it becomes a command
   thresholdIntensity: 0.6,  // fixed intensity of the threshold (two-button) scheme
-  // 6.0 — the configurable parameters the task names. Threshold mode: «порог активации» (onThreshold, per channel),
+  // 6.0 — the configurable parameters Motorica's signal spec (28.10) names. Threshold mode: «порог активации» (onThreshold, per channel),
   // «время удержания» (holdMs), «подавление ложных срабатываний» (refractoryMs), «dead-zone» (hysteresis: the band under
   // the threshold where a channel keeps its state). Proportional mode: «сглаживание» (smoothingMs), «ограничение резких
   // скачков» (slewPerS) and the dead zone of the output (deadZone). Defaults keep the response well inside 100 ms.
@@ -52,7 +52,7 @@ export const GESTURE_CONFUSION = {
     // 5.29, the UBI4 set: classes that share muscles or a thumb position. Our model for the emulator, not Motorica's data:
     // wrist and finger flexors lie in one forearm compartment, the extensors in the other.
     ['pinch', 'thumbflex', 0.30], ['fist', 'wristflex', 0.25], ['open', 'wristext', 0.25], ['indication', 'open', 0.15],
-    // 6.0, the set of the task (СПППР): muscles the movements share. A deviation is a flexor and an extensor of one side
+    // 6.0, the spec's set (СПППР): muscles the movements share. A deviation is a flexor and an extensor of one side
     // together (adduction: FCU + ECU; abduction: FCR + ECRL), pronator teres starts with the flexors, the supinator lies
     // in the extensor compartment. Our model for the emulator — not data of Motorica's recognizer.
     ['flexion', 'adduction', 0.30], ['extension', 'abduction', 0.30], ['flexion', 'abduction', 0.15], ['extension', 'adduction', 0.15],
@@ -61,12 +61,12 @@ export const GESTURE_CONFUSION = {
 };
 
 /**
- * 6.0 — the СПППР stream of the task (28.10.2026): {"timestamp_ms": MCU timer, "dist": {7 states}} (core/spppr.js).
+ * 6.0 — the СПППР stream of Motorica's signal spec (28.10.2026): {"timestamp_ms": MCU timer, "dist": {7 states}} (core/spppr.js).
  * All times are on the MCU clock (differences of timestamp_ms), except `linkLostMs`, which is the phone's view of a silent
  * link. Values are the game's choice, not Motorica firmware settings.
  */
 export const SPPPR = {
-  lossMs: 200,        // the task: no packet for longer → the speed fades (inertia), the game does not freeze
+  lossMs: 200,        // the spec: no packet for longer → the speed fades (inertia), the game does not freeze
   inertiaTauMs: 120,  // time constant of that fade
   linkLostMs: 1500,   // a silent link for this long (phone time) → «сигнал потерян», the exercise waits as for the channels
   smoothingMs: 45,    // EMA of the probabilities, α = 1 − e^(−dt/τ) with dt from timestamp_ms: the same at 10 or 100 ms a packet
@@ -74,7 +74,7 @@ export const SPPPR = {
   deadZone: 0.10,     // |axis| below this is no motion (the axes are differences of probabilities, −1…1)
   enter: 0.18,        // the dominant axis must reach this to become a command…
   exit: 0.10,         // …and stays one down to this (hysteresis)
-  // 6.3.2 — the experts of Motorica, 09.11 (answer 5): «для СПППР важнее обеспечить быструю реакцию на сигнал». A new
+  // 6.3.2 — Motorica's specialists, 09.11, № 5: «для СПППР важнее обеспечить быструю реакцию на сигнал». A new
   // direction becomes a command on the first packet that shows it (the smoothed and the raw packet agree), and the next
   // packet takes it back if it does not confirm it (a rollback, counted). Until 6.3.2 a direction had to hold 50 ms on the
   // MCU clock — at 10 Hz the second packet confirmed it, 100 ms later, and one wrong packet was forgiven.
@@ -84,7 +84,7 @@ export const SPPPR = {
                       // beat is judged ≈ 45–55 ms late on the emulator at any rate, as at 30–50 Hz before. Real СПППР — not measured
   rampMs: 120,        // speed ramps up after a new direction (Simon et al. 2011, a decision-based velocity ramp)…
   rampFloor: 0.4,     // …from this share
-  // 07.11, answer 3 of the experts: a probability is how much a contraction looks like the pattern, and co-adaptation of
+  // Motorica's specialists, 07.11, № 3: a probability is how much a contraction looks like the pattern, and co-adaptation of
   // the person and the model raises it. A movement goes at the speed of its clarity (the decoder's effort, 0…1 past the
   // dead zone) up to this value and at full speed above it: an unsure movement is slow, the start is smooth, and a clearer
   // pattern after co-adaptation does not speed the game up (core/spppr.js clarityRate, vocabulary.js rateControl).
@@ -93,11 +93,11 @@ export const SPPPR = {
   maxSlope: 8,        // axis units per second the extrapolation may use
   uncertainMargin: 0.15, // top-1 minus top-2 below this → «не уверен» on the screen
   sumTolerance: 0.02, // Σ dist outside 1 ± this → the packet is refused (hard contract)
-  // 09.11 (audit before the second checkpoint): a recognizer that rounds every probability to 1 or 2 decimals and leaves
+  // 09.11 (audit): a recognizer that rounds every probability to 1 or 2 decimals and leaves
   // the sum as it falls misses 1 by up to (keys) × half a step — at 2 decimals 7 × 0.005 = 0.035, past ±0.02: 2.3 % of
   // such packets were refused, at 1 decimal 66 %. When every value of a packet sits on a step of 0.1 or 0.01 the sum may
   // miss 1 by that bound (core/spppr.js sumToleranceOf); a packet of full precision keeps ±0.02, and a sum no rounding
-  // explains is still refused. The precision of the real stream is question 4 of the checkpoint of 09.11.
+  // explains is still refused. The precision of the real stream was question 4 to Motorica's specialists (09.11).
   roundedDecimals: 2,
   rebootBackMs: 1000, // timestamp_ms went back by more → the MCU restarted (its timer counts from power-on)
   clockWindow: 64,    // packets in the clock offset estimate (lower envelope of arrival − timestamp)
@@ -106,8 +106,8 @@ export const SPPPR = {
 
 /**
  * The packet rates of the on-screen СПППР emulator (the stream panel, `tools/spppr-emulator.mjs --rate`), the default
- * first. 10 Hz — the rate of the organizers' stream (Q&A of 04.11, № 24), named nominal by the experts on 07.11 (answer
- * 2), so the emulator sends it unless asked otherwise; every level holds there (`npm run test:tz`). 50 Hz — a faster
+ * first. 10 Hz — the rate of Motorica's stream (04.11, № 24), named nominal by Motorica's specialists on 07.11
+ * (№ 2), so the emulator sends it unless asked otherwise; every level holds there (`npm run test:tz`). 50 Hz — a faster
  * stream to feel the difference (the default of 6.2–6.2.1).
  */
 export const STREAM_RATES_HZ = Object.freeze([10, 50]);
@@ -118,7 +118,7 @@ export const HAND = {
   forceRiseRate: 1.4,       // max force growth / s (motor limit)
   thresholdForceRate: 0.35, // force growth / s in the threshold scheme: a 250 ms human reaction overshoots ≤ 0.09
   // The grips the two-channel hand switches, in order (core/vocabulary.js HAND_GRIPS): the order the levels were balanced
-  // on (fist, pinch, key); a set that lacks one goes on with its own grips. 6.3.2: a set of the task's СПППР has no grips
+  // on (fist, pinch, key); a set that lacks one goes on with its own grips. 6.3.2: a СПППР set has no grips
   // (its closing class is wrist flexion) — the hand keeps its own three; until then it had one, named «Сгибание».
   twoChannelGrips: HAND_GRIPS.map(g => g.grip),
 };
@@ -131,10 +131,10 @@ export const SESSION = {
   assessmentEveryDays: 7,   // the standardized skill check is suggested once a week
   releaseS: 4,              // seconds to open the hand after a carry («Мастерская»); opening is its own action
   restGiveUpS: 8,           // a contraction that never becomes rest skips the next digit or trial
-  // 5.30 — the meetup of 21.10.2026: «5–10 минут активной игры за раз». The plan is 3–6 min for a beginner (measured by
+  // 5.30 — Motorica's presentation of 21.10.2026: «5–10 минут активной игры за раз». The plan is 3–6 min for a beginner (measured by
   // the novice bot: 20–100 s an exercise); under the lower bound the results offer one more exercise, never press it.
   activeMin: [5, 10],
-  // 6.0 — an exercise of the daily plan is a block of rounds of one level (task of 28.10: 60–80 % of the time with critical
+  // 6.0 — an exercise of the daily plan is a block of rounds of one level (Motorica's spec of 28.10: 60–80 % of the time with critical
   // timings): short levels («Сейф» 6–12 s for a beginner, level 1 of the others 20–30 s) are played again after a short
   // count-in until blockS of active play, at most maxRounds rounds (a new code, new rings, new notes each time). The
   // no-hint probe too: more trials make its number steadier. Free play and the skill check stay one round.
@@ -205,7 +205,7 @@ export const GUIDANCE = { partialFrom: 60, sparseFrom: 80 }; // skill 0..100 →
 export const SPACING = { pointsPerDay: 3, maxDays: 7 };
 
 /**
- * Procedural music of «Ритм»: drums, bass and chords on the level's tempo (no audio files, п. 5.5).
+ * Procedural music of «Ритм»: drums, bass and chords on the level's tempo (no audio files).
  * Scheduled on the audio clock ahead of time and shifted by the output latency (Wilson, «A Tale of Two Clocks»;
  * AudioContext.outputLatency), so a beat is heard when the note reaches the line. Gains are under the effects.
  */
@@ -246,7 +246,7 @@ export const SETTINGS_RANGES = {
   gameSpeed: { min: 0.6, max: 1, step: 0.05 },
   weeklyGoal: { min: 2, max: 7, step: 1 },
   audioOffsetMs: { min: -100, max: 300, step: 10 }, // «Синхронизация звука»: Bluetooth adds 100–300 ms that outputLatency may not report
-  // 6.0 — the signal parameters of the task (SIGNAL): each has a slider in «Чувствительность → Параметры сигнала».
+  // 6.0 — the signal parameters of Motorica's spec (SIGNAL): each has a slider in «Чувствительность → Параметры сигнала».
   holdMs: { min: 0, max: 300, step: 5 },
   refractoryMs: { min: 0, max: 400, step: 10 },
   hysteresis: { min: 0.02, max: 0.15, step: 0.01 },
@@ -257,7 +257,7 @@ export const SETTINGS_RANGES = {
 export const TEXT_SCALES = [1, 1.15, 1.3];
 
 /**
- * Prosthesis lock (5.14 — the customer's Motorica Start: «блокировка протеза», both sensors above the threshold for a
+ * Prosthesis lock (5.14 — Motorica Start: «блокировка протеза», both sensors above the threshold for a
  * set time of 0.1–10 s; users ask for it against false triggers when the arm moves). «Первые шаги» teach locking and
  * unlocking with a co-contraction held this long; the time is the player's setting, to match their prosthesis.
  */
@@ -270,7 +270,7 @@ export const LOCK = { holdDefaultS: 1.6, minS: 0.1, maxS: 10, stepS: 0.1 };
  * Grip switching (5.23). Motorica's prosthesis takes the next gesture when the hand is fully open and the opening
  * signal is given again for longer than «peak length»; co-contraction there is the lock (the Motorica Start manual:
  * app/src/main/res/values/strings.xml of github.com/HakerFromRussia-XD/2_Android_bluetooth_master_stradivary). Other
- * hands switch by co-contraction. The default follows the customer's prosthesis; the manual gives no hold time, the
+ * hands switch by co-contraction. The default follows Motorica's prosthesis; the manual gives no hold time, the
  * app's settings screen does (5.29, below).
  */
 export const GRIP_SWITCH = { defaultMode: 'open', holdDefaultS: 1, minS: 0.1, maxS: 2, stepS: 0.05 };
@@ -282,13 +282,13 @@ export const GRIP_SWITCH = { defaultMode: 'open', holdDefaultS: 1, minS: 0.1, ma
  * 5.32 — what the hand does when the second channel switches on later than the first, outside the co-contraction window
  * (`coOnsetWindowMs`). 'hold' — the game's model until now: two commands at once, the hand stands. 'first' — the first
  * command goes on while its channel stays on; the later one is not executed. That is how Motorica's expert described
- * the prosthesis at the meetup («выполнит первую пришедшую команду») and Momo's FIRST_OVER policy (hcilab, MIT). Until
+ * the prosthesis at the presentation of 21.10 («выполнит первую пришедшую команду») and Momo's FIRST_OVER policy (hcilab, MIT). Until
  * 6.3.2 the default stayed 'hold': which law a given hand follows was the prosthetist's word.
- * Q&A of the organizers (04.11.2026) named the modes of the prosthesis: classic — the first signal keeps control until it
+ * Motorica's answers of 04.11.2026 named the modes of the prosthesis: classic — the first signal keeps control until it
  * drops under its threshold, the second does not take over ('first'); sport — the second may take over before the first
  * is done ('latest'). Both above the thresholds may also lock the hand when the lock is on (here: the co-contraction and
- * LOCK). They add that the game follows the task, so these are settings, not a new default.
- * 6.3.2 — the experts of Motorica, 09.11 (answer 2): «если оба канала превышают порог, выполняется первая команда». The
+ * LOCK). They add that the game follows the spec, so these are settings, not a new default.
+ * 6.3.2 — Motorica's specialists, 09.11, № 2: «если оба канала превышают порог, выполняется первая команда». The
  * default is 'first'; both at once (the co-contraction window) is still the lock (answer 1д: «да»). 'hold' — the strict
  * law of the game until 6.3.2 — and 'latest', the sport mode, stay settings.
  */
@@ -310,7 +310,7 @@ export const WELLBEING = {
   fatigueLight: 2,          // strong fatigue → light session
   scoreDropPoints: 20,      // in-session drop vs the first exercises → signs of fatigue
   fatigueMinMinutes: 6,
-  // 07.11 — answer 12 of the organizers' experts: in about 20 minutes of continuous play «максимальная амплитуда сигнала
+  // 07.11 — Motorica's specialists, № 12: in about 20 minutes of continuous play «максимальная амплитуда сигнала
   // снижалась». The peak of a live amplitude stream (Stream 1) in an exercise, as a share of the calibrated span: the
   // last two runs of a game and level peaking `peakDrop` under the first two of today is a sign of fatigue. The mean of a
   // submaximal contraction rises with fatigue, so the peak is the measure, not the mean (core/fatigue.js).
@@ -356,22 +356,22 @@ export const MISSIONS = {
 };
 
 /**
- * 6.0 — missions of a session (core/quests.js; task of 28.10: «1–3 локальные цели на игровую сессию из пула ≥ 10 типов»).
+ * 6.0 — missions of a session (core/quests.js; Motorica's spec of 28.10: «1–3 локальные цели на игровую сессию из пула ≥ 10 типов»).
  * A session ends after `sessionGapMin` without an exercise or at midnight. 1 mission until secondFromDay training days, 2
  * until thirdFromDay, then 3; the reward of three is 45 XP — under the bonus of the daily plan (60).
  */
 export const QUESTS = { sessionGapMin: 30, secondFromDay: 3, thirdFromDay: 10, xp: 15 };
 
 /**
- * 6.0 — the time of a session (core/timeshare.js; task: «60–80 % времени геймплея — с критически важными таймингами
+ * 6.0 — the time of a session (core/timeshare.js; Motorica's spec: «60–80 % времени геймплея — с критически важными таймингами
  * управления, 20–40 % — другие механики»). `timed` — an exercise running with live signal; `other` — menus, the nest,
  * results, the 3-2-1, the primer; `rest` between exercises is the muscles' pause, kept apart. An idle screen counts ≤ idleCapS.
  */
 export const TIME_SHARE = { target: [0.6, 0.8], idleCapS: 90 };
 
 /**
- * 05.11 — the balance of the two channels (Q&A of the organizers, 04.11.2026, answer 5: «частоту их использования
- * сбалансировать, без доминирования одного»; answer 30 names the imbalance among the faults of earlier games). A use is an
+ * 05.11 — the balance of the two channels (Motorica's answers of 04.11.2026, № 5: «частоту их использования
+ * сбалансировать, без доминирования одного»; № 30 names the imbalance among the faults of earlier games). A use is an
  * entry into «Сжатие» (A) or «Раскрытие» (B) — core/channeluse.js. One channel used `dominance` times as often as the
  * other dominates; below `minUses` uses of both there is no verdict (2 : 1 of three uses is noise, not a pattern).
  */

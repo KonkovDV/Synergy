@@ -12,13 +12,13 @@ struct LaunchRequest: Equatable {
     var level: String?
     var gestures: String?
     /**
-     * 6.3.3 — the pair of «2 жеста + нейтраль» (answer 4г of the experts, 09.11: any two gestures): two different keys of
-     * the task's dist, the closing one first. The same keys as MainActivity.PAIR_KEY; the page checks the pair again.
+     * 6.3.3 — the pair of «2 жеста + нейтраль» (Motorica's specialists, 09.11, № 4г: any two gestures): two different
+     * keys of the spec's dist, the closing one first. The same keys as MainActivity.PAIR_KEY; the page checks the pair again.
      */
     var pair: String?
     static let pairKey = "flexion|extension|pronation|supination|adduction|abduction"
     static let pairPattern = "^(" + pairKey + "),(" + pairKey + ")$"
-    /** 6.1 — what the prosthesis app knows (Q&A of 04.11, answer 16): the arm and the two thresholds, 0–255, both or none. */
+    /** 6.1 — what the prosthesis app knows (Motorica's answers of 04.11, № 16): the arm and the two thresholds, 0–255, both or none. */
     var side: String?
     var closeThreshold: String?
     var openThreshold: String?

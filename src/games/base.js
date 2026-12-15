@@ -30,7 +30,7 @@ const blankSide = () => ({ active: 0, leak: 0, crossings: 0, otherOn: false });
 export class SeparationMeter {
   constructor() {
     this.active = 0; this.leak = 0; this.crossings = 0; this.otherOn = false;
-    // Close and open stay apart (meetup: cleanliness of each, and the muscles are not the same muscle).
+    // Close and open stay apart (Motorica, 21.10: cleanliness of each, and the muscles are not the same muscle).
     this._close = blankSide();
     this._open = blankSide();
   }

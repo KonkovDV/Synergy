@@ -69,22 +69,22 @@ java -cp "$CACHE/dalvik-dx.jar" com.android.dx.command.Main --dex --min-sdk-vers
 (cd "$OUT" && add_to_zip unsigned.apk classes.dex)
 
 # Signing: SYNERGY_KEYSTORE / SYNERGY_KEYSTORE_PASS / SYNERGY_KEY_ALIAS = your release key (CI secrets).
-# Without them a throwaway debug key is generated in tools/.cache (never committed) — NOT for submission.
+# Without them a throwaway debug key is generated in tools/.cache (never committed) — NOT for a release.
 if [ -n "${SYNERGY_KEYSTORE:-}" ]; then
   KEY="$SYNERGY_KEYSTORE"; PASS="${SYNERGY_KEYSTORE_PASS:?set SYNERGY_KEYSTORE_PASS}"; ALIAS="${SYNERGY_KEY_ALIAS:?set SYNERGY_KEY_ALIAS}"
 else
   KEY="$CACHE/debug.keystore"; PASS=synergy-debug; ALIAS=debug
   [ -f "$KEY" ] || keytool -genkeypair -keystore "$KEY" -storepass "$PASS" -keypass "$PASS" -alias "$ALIAS" \
     -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Synergy Debug (local), O=Synergy, C=RU" >/dev/null 2>&1
-  echo "ВНИМАНИЕ: отладочная подпись (локальный ключ). Для сдачи задайте SYNERGY_KEYSTORE*."
+  echo "ВНИМАНИЕ: отладочная подпись (локальный ключ). Для выпуска задайте SYNERGY_KEYSTORE*."
 fi
 cp "$OUT/unsigned.apk" "$OUT/synergy.apk"
 jarsigner -keystore "$KEY" -storepass "$PASS" -sigalg SHA256withRSA -digestalg SHA-256 "$OUT/synergy.apk" "$ALIAS" >/dev/null
 jarsigner -verify "$OUT/synergy.apk" >/dev/null && echo "APK: $OUT/synergy.apk ($(du -k "$OUT/synergy.apk" | cut -f1) KB)"
 "$AAPT2" dump badging "$OUT/synergy.apk" 2>/dev/null | head -3 || true
 
-# Release files (5.17): built here and carried by the archive (tools/pack.sh), not by git history — two binaries
-# a release grew the archive by ≈ 4 MB, 5.16.0 reached 25 of the 30 MB the platform accepts.
+# Release files (5.17): built here. release/ keeps one version at a time (6.3.3): an older APK is removed, so two
+# binaries a release do not pile up in the repository.
 VERSION="$(cd "$ROOT" && node -p "require('./package.json').version")"
 mkdir -p "$ROOT/release" && rm -f "$ROOT"/release/Synergy-*.apk
 cp "$OUT/synergy.apk" "$ROOT/release/Synergy-$VERSION.apk" && cp "$ROOT/dist/synergy-standalone.html" "$ROOT/release/"

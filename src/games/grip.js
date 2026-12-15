@@ -1,6 +1,6 @@
 // «Мастерская» — the functional task: grasp → transport → release (task-specific transfer).
 // Force is dosed by how strongly (or, at a threshold, how long) you squeeze; the hand then holds on its own (relax!).
-// B opens the hand at once (answer 1г of the experts, 09.11): too strong a grip is let go and taken again. A wrong grip is
+// B opens the hand at once (Motorica's specialists, 09.11, № 1г): too strong a grip is let go and taken again. A wrong grip is
 // switched the way that hand is set (open again, or co-contraction) or by a gesture.
 import { Game, SeparationMeter, StabilityMeter, clamp01, pct, cleanPair } from './base.js';
 import { blindBlock } from '../core/guidance.js';
@@ -15,12 +15,12 @@ import { sprite, spriteMeta, drawSprite, spriteAspect } from '../render/sprites.
 /**
  * The first of these grips the two-channel hand has (5.29: the UBI4 set has no lateral «Ключ» — a card is taken by
  * «Щипок»), else its power grip. 6.3.2: the grips of the hand (HAND.twoChannelGrips), not the closing gestures of the
- * set — in the set of the task every object fell to its one closing class, and the Workshop never asked for a switch.
+ * set — in the spec's set every object fell to its one closing class, and the Workshop never asked for a switch.
  */
 const gripOf = (...ids) => ids.find(id => HAND.twoChannelGrips.includes(id)) ?? HAND.twoChannelGrips[0];
 /**
  * The grip an object is taken with in a scheme: the hand's own in the two-channel schemes; in the gesture scheme the
- * grip a gesture of the set selects — in a set of the task's СПППР that is its one closing class for every object.
+ * grip a gesture of the set selects — in a СПППР set that is its one closing class for every object.
  */
 export const objectGrip = (kind, scheme) => (scheme === SCHEME.GESTURE ? gripGesture(OBJECTS[kind].grip).grip : OBJECTS[kind].grip);
 /** The gesture scheme of a set whose one closing class is no grip: there is nothing to choose — no grip badge, no «хват». */
@@ -48,7 +48,7 @@ export const OBJECTS = {
 };
 
 /**
- * 5.31 — hot tea. At the meetup of 21.10.2026 Motorica's expert named a mug of boiling water as the everyday case where
+ * 5.31 — hot tea. At Motorica's presentation of 21.10.2026 its expert named a mug of boiling water as the everyday case where
  * contracting both muscles is dangerous: the prosthesis then does whatever command came first. While the tea is carried,
  * the passive channel rising to half its switch-on line, a co-contraction, or an opening gesture tilts the cup; spilling
  * for `spillS` (the tilt settles at `settlePerS`) is «Расплескали». The tea feels the leak before the hand would move.
@@ -80,7 +80,7 @@ export const RELEASE_S = SESSION.releaseS;
 export class GripGame extends Game {
   static id = 'grip';
   static title = 'Мастерская';
-  static skills = ['separation', 'precision', 'switching', 'stability']; // isolation first (5.32): the meetup's first ask
+  static skills = ['separation', 'precision', 'switching', 'stability']; // isolation first (5.32): Motorica's first ask (21.10)
   static levels = LEVELS;
   static summaryBlocks = true;
   /** 07.11 (answer 12): a level asks the same force every round — the same objects — so its peaks compare (core/fatigue.js). */
@@ -88,7 +88,7 @@ export class GripGame extends Game {
 
   constructor(opts) {
     super(opts);
-    // 07.11 (answer 3 of the experts): on the СПППР stream the force is gathered by holding the grip gesture (BionicHand),
+    // 07.11 (Motorica's specialists, № 3): on the СПППР stream the force is gathered by holding the grip gesture (BionicHand),
     // as in the threshold scheme — a probability is the clarity of the gesture, not its force.
     this.rate = rateControl(this.scheme);
     this.queue = [...this.level.items];

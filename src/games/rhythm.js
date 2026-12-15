@@ -29,10 +29,10 @@ export const BANDS = { 1: [0.18, 0.45], 2: [0.45, 0.7], 3: [0.7, 1.01] };
 const PERFECT_S = 0.1, GOOD_S = 0.22;
 // The note is drawn on the beat. Judging shifts the onset back by the delay this scheme adds, so a
 // contraction that starts on the beat is not marked early. Two channels: the next frame after holdMs 15,
-// 33 ms at 30 Hz. A gesture: the task set is already debounced (100 ms at 30 Hz); the other sets still
+// 33 ms at 30 Hz. A gesture: the СПППР set is already debounced (100 ms at 30 Hz); the other sets still
 // wait out their own 90 ms stability on top of the emulator, and 200 ms is the delay those levels were
-// balanced on. Using 200 ms for the task set marked an on-time contraction about 100 ms early.
-// 6.2: both dictionaries of the task (tz and «2 жеста», tz2) go through the decoder; 6.1 compared with 'tz' only, so
+// balanced on. Using 200 ms for the СПППР set marked an on-time contraction about 100 ms early.
+// 6.2: both dictionaries of the spec (tz and «2 жеста», tz2) go through the decoder; 6.1 compared with 'tz' only, so
 // tz2 waited 200 ms and its player was marked 100 ms early (the built-in player hid it by starting as late).
 const gestureDelayS = STREAM_SET ? 0.1 : 0.2;
 export const RHYTHM_LATENCY_S = { threshold: 0.033, proportional: 0.033, gesture: gestureDelayS };
@@ -52,7 +52,7 @@ export function streamEventLag(intent, now = intent?.t, params = SPPPR) {
 
 /**
  * How long a note waits for a dated onset before it counts as passed: the packet that confirms the command (6.3.2: the
- * hand moves on the first packet, answer 5 of the experts, 09.11, but a note is judged by a confirmed command; a dwell,
+ * hand moves on the first packet, Motorica's specialists, 09.11, № 5, but a note is judged by a confirmed command; a dwell,
  * if one is set, landed on this stream's packets), half a packet, one packet more for a wrong packet at the start of the
  * movement, and the rise — the delay an onset on time may be seen with. Never shorter than the scheme's fixed delay, so a
  * 50 Hz stream (the levels were balanced on it) waits as before. Null without a packet period.
@@ -90,7 +90,7 @@ export class RhythmGame extends Game {
     this.latency = RHYTHM_LATENCY_S[this.scheme] * this.speed; // real input delay, in slowed game time
     this.botShift = BOT_SHIFT_S[this.scheme] * this.speed;
     // Force bands need a force: the amplitudes of the two channels, or the effort a source of another set reports. A
-    // probability of the СПППР is the clarity of a gesture (answer 3 of the experts, 07.11) — no bands on its notes.
+    // probability of the СПППР is the clarity of a gesture (Motorica's specialists, 07.11, № 3) — no bands on its notes.
     this.graded = this.scheme !== SCHEME.THRESHOLD && !rateControl(this.scheme);
     this.bands = Object.fromEntries(Object.entries(BANDS).map(([k, b]) => [k, reachableBand(b, this.onThreshold)]));
     this.notes = this.buildChart();
@@ -149,7 +149,7 @@ export class RhythmGame extends Game {
     const lag = streamEventLag(intent);
     const at = lag === null ? now : this.time - lag * this.speed;
     while (this.nextBeat * this.beat <= this.time && this.nextBeat * this.beat < this.total) { this.emit('beat', { strong: this.nextBeat % 4 === 0 }); this.nextBeat++; }
-    // 6.3.2 — the lane lights on the first packet of a command (answer 5 of the experts, 09.11); a note is judged once
+    // 6.3.2 — the lane lights on the first packet of a command (Motorica's specialists, 09.11, № 5); a note is judged once
     // the next packet confirmed it, at the time of its first packet (`at`, dated by the MCU clock). One wrong packet of
     // the recognizer is neither a false start nor the end of a held note.
     this.live = this.laneState(intent);

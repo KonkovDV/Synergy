@@ -1,6 +1,6 @@
 import './pin-set.mjs'; // the channel schemes of earlier releases speak the «Синергия» set (tests/pin-set.mjs)
-// Q&A of the organizers (04.11.2026): «В Потоке 1 используются оба канала; частоту их использования сбалансировать, без
-// доминирования одного» (answer 5), and among the faults of earlier games — «дисбаланс каналов ЭМГ» (answer 30).
+// Motorica's answers of 04.11.2026: «В Потоке 1 используются оба канала; частоту их использования сбалансировать, без
+// доминирования одного» (№ 5), and among the faults of earlier games — «дисбаланс каналов ЭМГ» (№ 30).
 // The frequency of use of a channel is how often its command starts: an entry into «Сжатие» uses A, into «Раскрытие» — B
 // (after the hold time, the refractory period and the hysteresis of core/signal.js, so a flicker is not a use).
 import test from 'node:test';

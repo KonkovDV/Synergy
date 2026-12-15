@@ -1,11 +1,11 @@
-// Embedding into the customer's app (5.14, 5.15). The hackathon asks that the solution «be prepared for integration into
-// a third-party application» (Codenrock case page) — in practice the customer's Motorica Start or ATTILAN, written in any
-// of the stacks the case lists (Swift, Kotlin, Flutter, React Native, Unity, Unreal). A host opens «Синергия» in a
-// WebView or an iframe, may start a given exercise, and receives small JSON messages. Contract (docs/embed/README.md):
+// Embedding into a host app (5.14, 5.15): «Синергия» runs inside a third-party application — in practice an app of
+// Motorica (Motorica Start, ATTILAN), written in any of the common stacks (Swift, Kotlin, Flutter, React Native, Unity,
+// Unreal). A host opens «Синергия» in a WebView or an iframe, may start a given exercise, and receives small JSON
+// messages. Contract (docs/embed/README.md):
 // pure parsing and message building here, the app calls them.
 //   in:  ?game=<id>&level=<n> — open that exercise (after the safety onboarding); ?embed=1 — embedded without a game;
 //        6.1: ?side=left|right — the arm with the prosthesis; ?closeThreshold=<0…255>&openThreshold=<0…255> — its
-//        thresholds in the units of Motorica Start (Q&A of 04.11, answer 16: the host passes the arm, the thresholds and
+//        thresholds in the units of Motorica Start (Motorica's answers of 04.11, № 16: the host passes the arm, the thresholds and
 //        the stream; the keys are ours);
 //        window.Synergy.start(game, level); postMessage {type:'synergy-start'|'synergy-frame'|'synergy-ping'} (5.15)
 //   out: synergy:ready (once the first screen is up, and on a ping), synergy:result (each exercise), synergy:close
@@ -57,7 +57,7 @@ export function parseLaunch(search, gameInfo) {
   const out = { game: null, level: null, hostOrigin: null, embed: q.get('embed') === '1', self: q.get('self') === '1', side: null, thresholds: null };
   const gl = gameLevel(q.get('game'), q.get('level'), gameInfo);
   if (gl) Object.assign(out, gl);
-  // 6.1 — what the prosthesis app knows (Q&A of 04.11, answer 16): the arm, and the two thresholds — both or none.
+  // 6.1 — what the prosthesis app knows (04.11, № 16): the arm, and the two thresholds — both or none.
   const side = q.get('side');
   if (side === 'left' || side === 'right') out.side = side;
   const close = q.get('closeThreshold'), open = q.get('openThreshold');
@@ -98,7 +98,7 @@ export function readyMessage({ version, onboarded, games }) {
 }
 
 /**
- * 6.1 — what the game returns about the channels (Q&A of 04.11, answer 16: the game may return the sensitivity and the
+ * 6.1 — what the game returns about the channels (04.11, № 16: the game may return the sensitivity and the
  * thresholds). Where each channel switched on in this exercise, in the units a host sends (0…255, as Motorica Start's
  * snapshot and `getLatestThresholds()`): rest + share × (max − rest) of the game's calibration, × 255. `line` — whose
  * line it was: the game's sliders, or the prosthesis's thresholds the host passed. `sensitivity` — the game's sliders, a
@@ -115,7 +115,7 @@ export function channelsMessage({ shares, calibration, line, sensitivity }) {
 }
 
 /**
- * 06.11.2026 — the settings the game returns (Q&A of 04.11, answer 16: «при наличии настроек игра может возвращать
+ * 06.11.2026 — the settings the game returns (04.11, № 16: «при наличии настроек игра может возвращать
  * чувствительность сенсоров и пороги»). Sent when a threshold, the side or «Пороги как у протеза» changes (once the
  * slider rests) and before `synergy:close`. Until then they went with a result only: a threshold tuned in the settings
  * reached the host after the next exercise, or never. `sensitivity` — the game's sliders (a share of the calibrated

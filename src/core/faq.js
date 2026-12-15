@@ -1,8 +1,8 @@
 // «Спросить Мио» (5.14): ready answers to the questions people with a prosthesis actually ask — without typing and
 // without a network or a language model (the team's sample answers through an AI chat with suggested questions; here
 // the suggestions are the whole interface: typing with one hand or a prosthesis is hard, and an offline app must not
-// guess). Sources of the questions: reviews of the customer's Motorica Start app (false triggers when the arm moves, the
-// hold-to-lock, «порог» and «чувствительность»), the customer's articles («пока собираются документы — это даёт фору»),
+// guess). Sources of the questions: reviews of the Motorica Start app (false triggers when the arm moves, the
+// hold-to-lock, «порог» and «чувствительность»), Motorica's articles («пока собираются документы — это даёт фору»),
 // interviews with parents («дали распечатку, дома не поняли»). Health answers have one rule: stop and ask a specialist.
 // Numbers come from the config (a test checks them), so an answer never drifts from the rules.
 import { PET, SESSION, CHILD, SIGNAL } from '../config.js';
@@ -29,7 +29,7 @@ export const FAQ = [
         'У протеза их меняет протезист — в приложении протеза или, у части кистей «Моторики», с экрана на самой кисти.',
         // 5.29 — Motorica Start gives a game the prosthesis's thresholds (getLatestThresholds, public branch of 20.10.2026).
         'Если игра открыта из приложения протеза и оно передаёт пороги, «Синергия» включает каждый канал на том же уровне сигнала, что и кисть: Настройки → «Пороги как у протеза». Пороги она только читает и ничего не меняет в протезе.'] },
-      // 07.11 — answer 12 of the experts: fatigue depends on the sensitivity and the effort it asks; choosing a fitting
+      // 07.11 — Motorica's specialists, № 12: fatigue depends on the sensitivity and the effort it asks; choosing a fitting
       // sensitivity is one of the skills to learn first.
       { id: 'sensitivity', q: 'Как подобрать чувствительность?', a: () => [
         'Это один из первых навыков. Канал должен включаться спокойным усилием, а не напряжением изо всех сил: при низкой чувствительности напрягаться приходится сильнее, и мышцы устают быстрее.',
@@ -42,7 +42,7 @@ export const FAQ = [
         'Два датчика — закрытия (A) и открытия (B) — дают четыре состояния: покой, только A, только B и оба разом. Протез отвечает на каждое своим действием: стоит, сжимается, раскрывается или делает особую команду.',
         'Главное умение — изоляция: когда работает один канал, второй отдыхает. Чистота закрытия и открытия пишется отдельно: мышцы при разной травме разные, и мешать может любая из них. Если включаются оба, протез может выполнить не ту команду, которую вы хотели. С горячей кружкой это опасно — поэтому в «Мастерской» есть горячий чай.',
         'Что делает каждое состояние у вас — Настройки → «Управление».'] },
-      // 5.32 — written answer 27 of the organizer: the sensors sit where the signal is best, by the level of injury.
+      // 5.32 — Motorica's written answers (23.10), № 27: the sensors sit where the signal is best, by the level of injury.
       { id: 'muscles', q: 'Мои датчики на плече или на других мышцах — игра подойдёт?', a: () => [
         'Да. Игра читает два канала: A закрывает кисть, B открывает. На каких мышцах стоят датчики — на предплечье, плече или других, — решает протезист по уровню ампутации и по тому, где сигнал лучше.',
         'Калибровка подстраивает каждый канал под ваши мышцы: Настройки → Калибровка. Если сжатие на экране раскрывает кисть, включите «Поменять каналы A и B».',

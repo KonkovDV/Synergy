@@ -1,6 +1,6 @@
-import './pin-tz.mjs'; // the set of the published task — the product's default: this file runs on it whatever the runner chose
-// 6.3.3 — the experts of Motorica, 09.11 (answer 4г): «2 жеста + нейтраль» means ANY two gestures and neutral. Until 6.3.3
-// the set «СПППР · 2 жеста» knew only flexion and extension (docs/TASK.md, the experts' answers of 09.11).
+import './pin-tz.mjs'; // the spec's set — the product's default: this file runs on it whatever the runner chose
+// 6.3.3 — Motorica's specialists, 09.11 (№ 4г): «2 жеста + нейтраль» means ANY two gestures and neutral. Until 6.3.3
+// the set «СПППР · 2 жеста» knew only flexion and extension (docs/MOTORICA.md, the answers of 09.11).
 // Now the pair is chosen — settings, the host's address (?pair=), SYNERGY_GESTURE_PAIR, `--pair` of the emulator — and
 // the dictionary of the stream, the decoder, the two channels of the stream and the emulator follow it.
 import test from 'node:test';
@@ -18,9 +18,9 @@ const run = (env, args = []) => {
 };
 const store = init => { const m = new Map(Object.entries(init)); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), map: m }; };
 
-test('6.3.3 answer 4г: a pair is two different movements of the task\'s dictionary, the closing one first', () => {
+test('6.3.3 answer 4г: a pair is two different movements of the spec\'s dictionary, the closing one first', () => {
   assert.deepEqual(PAIR_GESTURES.map(g => g.id), ['flexion', 'extension', 'pronation', 'supination', 'adduction', 'abduction']);
-  assert.deepEqual([...DEFAULT_PAIR], ['flexion', 'extension'], 'the task forms the joystick as flexion − extension');
+  assert.deepEqual([...DEFAULT_PAIR], ['flexion', 'extension'], 'the spec forms the joystick as flexion − extension');
   assert.ok(isPair(['pronation', 'supination']) && isPair(['supination', 'flexion']));
   for (const bad of [['flexion', 'flexion'], ['rest', 'flexion'], ['fist', 'open'], ['flexion'], ['flexion', 'extension', 'pronation'], 'flexion,extension', null]) {
     assert.equal(isPair(bad), false, JSON.stringify(bad));
@@ -46,7 +46,7 @@ test('6.3.3 answer 4г: the pair is read from the address, then the settings, th
   assert.equal(saveGesturePair('adduction,abduction', isPair, { localStorage: s }), false, 'a pair is two ids');
 });
 
-test('6.3.3: the default pair is the task\'s flexion and extension, the very gesture objects of the seven', () => {
+test('6.3.3: the default pair is the spec\'s flexion and extension, the very gesture objects of the seven', () => {
   assert.deepEqual([...GESTURE_PAIR], ['flexion', 'extension'], 'this process chose no pair');
   const [rest, close, open] = GESTURE_SETS.tz2.gestures;
   assert.equal(rest, GESTURE_SETS.tz.gestures[0]);
@@ -77,10 +77,10 @@ test('6.3.3 answer 4г: another pair — its dictionary, its commands, the two c
   assert.ok(p.grip1.stars >= 2 && p.grip1.classes === 3 && p.grip1.rejected === 0, JSON.stringify(p.grip1));
 });
 
-test('6.3.3: a pair across two axes, the opening one first in the task\'s order — still one movement per command', () => {
+test('6.3.3: a pair across two axes, the opening one first in the spec\'s order — still one movement per command', () => {
   const p = run({ SYNERGY_GESTURE_SET: 'tz2', SYNERGY_GESTURE_PAIR: 'abduction,flexion' });
   assert.deepEqual(p.classOrder, ['rest', 'abduction', 'flexion']);
-  assert.deepEqual(p.small, ['neutral', 'flexion', 'abduction'], 'the wire keys keep the task\'s class order');
+  assert.deepEqual(p.small, ['neutral', 'flexion', 'abduction'], 'the wire keys keep the spec\'s class order');
   assert.equal(p.decoded.abduction.command, 'close');
   assert.equal(p.decoded.flexion.command, 'open', 'flexion opens the hand when the pair says so');
   assert.equal(p.decoded.extension.command, 'rest');

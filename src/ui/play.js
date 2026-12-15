@@ -27,7 +27,7 @@ import { howFor } from '../games/registry.js';
 const FEEDBACK_HINT = /^(Держите|Сильнее|Слабее|Слабо|Сильно|Отлично|Несите)/;
 
 /**
- * 6.1 — the controls under an external source (Q&A of 04.11, answer 13: touch is for menus, settings and emulation; with
+ * 6.1 — the controls under an external source (Motorica's answers of 04.11, № 13: touch is for menus, settings and emulation; with
  * real EMG no multi-touch — one area for the healthy hand, the rest by EMG). The pads of the emulator appear only for a
  * source that reads them — the raw-EMG lab says so on connect (`bridge-hello`, bridge/ws_bridge.py --lab). A device, a
  * recording or the prosthesis through the host app gets no pads. Pure: tests/pads.test.mjs.
@@ -42,7 +42,7 @@ export function playScreen(app, { game, level, retention = false, plan = false, 
   const s = app.settings;
   // 5.16+: in «Полёт» the player's Firebird flies through the rings once it has wings (fledgling on); the egg and the
   // chick leave it to the glider. The game reads the sprite `flight-flier` (render/sprites.js). 26.10: in its outfit.
-  // 6.3.3: progress in numbers only (answer 10 of the experts) — no bird in the sky either: the glider flies.
+  // 6.3.3: progress in numbers only (Motorica's specialists, 09.11, № 10) — no bird in the sky either: the glider flies.
   const stage = withPet(s) ? PET.stages[petStageIndex(trainingDays(app.profile))] : PET.stages[0];
   useFlier('flight-flier', stage.id, withPet(s) ? wornItems(app.profile, stage.id) : {});
   let session = app.createSession({ game, level, retention, demo, plan, pose, quick });
@@ -50,7 +50,7 @@ export function playScreen(app, { game, level, retention = false, plan = false, 
   const musicFor = sess => { const song = s.sound && s.music ? sess.game.music() : null; return song ? new MusicPlayer(song, { clock: offsetClock(audioClock, s.audioOffsetMs), play: playMusic }) : null; };
   let music = musicFor(session);
   let phase = 'intro', countdown = 0, confirm = new HoldConfirm(s.dwellS), doneAt = 0, lastScore = -1, lastCount = 0, lastNow = null, outcome = null;
-  // 6.0 — an exercise of the daily plan is a block (task of 28.10: 60–80 % of the time is gameplay with critical timings):
+  // 6.0 — an exercise of the daily plan is a block (Motorica's spec of 28.10: 60–80 % of the time is gameplay with critical timings):
   // rounds of the same level follow one another after a 3-2-1, until SESSION.blockS of active play or SESSION.maxRounds.
   // Each round is a run of its own (progress and the report stay per run); the results show the last one and the block.
   const block = { rounds: 1, activeS: 0, outcomes: [] };
@@ -107,10 +107,10 @@ export function playScreen(app, { game, level, retention = false, plan = false, 
   let shownRemote = null; // whether the lab's remote is on the screen (a «bridge-hello» may come after the screen opened)
   let demoPads = null;    // 6.3.3: the pads of the emulator the autopilot presses in a demo
   const renderControls = () => {
-    // 6.3.2: in the gesture scheme of a set of the task the autopilot drives the emulator of the СПППР stream, not of the EMG
+    // 6.3.2: in the gesture scheme of a СПППР set the autopilot drives the emulator of the СПППР stream, not of the EMG
     const demoNote = () => h('p', { class: 'pads-note' }, `Демо: автопилот нажимает площадки эмулятора ${session.scheme === SCHEME.GESTURE && STREAM_SET ? 'потока СПППР' : 'ЭМГ'} — тот же путь сигнала, что у вас: смотрите, когда и как сильно. Результат не сохраняется.`);
     if (demo) {
-      // 6.3.3 — the demo shows the pads it presses (the organizers, 10.11: the emulator in the frame next to the game): the
+      // 6.3.3 — the demo shows the pads it presses (the emulator in the frame next to the game): the
       // person sees when to squeeze, when to open and how strongly. They follow the autopilot and take no touch (inert);
       // a stand-in emulator keeps their own handlers away from the real one. «Две руки» keeps the note alone.
       const quiet = { setTarget() {} };
@@ -222,7 +222,7 @@ export function playScreen(app, { game, level, retention = false, plan = false, 
 
   function begin() { phase = 'countdown'; countdown = 3; lastCount = 0; setDialog(false); focusIn(pauseBtn()); }
 
-  // A lost external signal that lasts is critical (the organizers' answer 25): the exercise pauses and says why. The
+  // A lost external signal that lasts is critical (Motorica's answers of 04.11, № 25): the exercise pauses and says why. The
   // silence counts from the source's last data — a signal gone during the 3-2-1 pauses the exercise as it starts — and
   // anew from «Продолжить»: with the signal still gone the exercise pauses again a full SIGNAL.criticalLossMs later.
   const lossWatch = new LossWatch();

@@ -1,6 +1,6 @@
 """Seven-state synthetic EMG lab: 4-channel raw sEMG → band-pass → time-domain features → LDA.
 Extends the team's v3 pipeline (signals.py: Preprocessor, features) from 5 classes to the
-7 states of the СПППР in the organizers' task of 28.10.2026 (neutral + 6 wrist movements; the game calls neutral
+7 states of the СПППР in Motorica's signal spec of 28.10.2026 (neutral + 6 wrist movements; the game calls neutral
 'rest'). Synthetic data only — never a patient model.
 Do not fit this classifier on the Skillfactory/Motorica cuff set: those sensors are optomyography, not EMG,
 and a retest after the cuff is taken off and put back on was not published (docs/RESEARCH.md §16)."""
@@ -11,7 +11,7 @@ from sklearn.preprocessing import StandardScaler
 from signals import Preprocessor, features
 
 GESTURES = ('rest', 'flexion', 'extension', 'pronation', 'supination', 'adduction', 'abduction')
-# The wire names of the task's packet (`dist` keys): the game's 'rest' is the task's 'neutral'.
+# The wire names of the СПППР packet (`dist` keys): the game's 'rest' is the spec's 'neutral'.
 WIRE = ('neutral', 'flexion', 'extension', 'pronation', 'supination', 'adduction', 'abduction')
 # Relative amplitude on 4 forearm sites [volar (flexors), dorsal (extensors), radial, ulnar] per state (synthetic).
 # 6.0 — shaped by the anatomy, not measured: flexion — FCR, FCU, FDS on the volar side; extension — ECRL/ECRB, EDC, ECU
@@ -86,14 +86,14 @@ class Classifier7:
         p = self.model.predict_proba([f])[0]
         i = int(np.argmax(p))
         rms = np.clip((f[:4] - self.rest_ref) / (self.max_ref - self.rest_ref), 0, 1)
-        # 5.30 — the СППР stream of the meetup of 21.10.2026: the decision and the probability of every class, by name
+        # 5.30 — the СППР stream of Motorica's presentation of 21.10.2026: the decision and the probability of every class, by name
         # (the game aligns names to its own class order; src/input/bridge.js decodeProbabilities).
         return {'gesture': str(self.model.classes_[i]), 'confidence': float(p[i]),
                 'probs': {str(c): round(float(q), 4) for c, q in zip(self.model.classes_, p)},
                 'a': float(rms[0]), 'b': float(rms[1]), 'effort': float(np.max(rms))}
 
     def packet(self, window, timestamp_ms):
-        """6.0 — the same decision as the packet of the task: {"timestamp_ms": MCU time, "dist": {7 wire names}}."""
+        """6.0 — the same decision as a СПППР packet: {"timestamp_ms": MCU time, "dist": {7 wire names}}."""
         p = self.model.predict_proba([features(window)])[0]
         by = {str(c): float(q) for c, q in zip(self.model.classes_, p)}
         dist = {w: round(by.get(g, 0.0), 4) for g, w in zip(GESTURES, WIRE)}

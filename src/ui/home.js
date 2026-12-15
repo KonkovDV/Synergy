@@ -120,7 +120,7 @@ export function homeScreen(app) {
   const ticked = validEverydayId(p.days[today]?.everyday);
   const everydayCard = s.prosthesis === 'waiting'
     ? h('section', { class: 'card waiting-card' }, h('h2', { class: 'with-art' }, sectionArt('waiting', 32), 'Пока протез делают'),
-      // 6.3.2 — the experts of Motorica, 09.11 (answer 11): no access to the EMG sensors while the hand is made, and training
+      // 6.3.2 — Motorica's specialists, 09.11, № 11: no access to the EMG sensors while the hand is made, and training
       // the control logic on the on-screen emulator without EMG is not useful. The card no longer offers it.
       h('p', {}, 'Тренировки начнутся с протезом и датчиками. Пока его делают — «Азбука протеза» и путь к протезу у Мио.'),
       h('button', { class: 'btn ghost', onclick: () => app.go('faq', { topic: 'path', from: 'home' }) }, sectionArt('path', 24), 'Путь к протезу'))
@@ -152,7 +152,7 @@ export function homeScreen(app) {
       h('button', { class: 'btn ghost', onclick: () => app.go('levels', { game: g.id }) }, 'Играть двумя руками'));
   });
 
-  // «Созвездие» on the joystick of the СПППР stream: in the gesture scheme of the task's set (not in the plan).
+  // «Созвездие» on the joystick of the СПППР stream: in the gesture scheme of the spec's set (not in the plan).
   const joystickCards = JOYSTICK_GAMES.filter(g => g.available(s)).map(g => {
     const gp = gameProgress(p, g.id);
     return h('section', { class: `card g-${g.id}` },
@@ -186,7 +186,7 @@ export function homeScreen(app) {
       h('button', { class: 'btn ghost', onclick: () => app.go('goals') }, 'Все цели'))
     : h('div', { class: 'pet-goal' }, h('p', {}, withPet(s) ? `${name} предлагает цели на неделю — по вашим навыкам. Без срока.` : 'Цели на неделю — по вашим навыкам. Без срока.'),
       h('button', { class: 'btn ghost', onclick: () => app.go('goals') }, 'Выбрать цель'));
-  // 6.3.3 — progress in numbers only (answer 10 of the experts, 09.11): the same place without the bird — the numbers an
+  // 6.3.3 — progress in numbers only (Motorica's specialists, 09.11, № 10): the same place without the bird — the numbers an
   // adult follows and the goal of the week; the section «Весь прогресс» has the rest.
   const runsDone = app.state.runs.filter(r => !r.demo).length;
   const tile = (value, label) => h('div', {}, h('b', {}, String(value)), h('small', {}, label));

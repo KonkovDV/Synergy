@@ -1,18 +1,17 @@
-import './pin-tz.mjs'; // the set of the task — imported FIRST (tests/pin-tz.mjs)
-// 6.3.1 — the audit before the second checkpoint (09.11.2026).
+import './pin-tz.mjs'; // the spec's set — imported FIRST (tests/pin-tz.mjs)
+// 6.3.1 — the audit of 09.11.2026.
 // Each test failed on 6.3.0:
 //   • the hard contract of the СПППР refused a packet whose Σ dist missed 1 by more than 0.02. A recognizer that rounds
 //     every probability and does not fix the sum misses it by up to 7 × half a step: in a simulation of the audit 2.3 %
 //     of the packets were refused at 2 decimals and 66 % at 1 — the emulator fixed its own sum, so no test saw it
-//     (question 4 of the checkpoint). The sum may now miss 1 by what rounding reaches; a sum no rounding explains is
+//     (09.11, № 4). The sum may now miss 1 by what rounding reaches; a sum no rounding explains is
 //     refused as before;
-//   • the onboarding told everyone «не уверены — выберите „Пропорциональный“», while the organizers' reference is the
-//     threshold EMG of «Инди» and «Манифесто» (question 2);
+//   • the onboarding told everyone «не уверены — выберите „Пропорциональный“», while Motorica's reference is the
+//     threshold EMG of «Инди» and «Манифесто» (№ 2);
 //   • the report showed the share of timed play only without the rest between exercises — counted in, the reference
-//     session of the threshold scheme is 56 %, under the task's 60 % (question 6). Both readings are shown now;
+//     session of the threshold scheme is 56 %, under the spec's 60 % (№ 6). Both readings are shown now;
 //   • the weekly check called its method Agresti–Caffo but compared the raw difference with the error: with the same
 //     skill it said «changed» in 14.6 % of pairs at 6 trials (nominal 5 %). The adjusted difference is compared now.
-// (The gate in a folder without .git — tests/submission.test.mjs.)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -57,7 +56,7 @@ test('09.11, question 4: a СПППР that rounds its probabilities and does not
     }
     assert.equal(refused, 0, `${name}: ${refused} of 3000 valid packets refused (6.3.0: 2 decimals ≈ 2 %, 1 decimal ≈ 66 %)`);
   }
-  // The example packet of the task is two decimals summing to 1: unchanged.
+  // The example packet of the spec is two decimals summing to 1: unchanged.
   assert.equal(read([0.05, 0.65, 0.15, 0.05, 0.05, 0.03, 0.02]).decimals, 2);
 });
 
@@ -131,10 +130,10 @@ test('09.11: the CLI emulator takes --decimals and says the step in --stats; a w
   assert.match(bad.stderr, /--decimals: 5/);
 });
 
-test('09.11, question 2: the onboarding starts a beginner with the threshold scheme (the experts\' answer) and keeps their own', () => {
+test('09.11, question 2: the onboarding starts a beginner with the threshold scheme (Motorica\'s answer) and keeps their own', () => {
   const src = readFileSync(join(root, 'src/ui/onboarding.js'), 'utf8');
   assert.doesNotMatch(src, /Не уверены — выберите «Пропорциональный»/);
-  // 6.3.2 — answer 2 of the experts: a beginner starts with the threshold scheme; proportional only on prototypes
+  // 6.3.2 — Motorica's specialists, № 2: a beginner starts with the threshold scheme; proportional only on prototypes
   assert.match(src, /начинать с пороговой схемы/);
   assert.match(src, /Если у вашего протеза другая схема, выберите её/);
 });

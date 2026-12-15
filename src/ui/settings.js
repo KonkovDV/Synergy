@@ -82,7 +82,7 @@ export function settingsScreen(app, { back = null } = {}) {
     return h('details', { class: 'card fold', open: OPEN.includes(title) },
       h('summary', {}, h('span', { class: 'sec-head' }, h('span', { class: `sec-ico t-${tint}`, 'aria-hidden': 'true' }, picture(`ico-${SECTION_PICTURE[title]}`, 34, 'sec-pic', () => icon(glyph))), h('h2', {}, title))), ...children);
   };
-  // 5.31 — the four states of two channels and what each does with the chosen grip switch (meetup 21.10, slide 10).
+  // 5.31 — the four states of two channels and what each does with the chosen grip switch (Motorica's presentation of 21.10, slide 10).
   const statesList = h('dl', { class: 'four-states', 'aria-label': 'Четыре состояния двух каналов' });
   const paintStates = () => statesList.replaceChildren(...fourStates(app.settings).flatMap(st => [h('dt', {}, st.signal), h('dd', {}, st.action)]));
   paintStates();
@@ -91,7 +91,7 @@ export function settingsScreen(app, { back = null } = {}) {
   const preview = { pipeline: app.createPipeline(), source: app.liveFrames() };
   const refreshPreview = () => { preview.pipeline = app.createPipeline(); preview.source = app.liveFrames(); paintLimits(); paintLatency(); };
   // The response at the person's own parameters, measured again on every change of a slider. A line built once said
-  // «15 мс» while the hold went to 300 ms and past the task's 100 ms.
+  // «15 мс» while the hold went to 300 ms and past the spec's 100 ms.
   const latencyEl = h('p', { class: 'note' });
   function paintLatency() {
     const { text, over } = latencyNote(app.signalParams());
@@ -121,8 +121,8 @@ export function settingsScreen(app, { back = null } = {}) {
     const coNote = h('p', { class: 'note', hidden: s.gripSwitch === 'open' }, 'Сейчас хват меняет коактивация A+B. В протезах «Моторики» хват меняет повторное раскрытие, а A+B — блокировка. Время удержания появится, если выбрать «Снова раскрыть».');
     if (s.gripSwitch !== 'open') hold.hidden = true;
     const pick = v => { app.updateSettings({ gripSwitch: v }); hold.hidden = v !== 'open'; openNote.hidden = v !== 'open'; coNote.hidden = v === 'open'; paintStates(); };
-    // 5.32 — the second channel later than the first: the hand goes on with the first command (the default since 6.3.2, answer 2
-    // of the experts, 09.11), stands, or takes the later one (BOTH_ON).
+    // 5.32 — the second channel later than the first: the hand goes on with the first command (the default since 6.3.2, Motorica's
+    // specialists, 09.11, № 2), stands, or takes the later one (BOTH_ON).
     const bothNote = h('p', { class: 'note' }, bothOnText(s.bothOn));
     const pickBoth = v => { app.updateSettings({ bothOn: v }); bothNote.textContent = bothOnText(v); paintStates(); refreshPreview(); };
     return [
@@ -139,12 +139,12 @@ export function settingsScreen(app, { back = null } = {}) {
     ];
   };
 
-  // 6.0 — the parameters the task names for the two channels (Поток 1), each with its own slider. Folded: the defaults
+  // 6.0 — the parameters Motorica's spec names for the two channels (Поток 1), each with its own slider. Folded: the defaults
   // keep the response under 100 ms, a prosthetist tunes them for a person's noisy or weak signal.
   const signalParamsBox = () => {
     const ms = v => `${Math.round(v)}\u00a0мс`;
     const tune = (key, label, format, note) => [sliderRow(label, { ...R[key], value: s[key], format, onInput: v => { app.updateSettings({ [key]: key === 'hysteresis' || key === 'deadZone' ? Math.round(v * 100) / 100 : v }); refreshPreview(); } }), h('p', { class: 'note' }, note)];
-    return h('details', { class: 'fold signal-params' }, h('summary', {}, 'Параметры сигнала (ТЗ)'),
+    return h('details', { class: 'fold signal-params' }, h('summary', {}, 'Параметры сигнала'),
       h('p', { class: 'note' }, 'Пороговый режим: превышение порога — действие. Канал A — сжатие, канал B — раскрытие, A+B — блокировка или смена хвата, нет сигнала — кисть держит. Пропорциональный: сила сигнала — скорость и сила кисти.'),
       ...tune('holdMs', 'Время удержания над порогом', ms, 'Канал включается, только если сигнал держится выше порога это время: короткий всплеск не срабатывает.'),
       ...tune('refractoryMs', 'Подавление ложных срабатываний', ms, 'После выключения канал не включится снова раньше этого времени: нет дребезга и двойных срабатываний.'),
@@ -178,7 +178,7 @@ export function settingsScreen(app, { back = null } = {}) {
       return h('p', { class: 'note' }, `Набор жестов «${GESTURE_SET.name}» задало приложение, которое открыло игру.`);
     }
     return h('div', { class: 'gesture-set' },
-      // 6.0: the slide's hypothesis (spr8) is superseded by the task's set — offered only to whoever is still on it.
+      // 6.0: the slide's hypothesis (spr8) is superseded by the spec's set — offered only to whoever is still on it.
       segmented(GESTURE_SET_IDS.filter(id => id !== 'spr8' || GESTURE_SET.id === 'spr8').map(id => ({ value: id, label: GESTURE_SETS[id].name, sub: GESTURE_SETS[id].short })), GESTURE_SET.id, v => {
         if (v === GESTURE_SET.id) return;
         if (!saveGestureSet(v)) { toast('Не удалось сохранить выбор: хранилище браузера недоступно'); return; }
@@ -189,7 +189,7 @@ export function settingsScreen(app, { back = null } = {}) {
       GESTURE_SET.id === 'tz2' ? gesturePairRow() : null);
   }
 
-  // 6.3.3 — the experts of Motorica, 09.11 (answer 4г): «2 жеста + нейтраль» is any two gestures and neutral. Which two —
+  // 6.3.3 — Motorica's specialists, 09.11, № 4г: «2 жеста + нейтраль» is any two gestures and neutral. Which two —
   // as the recognizer of this person was trained: the first closes the hand, the second opens it. A change reloads the
   // page, as a change of the set does (the dictionary of the stream is fixed at load, core/gesture-set.js).
   function gesturePairRow() {
@@ -214,19 +214,19 @@ export function settingsScreen(app, { back = null } = {}) {
       h('p', { class: 'note' }, `«2 жеста + нейтраль» — два любых жеста (ответ экспертов «Моторики» 09.11). Выберите пару, на которой обучен распознаватель вашего протеза. Сейчас: ${name(closeId).toLowerCase()} закрывает кисть, ${name(openId).toLowerCase()} раскрывает.`));
   }
 
-  // 6.0 — the СПППР stream of the task, live: the counters and the last packet as it came (the hard contract is visible).
-  // 04.11 — for both its dictionaries: the seven states and «2 жеста + нейтраль» (Q&A of the organizers, answer 22).
+  // 6.0 — the СПППР stream, live: the counters and the last packet as it came (the hard contract is visible).
+  // 04.11 — for both its dictionaries: the seven states and «2 жеста + нейтраль» (Motorica's answers of 04.11, № 22).
   const tzStream = s.scheme === 'gesture' && streamsSpppr();
   const lastPacket = h('pre', { class: 'stream-packet', 'aria-label': 'Последний пакет СПППР' }, '—');
-  // The packet rate of the on-screen emulator: the nominal 10 Hz of the organizers' stream (answer 24 of 04.11, answer 2 of
-  // 07.11) by default, or a faster 50 Hz. An external source sends at its own rate, so the row is for the emulator only.
+  // The packet rate of the on-screen emulator: the nominal 10 Hz of Motorica's stream (04.11, № 24; 07.11,
+  // № 2) by default, or a faster 50 Hz. An external source sends at its own rate, so the row is for the emulator only.
   const rateBox = tzStream ? h('div', { class: 'stream-rate', hidden: s.source !== 'touch' },
     h('div', { class: 'row' }, h('span', {}, 'Частота пакетов'),
       segmented(STREAM_RATES_HZ.map(hz => ({ value: hz, label: `${hz} Гц`, sub: hz === STREAM_RATES_HZ[0] ? 'как у СПППР' : 'быстрее' })), s.streamRateHz,
         v => app.updateSettings({ streamRateHz: v }), 'Частота пакетов эмулятора СПППР')),
     h('p', { class: 'note' }, streamRateNote())) : null;
   const streamBox = tzStream ? h('div', { class: 'stream-box' },
-    h('p', { class: 'note' }, `Пакет ТЗ: {"timestamp_ms": время микроконтроллера, "dist": вероятности — ${dictionaryName(GESTURE_CLASS_ORDER.length)}}. Скорость считается только по разнице timestamp_ms; джиттер сглаживается, пауза > 200 мс плавно гасит скорость, одиночный шум прощается.`),
+    h('p', { class: 'note' }, `Пакет СПППР: {"timestamp_ms": время микроконтроллера, "dist": вероятности — ${dictionaryName(GESTURE_CLASS_ORDER.length)}}. Скорость считается только по разнице timestamp_ms; джиттер сглаживается, пауза > 200 мс плавно гасит скорость, одиночный шум прощается.`),
     rateBox, lastPacket) : null;
   let streamAt = 0;
   const node = h('div', { class: 'screen settings' },
@@ -237,7 +237,7 @@ export function settingsScreen(app, { back = null } = {}) {
         segmented(Object.entries(SCHEME_INFO).map(([value, i]) => ({ value, label: i.name, sub: i.short })), s.scheme, v => { app.updateSettings({ scheme: v }); refreshPreview(); app.go('settings'); }, 'Схема управления'),
         h('p', { class: 'note' }, SCHEME_INFO[s.scheme].text),
         s.scheme === 'gesture' ? gestureSetRow() : statesList,
-        // 5.30 — two prostheses (meetup 21.10: «не исключена»): each has its own stream and calibration; the one chosen
+        // 5.30 — two prostheses (Motorica, 21.10: «не исключена»): each has its own stream and calibration; the one chosen
         // here leads the exercise, the other one waits (core/hands.js, input/bridge.js `side`).
         h('div', { class: 'row' }, h('span', {}, 'Протезы'),
           segmented([{ value: 'one', label: 'Один' }, { value: 'two', label: 'Два', sub: 'левый и правый' }], s.prostheses, v => { app.updateSettings({ prostheses: v }); app.go('settings'); }, 'Сколько протезов')),
@@ -245,11 +245,11 @@ export function settingsScreen(app, { back = null } = {}) {
         h('div', { class: 'row' }, h('span', {}, s.prostheses === 'two' ? 'Упражнение ведёт' : 'Протез'),
           segmented([{ value: 'right', label: s.prostheses === 'two' ? 'Правый' : 'Правая рука' }, { value: 'left', label: s.prostheses === 'two' ? 'Левый' : 'Левая рука' }], s.side, v => { app.updateSettings({ side: v }); app.go('settings'); }, s.prostheses === 'two' ? 'Какой протез ведёт упражнение' : 'Рука с протезом')),
         toggleRow('Зеркальная подсказка', s.mirrorHint, v => app.updateSettings({ mirrorHint: v }), 'картинка жеста зеркальная: можно повторять движение здоровой рукой одновременно'),
-        // 5.30 — the on-screen controls under the hand that taps them (the expert's advice at the meetup of 21.10.2026).
+        // 5.30 — the on-screen controls under the hand that taps them (the advice of Motorica's expert, 21.10.2026).
         h('div', { class: 'row' }, h('span', {}, 'Кнопки на экране'),
           segmented([{ value: 'auto', label: 'Авто', sub: s.prostheses === 'two' ? 'под правую' : `под ${s.side === 'right' ? 'левую' : 'правую'}, здоровую` }, { value: 'left', label: 'Под левую' }, { value: 'right', label: 'Под правую' }],
             s.controlHand, v => { app.updateSettings({ controlHand: v }); app.go('settings'); }, 'Кнопки на экране под руку')),
-        // 5.14 — people wait 3–6 months for a prosthesis (the customer's annual report): «жду протез» trains the control
+        // 5.14 — people wait 3–6 months for a prosthesis (Motorica's annual report): «жду протез» trains the control
         // on the emulator and shows the path to the prosthesis instead of tasks that need one.
         h('div', { class: 'row' }, h('span', {}, 'Протез уже есть?'),
           segmented([{ value: 'yes', label: 'Есть' }, { value: 'waiting', label: 'Жду протез', sub: 'его делают' }], s.prosthesis, v => app.updateSettings({ prosthesis: v }), 'Протез уже есть?'))),
@@ -261,7 +261,7 @@ export function settingsScreen(app, { back = null } = {}) {
         sliderRow('Реалистичность эмулятора', { ...R.realism, value: s.realism, format: v => v < 0.2 ? 'чистый сигнал' : v < 0.7 ? 'как у датчика' : 'шумно', onInput: v => app.updateSettings({ realism: v }) })),
       section('Чувствительность',
         h('p', { class: 'note' }, 'У канала закрытия и канала открытия свои пороги. Это пороги игры: в протез они не записываются.'),
-        // 07.11 — answer 12 of the experts: choosing a fitting sensitivity is one of the first skills; a low one tires faster.
+        // 07.11 — Motorica's specialists, № 12: choosing a fitting sensitivity is one of the first skills; a low one tires faster.
         h('p', { class: 'note' }, 'Канал должен включаться спокойным усилием. Высокий порог заставляет напрягаться сильнее — мышцы быстрее устают; низкий — канал включается от случайного напряжения.'),
         sliderRow('Порог закрытия (A)', { ...R.sensitivity, value: s.sensitivity, format: pct, onInput: v => { app.updateSettings({ sensitivity: v }); refreshPreview(); meter.setThresholds(); } }),
         sliderRow('Порог открытия (B)', { ...R.sensitivity, value: s.sensitivityB, format: pct, onInput: v => { app.updateSettings({ sensitivityB: v }); refreshPreview(); meter.setThresholds(); } }),
@@ -307,7 +307,7 @@ export function settingsScreen(app, { back = null } = {}) {
           h('input', { type: 'time', value: s.reminder, ...(s.audience === 'child' ? { min: CHILD_REMINDER.from, max: CHILD_REMINDER.to } : {}), onchange: e => app.updateSettings({ reminder: reminderTime(e.target.value, s.audience === 'child') }) })),
         h('button', { class: 'btn ghost', 'data-return': 'habit', onclick: () => download('synergy-reminder.ics', reminderIcs(s.reminder, new Date(), s.weeklyGoal, { child: s.audience === 'child' }), 'text/calendar') }, 'Добавить в календарь (.ics)'),
         h('label', { class: 'row' }, h('span', {}, 'Имя'), h('input', { type: 'text', value: s.name, maxlength: 24, onchange: e => app.updateSettings({ name: e.target.value.trim() }) })),
-        // 6.3.3 — the experts of Motorica, 09.11 (answer 10): adults rather follow their progress in numbers; the choice is
+        // 6.3.3 — Motorica's specialists, 09.11, № 10: adults rather follow their progress in numbers; the choice is
         // the person's. The bird keeps counting the same training days, so it is there again when chosen.
         h('div', { class: 'row' }, h('span', {}, 'Как отмечать прогресс'),
           segmented([{ value: 'firebird', label: 'Жар-птица', sub: 'растёт от дней тренировок' }, { value: 'numbers', label: 'Только цифры', sub: 'без питомца' }], s.companion ?? 'firebird', v => { app.updateSettings({ companion: v }); app.go('settings'); }, 'Как отмечать прогресс')),
@@ -337,11 +337,11 @@ export function settingsScreen(app, { back = null } = {}) {
           ? h('button', { class: 'btn ghost', onclick: () => { if (confirm('Вернуть данные, которые были до последнего сброса? Текущие данные заменятся.')) { try { app.undoReset(); toast('Данные до сброса возвращены', 'good'); app.go('home'); } catch (e) { toast(e.message, 'bad'); } } } }, 'Вернуть данные до сброса') : null,
         h('button', { class: 'btn danger', disabled: !!app.showcase, onclick: () => { if (confirm('Удалить весь прогресс на этом устройстве? Копия останется до следующего сброса: вернуть — здесь же, в «Данных»; сбросить ещё раз — удалить без следа.')) { app.resetProgress(); toast('Прогресс удалён. Вернуть: Настройки → Данные'); app.go('onboarding'); } } }, 'Сбросить прогресс')),
       section('О приложении',
-        h('p', {}, `${APP.name} ${APP.version} — игра-тренажёр управления бионическим протезом по ЭМГ. Два канала: пороговый и пропорциональный режимы. Поток СПППР: семь состояний из ТЗ 28.10 (нейтраль, сгибание, разгибание, пронация, супинация, приведение, отведение) или два жеста и нейтраль — второй словарь из ответов организаторов 04.11.`),
+        h('p', {}, `${APP.name} ${APP.version} — игра-тренажёр управления бионическим протезом кисти «Моторики» по ЭМГ. Два канала: пороговый и пропорциональный режимы. Поток СПППР: семь состояний (нейтраль, сгибание, разгибание, пронация, супинация, приведение, отведение) или два жеста и нейтраль.`),
         h('p', { class: 'note warn' }, 'Не медицинское изделие: не диагностирует и не лечит. Не заменяет занятия с реабилитологом. При боли или усталости — остановитесь.'),
         h('p', { class: 'note' }, `Возрастная категория: ${APP.ageRating} (436-ФЗ). Детям — с родителем.`),
         h('button', { class: 'btn ghost', 'data-return': 'faq', onclick: () => app.go('faq', { from: 'settings' }) }, 'Вопросы и ответы'),
-        // 6.0 — feedback after testing (task of 28.10): SUS, NASA-TLX, questions of the game; exported by the person
+        // 6.0 — feedback after testing (Motorica's spec of 28.10): SUS, NASA-TLX, questions of the game; exported by the person
         h('button', { class: 'btn ghost', 'data-return': 'feedback', onclick: () => app.go('feedback', { from: 'settings' }) }, 'Отзыв о тестировании'))),
     bottomNav(app, 'settings'));
 

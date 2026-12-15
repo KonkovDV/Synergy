@@ -29,8 +29,8 @@ test('UBI4 set: selected by the address, then the settings, then the test enviro
   const env = (search = '', stored = null, envSet = undefined) => ({
     location: { search }, localStorage: { getItem: k => (k === GESTURE_SET_KEY ? stored : null), setItem() {} }, process: { env: { SYNERGY_GESTURE_SET: envSet } },
   });
-  assert.deepEqual(GESTURE_SET_IDS, ['tz', 'tz2', 'synergy', 'ubi4', 'spr8'], '04.11: the two dictionaries of the СПППР first (Q&A, answer 22)');
-  assert.equal(DEFAULT_GESTURE_SET, 'tz', '6.0: the default is the set of the published task (docs/TASK.md, «ТЗ 28.10»)');
+  assert.deepEqual(GESTURE_SET_IDS, ['tz', 'tz2', 'synergy', 'ubi4', 'spr8'], '04.11: the two dictionaries of the СПППР first (№ 22)');
+  assert.equal(DEFAULT_GESTURE_SET, 'tz', '6.0: the default is the set of Motorica\'s signal spec (docs/MOTORICA.md, 28.10)');
   assert.equal(selectedGestureSet(env('?gestures=ubi4', 'synergy')), 'ubi4');
   assert.equal(gestureSetSource(env('?gestures=ubi4')), 'address');
   assert.equal(selectedGestureSet(env('', 'ubi4')), 'ubi4');
@@ -129,7 +129,7 @@ test('UBI4 set: with the set on, every part of the game speaks it (child process
   assert.equal(out.scheme, 'покой + 7 · UBI4');
 });
 
-test('СППР (meetup 21.10): a stream of probabilities per class is decoded to the most probable gesture; the emulator sends one', async () => {
+test('СППР (Motorica\'s presentation, 21.10): a stream of probabilities per class is decoded to the most probable gesture; the emulator sends one', async () => {
   const { parseExternal, decodeProbabilities, CLASS_ORDER, PROBS_MAX } = await import('../src/input/bridge.js');
   const { classProbabilities } = await import('../src/input/emulator.js');
   const { probabilityLine } = await import('../src/ui/widgets.js');

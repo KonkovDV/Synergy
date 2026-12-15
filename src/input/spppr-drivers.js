@@ -1,7 +1,7 @@
-// Drivers of the СПППР stream for a real MCU (task of 28.10.2026). Each one has the shape of EmulatorDriver: `start(onPacket)`
+// Drivers of the СПППР stream for a real MCU (Motorica's signal spec of 28.10.2026). Each one has the shape of EmulatorDriver: `start(onPacket)`
 // hands every received text line of the contract to onPacket(text, arrivalMs), `stop()` ends it. Parsing, the MCU clock,
 // smoothing and the joystick stay in core/spppr.js — a driver only moves bytes. Which driver the game uses is the one
-// line of spppr-driver.js. Not exercised against hardware here (no prosthesis during the jam; LIMITS.md).
+// line of spppr-driver.js. Not exercised against hardware yet (no prosthesis at hand; LIMITS.md).
 import { LineAssembler, connectBle } from './ble.js';
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -54,7 +54,7 @@ export class BleNusDriver {
 
 /**
  * The host application feeds the packets (a native app that already talks to the prosthesis): it calls
- * `window.SynergySpppr.push(jsonText)`. The bridge (window.Synergy.feed, postMessage) recognizes packets of the task too.
+ * `window.SynergySpppr.push(jsonText)`. The bridge (window.Synergy.feed, postMessage) recognizes СПППР packets too.
  */
 export class HostDriver {
   constructor({ clock = now, target = globalThis } = {}) { this.clock = clock; this.target = target; this.kind = 'host'; }

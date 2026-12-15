@@ -10,7 +10,7 @@ import pathlib
 import re
 import urllib.request
 
-HEADER = """# Lab of the jam (CI job «lab»): exact versions, each with the hashes of every file PyPI has for it — pip installs
+HEADER = """# The lab (CI job «lab»): exact versions, each with the hashes of every file PyPI has for it — pip installs
 # in hash-checking mode (OpenSSF Scorecard «Pinned-Dependencies»). Written by tools/pip-hashes.py; change a version on
 # its line, then run python3 tools/pip-hashes.py. Every dependency is listed: pip refuses an unlisted one in this mode.
 """

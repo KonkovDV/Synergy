@@ -1,4 +1,4 @@
-// Writes the current number of tests into the documents the submission gate checks, with the right
+// Writes the current number of tests into the documents that quote it (tools/number-docs.mjs), with the right
 // Russian plural («1 тест», «2 теста», «5 тестов»). Usage: node tools/set-test-count.mjs
 // The size of the APK is written by tools/evidence.mjs (it reads the built file); both use tools/number-docs.mjs.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';

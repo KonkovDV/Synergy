@@ -1,5 +1,5 @@
 import './pin-set.mjs'; // 6.0: the suite of earlier releases speaks the «Синергия» set (tests/pin-set.mjs)
-// Stream 1 of the task of 28.10.2026 — two EMG channels (flexors, extensors). Threshold mode: channel 1 alone → action 1,
+// Stream 1 of Motorica's signal spec of 28.10.2026 — two EMG channels (flexors, extensors). Threshold mode: channel 1 alone → action 1,
 // channel 2 alone → action 2, both → action 3, no signal → action 4; configurable threshold, hold time, false-trigger
 // suppression and dead zone. Proportional mode: amplitude = speed/force, smoothing, no sharp jumps. Latency ≤ 100 ms.
 import test from 'node:test';
@@ -18,7 +18,7 @@ function feed(pipe, a, b, from, to, stepMs = 1000 / 60) {
   return intent;
 }
 
-test('ТЗ пороговый режим: канал 1 → действие 1, канал 2 → действие 2, оба → действие 3, ничего → действие 4', () => {
+test('пороговый режим: канал 1 → действие 1, канал 2 → действие 2, оба → действие 3, ничего → действие 4', () => {
   const p = new SignalPipeline({ scheme: 'threshold' });
   assert.equal(feed(p, 0.6, 0, 0, 500).command, COMMAND.CLOSE, 'A alone — close');
   assert.equal(feed(p, 0, 0, 500, 1000).command, COMMAND.REST, 'nothing — rest (the hand holds)');
@@ -29,7 +29,7 @@ test('ТЗ пороговый режим: канал 1 → действие 1, �
   assert.equal(fixed.intensity, SIGNAL.thresholdIntensity, 'threshold mode: over the threshold is an action, not a force');
 });
 
-test('ТЗ время удержания: a channel switches on only after staying over its threshold for holdMs', () => {
+test('время удержания: a channel switches on only after staying over its threshold for holdMs', () => {
   const p = new SignalPipeline({ scheme: 'threshold', params: { smoothingMs: 1, holdMs: 50 } });
   feed(p, 0, 0, 0, 200);
   const spike = feed(p, 0.8, 0, 200, 230);
@@ -41,7 +41,7 @@ test('ТЗ время удержания: a channel switches on only after stayi
   assert.equal(none.process({ t: 120, a: 0.8, b: 0 }, 120).aOn, true, 'hold 0 — the first frame switches it on');
 });
 
-test('ТЗ подавление ложных срабатываний: after switching off, a channel cannot switch on again for refractoryMs', () => {
+test('подавление ложных срабатываний: after switching off, a channel cannot switch on again for refractoryMs', () => {
   const p = new SignalPipeline({ scheme: 'threshold', params: { smoothingMs: 1, holdMs: 0, refractoryMs: 100 } });
   feed(p, 0.8, 0, 0, 100);
   feed(p, 0, 0, 100, 130);
@@ -50,7 +50,7 @@ test('ТЗ подавление ложных срабатываний: after swi
   assert.equal(feed(p, 0.8, 0, 180, 260).aOn, true, 'after the refractory time it is a new command');
 });
 
-test('ТЗ dead-zone порога: between the switch-off and the switch-on level a channel keeps its state (no flicker)', () => {
+test('dead-zone порога: between the switch-off and the switch-on level a channel keeps its state (no flicker)', () => {
   const p = new SignalPipeline({ scheme: 'threshold', params: { smoothingMs: 1, holdMs: 0, refractoryMs: 0, onThreshold: 0.3, hysteresis: 0.1 } });
   assert.equal(feed(p, 0.25, 0, 0, 100).aOn, false, 'under the line — off');
   assert.equal(feed(p, 0.35, 0, 100, 200).aOn, true);
@@ -58,7 +58,7 @@ test('ТЗ dead-zone порога: between the switch-off and the switch-on leve
   assert.equal(feed(p, 0.15, 0, 300, 400).aOn, false, 'under the band — off');
 });
 
-test('ТЗ пропорциональный режим: amplitude = speed and force; a dead zone without a step; no sharp jumps', () => {
+test('пропорциональный режим: amplitude = speed and force; a dead zone without a step; no sharp jumps', () => {
   const p = new SignalPipeline({ scheme: 'proportional', params: { smoothingMs: 1, holdMs: 0, deadZone: 0.1, slewPerS: 1000 } });
   const weak = feed(p, 0.4, 0, 0, 300), strong = feed(p, 0.9, 0, 300, 600);
   assert.ok(strong.intensity > weak.intensity + 0.3, 'stronger contraction — faster, stronger hand');
@@ -80,12 +80,12 @@ test('ТЗ пропорциональный режим: amplitude = speed and fo
   assert.ok(back.level <= 5 * 0.02 + 1e-6, `the return slews from rest: ${back.level}`);
 });
 
-test('ТЗ сглаживание: a longer smoothing time is a smoother but later response (the setting does what it says)', () => {
+test('сглаживание: a longer smoothing time is a smoother but later response (the setting does what it says)', () => {
   const rise = smoothingMs => { const p = new SignalPipeline({ scheme: 'proportional', params: { smoothingMs, holdMs: 0, slewPerS: 1000 } }); feed(p, 0, 0, 0, 100); return feed(p, 0.8, 0, 100, 150).a; };
   assert.ok(rise(10) > rise(100) + 0.2, `${rise(10)} vs ${rise(100)}`);
 });
 
-test('ТЗ задержка ≤ 100 мс: from the first frame of a contraction to the command, at the default settings, 50 and 60 frames a second', () => {
+test('задержка ≤ 100 мс: from the first frame of a contraction to the command, at the default settings, 50 and 60 frames a second', () => {
   for (const scheme of ['threshold', 'proportional']) for (const stepMs of [20, 1000 / 60]) {
     const p = new SignalPipeline({ scheme });
     feed(p, 0.02, 0.02, 0, 500, stepMs);
@@ -103,7 +103,7 @@ test('ТЗ задержка ≤ 100 мс: from the first frame of a contraction 
   assert.ok(cmd - first <= 100, `emulator: ${cmd - first} ms from the frame over the line`);
 });
 
-test('ТЗ настраиваемые параметры: every parameter has a default, a slider range and a check of stored values', () => {
+test('настраиваемые параметры: every parameter has a default, a slider range and a check of stored values', () => {
   for (const key of ['holdMs', 'refractoryMs', 'hysteresis', 'smoothingMs', 'slewPerS', 'deadZone']) {
     assert.equal(DEFAULT_SETTINGS[key], SIGNAL[key], `${key}: the default is SIGNAL's`);
     const { min, max } = SETTINGS_RANGES[key];

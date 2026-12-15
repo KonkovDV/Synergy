@@ -47,7 +47,7 @@ const THEME_COLOR = { light: '#f3f5f7', dark: '#071019' };
 /** Game catalog for the stored-state check (core does not import games): id → number of levels. */
 const CATALOG = Object.fromEntries(Object.entries(GAME_BY_ID).map(([id, g]) => [id, g.Game.levels.length]));
 /** A game id → its number of levels, for the launch parameters and the host's commands (services/host.js). */
-// A joystick game («Созвездие») needs the axes of the task's set: in another set its spark would never move, so a host's
+// A joystick game («Созвездие») needs the axes of the spec's set: in another set its spark would never move, so a host's
 // launch or start of it is refused there like an unknown id (the set is chosen once per page load).
 const gameInfo = id => (playableIn(GAME_BY_ID[id]) ? { levels: GAME_BY_ID[id].Game.levels.length } : null);
 
@@ -96,7 +96,7 @@ export class App {
   constructor(root) {
     this.root = root;
     this.store = new Store(safeStorage(), { catalog: CATALOG });
-    // 6.0: the pads, the keys and the autopilot drive this one; in the gesture scheme of the task's set it speaks the
+    // 6.0: the pads, the keys and the autopilot drive this one; in the gesture scheme of a СПППР set it speaks the
     // СПППР stream (JSON packets with the MCU's time through the decoder), otherwise the EMG envelopes as before.
     this.emulator = new OnScreenEmulator({ realism: this.settings.realism, seed: Date.now() % 100000, rateHz: this.settings.streamRateHz });
     // 5.30: the second arm of «Две руки» on the on-screen emulator (the left hand is `emulator`, the right one this).
@@ -157,7 +157,7 @@ export class App {
     if (typeof history !== 'undefined' && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
     // 5.14 — embedding (services/host.js): a host may name a game to open and its own origin for result messages.
     this.launch = parseLaunch(typeof location !== 'undefined' ? location.search : '', gameInfo);
-    // 6.1 — what the prosthesis app knows (Q&A of 04.11, answer 16). The arm is kept: it is the same person's prosthesis.
+    // 6.1 — what the prosthesis app knows (Motorica's answers of 04.11, № 16). The arm is kept: it is the same person's prosthesis.
     if (this.launch.side && this.launch.side !== this.settings.side) { this.settings.side = this.launch.side; this.save(); }
     // Its thresholds, in the units of the frames (0…1, A closes): the external source starts with them until the host sends
     // its own. They do not switch the source — an APK opened by an intent has no stream from the host yet.
@@ -177,7 +177,7 @@ export class App {
   }
 
   /**
-   * Inside the customer's app: started by a host, or a native channel is there now — a plugin may inject it after the
+   * Inside a host app: started by a host, or a native channel is there now — a plugin may inject it after the
    * page started (gree/unity-webview on iOS). Tests may set it.
    */
   get embedded() { return this.forceEmbedded ?? (this.launchEmbedded || !!hostChannel()); }
@@ -198,7 +198,7 @@ export class App {
     const before = this.settings.source;
     if (patch.wsUrl !== undefined || patch.source === 'touch') this.hostFed = false; // the person chose the source
     Object.assign(this.settings, patch);
-    // A changed threshold or side is told to the host once the slider rests (the organizers' answer 16)
+    // A changed threshold or side is told to the host once the slider rests (04.11, № 16)
     if (['sensitivity', 'sensitivityB', 'side', 'prosthesisThresholds'].some(k => k in patch)) { clearTimeout(this.settingsTimer); this.settingsTimer = setTimeout(() => this.notifySettings(), 600); }
     this.emulator.realism = this.settings.realism; this.emulator2.realism = this.settings.realism;
     this.emulator.rateHz = this.settings.streamRateHz; // 6.2: 50 or 10 packets a second (the stream panel)
@@ -261,7 +261,7 @@ export class App {
 
   get rules() { return sessionRules(this.settings.audience); }
 
-  /** Window API for a native host / organizers' emulator / automated tests (docs/INTEGRATION.md). */
+  /** Window API for a native host / Motorica's emulator / automated tests (docs/INTEGRATION.md). */
   exposeApi() {
     window.Synergy = {
       version: APP.version,
@@ -358,7 +358,7 @@ export class App {
 
   /** «Ready» for the host (5.15, the handshake of the sample's scene bridge): after the first screen, and on a ping. */
   notifyReady() {
-    // «Созвездие»: the joystick games are listed where they can be played (the gesture scheme of the task's set).
+    // «Созвездие»: the joystick games are listed where they can be played (the gesture scheme of the spec's set).
     const games = [...GAMES, ...JOYSTICK_GAMES.filter(g => g.available(this.settings))].map(g => ({ id: g.id, title: g.title, levels: g.Game.levels.length }));
     notifyHost(readyMessage({ version: APP.version, onboarded: this.profile.onboarded, games }), { hostOrigin: this.launch?.hostOrigin ?? null });
   }
@@ -399,7 +399,7 @@ export class App {
     return this.ble.name;
   }
 
-  /** Showcase profile (pitch / demo to a specialist): synthetic data in memory, real data untouched. */
+  /** Showcase profile (presentation / demo to a specialist): synthetic data in memory, real data untouched. */
   enterShowcase() {
     if (this.showcase) return;
     // The person's settings come along (text size, theme, contrast, scheme, hints read). Taken before the store is
@@ -517,7 +517,7 @@ export class App {
   /** The scheme the pads and the keys speak now: the running exercise's own, else the person's (settings). */
   inputScheme() { return this.screen?.session?.()?.scheme ?? this.settings.scheme; }
 
-  /** The person's signal parameters (Настройки → Чувствительность): thresholds and, since 6.0, the parameters of the task. */
+  /** The person's signal parameters (Настройки → Чувствительность): thresholds and, since 6.0, the parameters of Motorica's spec. */
   signalParams() {
     const s = this.settings;
     return { onThreshold: s.sensitivity, onThresholdB: s.sensitivityB, coThreshold: s.coThreshold,
@@ -567,7 +567,7 @@ export class App {
     const runner = instance.constructor.bimanual ? this.createDuoRunner(instance, scheme, demo)
       : new GameRunner({ game: instance, pipeline, hand, source: this.liveFrames(demo), emulator: this.emulator, autopilot: demo,
         quality: external ? this.qualityMonitor(this.calibration()) : null,
-        // 07.11 (answer 12 of the experts): the peak of each channel of a live amplitude stream, kept with the run — in the
+        // 07.11 (Motorica's specialists, № 12): the peak of each channel of a live amplitude stream, kept with the run — in the
         // games whose level asks the same force every round (a code of «Сейф» draws soft and strong digits anew).
         peaks: external && instance.constructor.peakDemand ? new PeakMeter(pipeline.calibration) : null });
     const armPose = pose && !demo && live === 'bridge' ? ARM_POSES.find(p => p.id === pose) ?? null : null;
@@ -604,8 +604,8 @@ export class App {
   }
 
   /**
-   * 6.0 — the decoder of the СПППР stream in use, or null: the external one (a packet of the task came through the bridge)
-   * or the on-screen emulator's (the gesture scheme of the task's set).
+   * 6.0 — the decoder of the СПППР stream in use, or null: the external one (a СПППР packet came through the bridge)
+   * or the on-screen emulator's (the gesture scheme of a СПППР set).
    */
   sppprDecoder(demo = false, scheme = this.settings.scheme) {
     if (!demo && this.liveSource() === 'bridge') return this.bridge?.spppr ?? null;
@@ -627,7 +627,7 @@ export class App {
     // 6.0: what the СПППР stream was like during the exercise (rate, jitter, gaps, forgiven noise) — for the report.
     const decoder = session.scheme === 'gesture' ? this.sppprDecoder(session.demo, session.scheme) : null;
     const stream = decoder && decoder.stats.accepted ? decoder.summary() : null;
-    // 05.11 — how often each channel's command started (Q&A of 04.11, answer 5: balance the use of both channels).
+    // 05.11 — how often each channel's command started (Motorica's answers of 04.11, № 5: balance the use of both channels).
     const uses = session.runner.uses?.summary() ?? null;
     // 07.11 — the peak of each channel (shares of the calibrated span), for the sign of fatigue (core/fatigue.js).
     const peaks = session.demo ? null : session.runner.peaks?.summary() ?? null;
@@ -640,7 +640,7 @@ export class App {
       ...(session.runner.pipeline.params.prosthesisThresholds ? { thresholds: 'prosthesis' } : {}),
       // The set this exercise actually used. «Две руки» is two channels even when the settings say gestures, so the
       // label follows the exercise. Every set is named, including «Синергия»: a blank used to mean that set, and a
-      // specialist would now read a blank as the task set, which is the default.
+      // specialist would now read a blank as the spec's set (tz), which is the default.
       ...(session.scheme === 'gesture' ? { gestureSet: GESTURE_SET.id } : {}),
       // 5.30: with two prostheses the report says which arm did the exercise.
       ...(this.settings.prostheses === 'two' && !session.game.constructor.bimanual ? { side: this.settings.side } : {}),
@@ -664,7 +664,7 @@ export class App {
   }
 
   /**
-   * 6.1 — where each channel switched on in this exercise, for the host (Q&A of 04.11, answer 16: the game may return the
+   * 6.1 — where each channel switched on in this exercise, for the host (04.11, № 16: the game may return the
    * sensitivity and the thresholds; services/host.js `channelsMessage`). Only on the external source: the emulator on the
    * screen is not the person's EMG. The lines the pipeline really used, through the calibration it really used.
    */
@@ -776,7 +776,7 @@ export class App {
 
   /**
    * 6.0 — the time of the day by kind (core/timeshare.js): exercise with live signal vs everything else, for the 60–80 %
-   * of the task; kept in the day record, saved every 30 s. The showcase and the onboarding are not the person's training.
+   * of Motorica's spec; kept in the day record, saved every 30 s. The showcase and the onboarding are not the person's training.
    */
   trackTime(today, dt) {
     if (this.showcase || !this.profile.onboarded || !this.screen) return;

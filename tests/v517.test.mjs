@@ -55,7 +55,7 @@ test('flight: the Firebird flies once it has wings — the egg and the chick lea
   }
   assert.match(readFileSync('src/games/flight.js', 'utf8'), /drawSprite\(ctx, 'flight-flier'/, 'the game draws the sprite and falls back to the glider');
   // 26.10: it flies in its outfit — every head and chest thing has a box on the happy picture it flies as
-  // 6.3.3: progress in numbers only (answer 10 of the experts) — no bird in the sky: the stage of the egg, the glider flies
+  // 6.3.3: progress in numbers only (Motorica's specialists, 09.11, № 10) — no bird in the sky: the stage of the egg, the glider flies
   const play = readFileSync('src/ui/play.js', 'utf8');
   assert.match(play, /useFlier\('flight-flier', stage\.id, withPet\(s\) \? wornItems\(app\.profile, stage\.id\) : \{\}\)/);
   assert.match(play, /const stage = withPet\(s\) \? PET\.stages\[petStageIndex\(trainingDays\(app\.profile\)\)\] : PET\.stages\[0\]/);
@@ -127,8 +127,8 @@ test('evidence: the README table is rendered from docs/evidence.json — words a
 
 // The gesture drill runs the suite in a copy without git and without the repository files (tools/gesture-drill.mjs).
 const inGit = (() => { try { execFileSync('git', ['rev-parse', '--is-inside-work-tree'], { stdio: 'pipe' }); return existsSync('.gitignore'); } catch { return false; } })();
-// 6.3.3 — the organizers, 10.11: «положите APK в папку release/ репозитория и напишите в README, как ее установить». Until
-// 6.3.2 the release files were kept out of git and carried by the archive; the jury opens the repository.
+// 6.3.3 — the APK lies in release/ of the repository and README says how to install it (Motorica, 10.11). Until 6.3.2
+// the release files were kept out of git and carried by an archive; a person who opens the repository finds them now.
 test('release files: built by tools/build-apk.sh and tracked by git, one version at a time', { skip: !inGit && 'not a repository (the gesture drill copy)' }, () => {
   const tracked = execFileSync('git', ['ls-files', 'release'], { encoding: 'utf8' }).split('\n').filter(Boolean);
   const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
@@ -137,5 +137,4 @@ test('release files: built by tools/build-apk.sh and tracked by git, one version
   assert.doesNotMatch(readFileSync('.gitignore', 'utf8'), /^release\/\*\.apk$/m);
   assert.match(readFileSync('README.md', 'utf8'), /Как установить APK/);
   assert.match(readFileSync('tools/build-apk.sh', 'utf8'), /cp "\$OUT\/synergy\.apk" "\$ROOT\/release\/Synergy-\$VERSION\.apk"/);
-  assert.match(readFileSync('tools/pack.sh', 'utf8'), /cp "\$ROOT\/release\/Synergy-\$VERSION\.apk"/);
 });

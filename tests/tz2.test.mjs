@@ -1,5 +1,5 @@
 import './pin-tz2.mjs'; // 04.11: the second dictionary of the СПППР (tests/pin-tz2.mjs)
-// Q&A of the organizers (04.11.2026), answer 22: a СПППР has «2 gestures + neutral» or «6 gestures + neutral», and answer 23
+// Motorica's answers of 04.11.2026, № 22: a СПППР has «2 gestures + neutral» or «6 gestures + neutral», and № 23
 // asks every mode to be fully playable. The set «СПППР · 2 жеста» (tz2) speaks the first one: the games, the tutorial
 // and the skill check run on two movements, the on-screen emulator sends packets of three keys through the decoder.
 import test from 'node:test';
@@ -9,12 +9,12 @@ import { OnScreenEmulator, streamsSpppr } from '../src/input/spppr-source.js';
 import { playStream } from './stream-helpers.mjs';
 import { createGame } from '../src/games/registry.js';
 
-test('ответ № 22: «СПППР · 2 жеста» is three classes of the task — the same gestures, wire keys and axes as the seven', () => {
+test('ответ № 22: «СПППР · 2 жеста» is three classes of the spec — the same gestures, wire keys and axes as the seven', () => {
   assert.equal(GESTURE_SET.id, 'tz2');
   assert.deepEqual(GESTURE_CLASS_ORDER, ['rest', 'flexion', 'extension']);
   assert.deepEqual(ACTIVE_GESTURE_IDS, ['flexion', 'extension']);
   assert.deepEqual([CLOSING_GESTURES.map(g => g.id), OPENING_GESTURE.id], [['flexion'], 'extension'], 'flexion closes, extension opens');
-  for (const g of GESTURES) assert.equal(g, GESTURE_SETS.tz.gestures.find(t => t.id === g.id), `${g.id}: the very gesture of the task's set, not a copy`);
+  for (const g of GESTURES) assert.equal(g, GESTURE_SETS.tz.gestures.find(t => t.id === g.id), `${g.id}: the very gesture of the spec's set, not a copy`);
   assert.equal(streamsSpppr(), true, 'its pads speak the СПППР stream, as the seven do');
 });
 
@@ -54,7 +54,7 @@ test('ответ № 23: the novice model finishes level 1 of every game on the 
   }
 });
 
-test('6.2: «Ритм» on «2 жеста» waits the delay of the task set (100 ms), not the 200 ms of the sets without a decoder', async () => {
+test('6.2: «Ритм» on «2 жеста» waits the СПППР delay (100 ms), not the 200 ms of the sets without a decoder', async () => {
   // 6.1 compared the set with 'tz' only: tz2 waited 200 ms and an onset on time was marked about 100 ms early.
   const { RHYTHM_LATENCY_S } = await import('../src/games/rhythm.js');
   assert.equal(RHYTHM_LATENCY_S.gesture, 0.1);

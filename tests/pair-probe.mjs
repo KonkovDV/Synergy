@@ -1,4 +1,4 @@
-// 6.3.3 — what one page load of «2 жеста + нейтраль» makes of its pair (answer 4г of the experts, 09.11: any two
+// 6.3.3 — what one page load of «2 жеста + нейтраль» makes of its pair (Motorica's specialists, 09.11, № 4г: any two
 // gestures and neutral). A page load speaks one set and one pair (core/gesture-set.js), so tests/v633.test.mjs runs this
 // file in a child process with SYNERGY_GESTURE_SET and SYNERGY_GESTURE_PAIR and reads the JSON it prints.
 const { GESTURE_SET, GESTURE_PAIR, GESTURE_CLASS_ORDER, CLOSING_GESTURES, OPENING_GESTURE, ACTIVE_GESTURES, HAND_GRIPS, gestureLegend } = await import('../src/core/vocabulary.js');
@@ -8,7 +8,7 @@ const { SignalPipeline } = await import('../src/core/signal.js');
 const { playStream } = await import('./stream-helpers.mjs');
 
 const zero = Object.fromEntries(SPPPR_WIRE.map(k => [k, 0]));
-/** The frame and the command after rest and three packets of one movement of the task's seven (a stream of seven keys). */
+/** The frame and the command after rest and three packets of one movement of the spec's seven (a stream of seven keys). */
 function decode(movement) {
   const d = new SppprDecoder(), pipe = new SignalPipeline({ scheme: 'gesture' });
   let ts = 1000, frame = null, intent = null;

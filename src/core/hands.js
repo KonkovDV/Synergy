@@ -1,4 +1,4 @@
-// Which hand does what (5.30). Two questions the meetup of 21.10.2026 raised: the on-screen controls should sit under the
+// Which hand does what (5.30). Two questions Motorica's presentation of 21.10.2026 raised: the on-screen controls should sit under the
 // hand that taps them (the healthy one, the expert said: «под правую, левую, здоровую руку»), and a person may wear two
 // prostheses. Pure functions: the settings screen, the layout and the source router read them.
 

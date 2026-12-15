@@ -506,7 +506,7 @@ test('5.32: «Первая команда» is written into the four states, not
   const app = fresh();
   const screen = settingsScreen(app);
   const times = re => (textOf(screen.node).match(re) || []).length;
-  // 6.3.2: «Первая команда» is the default (answer 2 of the experts, 09.11) — the stricter «Кисть стоит» says none of it
+  // 6.3.2: «Первая команда» is the default (Motorica's specialists, 09.11, № 2) — the stricter «Кисть стоит» says none of it
   assert.equal(app.settings.bothOn, 'first');
   assert.ok(times(/первую команду/g) >= 2, 'the default: the law note and the four-state line both say it');
   const before = times(/первую команду/g);
@@ -622,12 +622,12 @@ test('6.0: a gesture exercise names its set; two hands do not inherit it; an old
   assert.deepEqual(kept.runs.map(r => r.gestureSet), ['synergy', 'tz', undefined, undefined]);
   const html = reportHtml({ ...app.state, runs: kept.runs });
   assert.match(html, /набор жестов Синергия/);
-  assert.match(html, /набор жестов СПППР \(ТЗ\)/);
+  assert.match(html, /набор жестов СПППР · 7 состояний/);
   const csv = reportCsv({ ...app.state, runs: [base] });
   assert.match(csv, /;synergy;/);
 });
 
-test('6.1 channel balance (Q&A of 04.11, answer 5): a finished exercise keeps how often A and B started; a backup keeps it', () => {
+test('6.1 channel balance (answers of 04.11, № 5): a finished exercise keeps how often A and B started; a backup keeps it', () => {
   const app = fresh();
   app.updateSettings({ scheme: 'threshold' });
   const session = app.createSession({ game: 'flight', level: 1 });
@@ -644,7 +644,7 @@ test('6.1 channel balance (Q&A of 04.11, answer 5): a finished exercise keeps ho
   assert.deepEqual(back.runs.at(-1).uses, run.uses);
 });
 
-test('6.1 launch (Q&A of 04.11, answer 16): the host names the arm and the thresholds — the arm is kept, the thresholds await the external source', () => {
+test('6.1 launch (answers of 04.11, № 16): the host names the arm and the thresholds — the arm is kept, the thresholds await the external source', () => {
   store.clear();
   globalThis.location = { search: '?side=left&closeThreshold=60&openThreshold=45' };
   let app;
@@ -656,7 +656,7 @@ test('6.1 launch (Q&A of 04.11, answer 16): the host names the arm and the thres
   assert.deepEqual(app.bridge.thresholds.map(v => Math.round(v * 255)), [60, 45], 'A closes at 60, B opens at 45, in the units of the frames');
 });
 
-test('6.1 result (Q&A of 04.11, answer 16): an exercise on the external source returns where each channel switched on, in 0…255', () => {
+test('6.1 result (answers of 04.11, № 16): an exercise on the external source returns where each channel switched on, in 0…255', () => {
   const app = fresh();
   const sent = [];
   globalThis.SynergyHost = { onMessage: json => sent.push(JSON.parse(json)) };
@@ -677,7 +677,7 @@ test('6.1 result (Q&A of 04.11, answer 16): an exercise on the external source r
   } finally { delete globalThis.SynergyHost; }
 });
 
-// 6.3.3 — the experts of Motorica, 09.11 (answer 10): adults rather follow their progress in numbers; the choice is the
+// 6.3.3 — Motorica's specialists, 09.11 (№ 10): adults rather follow their progress in numbers; the choice is the
 // team's. The person chooses in the onboarding or the settings; without the bird the screens keep their numbers.
 test('6.3.3 answer 10: «Только цифры» — the home shows numbers instead of the bird, the bar has no nest; the bird is the default', async () => {
   const { homeScreen } = await import('../src/ui/home.js');

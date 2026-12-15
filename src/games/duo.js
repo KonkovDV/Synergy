@@ -1,4 +1,4 @@
-// «Две руки» (5.30) — for a person with two prostheses (meetup of 21.10.2026: «возможность игры с двумя протезами не
+// «Две руки» (5.30) — for a person with two prostheses (Motorica's presentation of 21.10.2026: «возможность игры с двумя протезами не
 // исключена, если команда предусмотрит механику»). Each card asks a command of each hand at once: one hand works while
 // the other rests, both together, and the hardest — opposite commands («левая сжимает, правая раскрывает»), the
 // everyday pattern of holding a jar with one hand and opening it with the other. Every card starts from rest of both.

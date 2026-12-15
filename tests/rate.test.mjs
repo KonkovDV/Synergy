@@ -1,8 +1,8 @@
-import './pin-tz.mjs'; // 6.0: the published set (tests/pin-tz.mjs)
-// 6.2 — the СПППР at the rate the organizers named (Q&A of 04.11.2026, answer 24: 10 Hz, «потери незначительны»).
+import './pin-tz.mjs'; // 6.0: the spec's set (tests/pin-tz.mjs)
+// 6.2 — the СПППР at the rate Motorica named (answers of 04.11.2026, № 24: 10 Hz, «потери незначительны»).
 // A packet every 100 ms: a movement begins on average half a packet before the first packet that shows it. The decoder
 // dates a command by the MCU clock (its first packet), «Ритм» judges the movement there, and the emulator does not show a
-// movement before it began. Each test failed on 6.1.0. 6.3.2 (answer 5 of the experts, 09.11): the first packet is the
+// movement before it began. Each test failed on 6.1.0. 6.3.2 (Motorica's specialists, 09.11, № 5): the first packet is the
 // command; the next packet confirms it or takes it back.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,7 +29,7 @@ test('ответ № 24, 10 Гц: a command is dated by the first packet of its 
   // the first packet of the movement is held back by the radio for 150 ms: it is dated when it was measured
   d.push(packet(ts, { flexion: 0.8 }), ts + 157);
   const early = d.frame(ts + 157);
-  assert.equal(early.gesture, 'flexion', '6.3.2: the first packet is the command (answer 5 of the experts, 09.11)');
+  assert.equal(early.gesture, 'flexion', '6.3.2: the first packet is the command (Motorica\'s specialists, 09.11, № 5)');
   assert.equal(early.confirmed, false, 'not confirmed yet');
   assert.equal(early.since, first + 7, 'dated by its own MCU time, not by its late arrival');
   ts += 100;
@@ -52,7 +52,7 @@ test('ответ № 26, 10 Гц: a single wrong packet inside a movement is tak
   const first = ts;
   const seq = [{ flexion: 0.8 }, { adduction: 0.7, flexion: 0.1 }, { flexion: 0.8 }, { flexion: 0.8 }];
   const frames = seq.map(over => { d.push(packet(ts, over), ts); const f = d.frame(ts); ts += 100; return f; });
-  // 6.3.2 (answer 5 of the experts, 09.11): every packet is acted on at once; a command no later packet agreed with is
+  // 6.3.2 (Motorica's specialists, 09.11, № 5): every packet is acted on at once; a command no later packet agreed with is
   // rolled back. Until 6.3.2 the wrong packet restarted a dwell of 50 ms: ['rest', 'rest', 'rest', 'flexion'].
   assert.deepEqual(frames.map(f => f.gesture), ['flexion', 'adduction', 'flexion', 'flexion']);
   assert.deepEqual(frames.map(f => f.confirmed), [false, false, false, true], 'only a packet that agrees confirms');
@@ -81,12 +81,12 @@ test('ответ № 24: at 10 Hz the emulator does not show a movement before i
   const level = Math.min(0.97, SPPPR.deadZone + 0.7 * (1 - SPPPR.deadZone));
   // 12 ms of a contraction rising over 70 ms; 6.1 integrated the whole 100 ms since the last packet (≈ 0.55)
   assert.ok(p <= level * (1 - Math.exp(-16 / 70)) + 0.01, `flexion ${p}: the packet carries only the time since the change`);
-  // 07.11, answer 2 of the experts: 10 Hz is the nominal rate of the stream — the emulator's default since 6.3.
+  // Motorica's specialists, 07.11, № 2: 10 Hz is the nominal rate of the stream — the emulator's default since 6.3.
   assert.deepEqual(STREAM_RATES_HZ, [10, 50]);
   assert.equal(streamProfile(0.5, 10).periodMs, 100);
-  assert.ok(streamProfile(1, 10).maxMs >= 200, 'at 10 Hz the intervals still spread past 100 ms (the task: 10–100+ ms)');
+  assert.ok(streamProfile(1, 10).maxMs >= 200, 'at 10 Hz the intervals still spread past 100 ms (the spec: 10–100+ ms)');
   assert.ok(streamProfile(1, 10).minMs >= 50, 'a 10 Hz stream does not emit a 10 ms packet');
-  assert.equal(streamProfile(1, 50).minMs, 10, '50 Hz keeps the task floor of 10 ms');
+  assert.equal(streamProfile(1, 50).minMs, 10, '50 Hz keeps the spec\'s floor of 10 ms');
   assert.equal(streamProfile(0.5).periodMs, 100, 'the nominal 10 Hz is the default');
   assert.equal(streamProfile(0.5, 50).periodMs, 20);
 });

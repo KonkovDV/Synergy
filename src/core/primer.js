@@ -1,7 +1,7 @@
 // «Азбука протеза» (5.15) — the team's sample has a study mode beside its games (task-svc learning-flashcards: topics,
 // a deck of cards to flip, a deck is studied when every card was seen, then a short quiz, results kept). Here the
 // topics are what a person learns around the prosthesis: signal and sensors, force and grip, comfort and rest, the
-// prosthesis in daily life — the customer's pains «порог и чувствительность непонятны», «дали распечатку — дома не
+// prosthesis in daily life — the pains Motorica names: «порог и чувствительность непонятны», «дали распечатку — дома не
 // поняли». Offline, multiple choice only (the sample grades free answers with an AI — no network, no guessing here),
 // no time limit and no score against anyone: a wrong answer shows the right one and why, a check can be taken again.
 // Teach-back — checking that the person understood, not that they were told — improved disease-specific knowledge,
@@ -14,7 +14,7 @@ import { SESSION, CHILD, SIGNAL } from '../config.js';
 import { CLOSING_GESTURES, HAND_GRIPS, GRIPS_ARE_GESTURES } from './vocabulary.js';
 
 /**
- * The grips the cards speak of: the closing gestures where they are grips; in a set of the task's СПППР — whose one
+ * The grips the cards speak of: the closing gestures where they are grips; in a СПППР set — whose one
  * closing class is a wrist flexion — the grips of the two-channel hand (6.3.2: the card «Какой хват для чего» named
  * «Сгибание» alone, and the question about grips was dropped).
  */
@@ -62,7 +62,7 @@ export const PRIMER = [
   {
     id: 'grip', title: 'Сила и хват',
     cards: [
-      // 6.3.2 — the experts of Motorica, 09.11 (answers 1а, 1б, 2): the threshold hand closes at one speed and its force grows
+      // 6.3.2 — Motorica's specialists, 09.11, № 1а, 1б, 2: the threshold hand closes at one speed and its force grows
       // while the signal is held; the proportional mode is only on prototypes under trial.
       { id: 'proportional', front: 'Порог и пропорция', back: () => 'В пороговой схеме скорость одна, пока мышца выше порога, а сила хвата растёт, пока сигнал держится. Так работают серийные протезы «Моторики». В пропорциональной схеме чем сильнее напряжение, тем быстрее движение и сильнее хват — она есть только у прототипов. Схему в протез игра не записывает.' },
       { id: 'hold', front: 'Хват держится сам', back: () => 'В «Синергии» и во многих протезах закрытая кисть держит предмет сама: мышцу можно расслабить. Держать её напряжённой не нужно — это лишняя усталость.' },
